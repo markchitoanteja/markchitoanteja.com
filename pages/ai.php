@@ -1,0 +1,222 @@
+<?php
+// MARKOS AI Assistant
+// This file is loaded as an AJAX page fragment.
+?>
+
+<section class="ai-page">
+
+    <!-- TOP HEADER -->
+    <header class="ai-topbar">
+        <div class="ai-brand">
+            <div class="ai-brand-icon">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+
+            <div>
+                <span class="ai-eyebrow">MARKOS / INTELLIGENCE</span>
+                <h1>Personal AI Assistant</h1>
+                <p>Your interactive guide to my portfolio.</p>
+            </div>
+        </div>
+
+        <div class="ai-system-status">
+            <span class="ai-status-light"></span>
+            <span>DEMO ENVIRONMENT</span>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="ai-workspace">
+
+        <!-- LEFT INFORMATION PANEL -->
+        <aside class="ai-sidebar">
+
+            <div class="ai-profile-card">
+                <div class="ai-orb">
+                    <div class="ai-orb-inner">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                </div>
+
+                <span class="ai-profile-label">AI PERSONALITY</span>
+                <h2>MARKOS AI</h2>
+                <p>
+                    A portfolio assistant designed to answer questions
+                    about Mark's background, skills, and projects.
+                </p>
+
+                <div class="ai-profile-divider"></div>
+
+                <div class="ai-capability">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Personal Background</span>
+                </div>
+
+                <div class="ai-capability">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Technical Skills</span>
+                </div>
+
+                <div class="ai-capability">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Development Projects</span>
+                </div>
+
+                <div class="ai-capability">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Education & Qualifications</span>
+                </div>
+            </div>
+
+            <div class="ai-sidebar-note">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <strong>ABOUT THIS ASSISTANT</strong>
+                    <p>
+                        This version uses a local demonstration
+                        knowledge base. An AI API is not yet connected.
+                    </p>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- CHAT PANEL -->
+        <main class="ai-chat-panel">
+
+            <div class="ai-chat-topbar">
+                <div class="ai-chat-heading">
+                    <div class="ai-chat-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <div>
+                        <strong>MARKOS Assistant</strong>
+                        <span>
+                            <span class="ai-online-dot"></span>
+                            Ready to respond
+                        </span>
+                    </div>
+                </div>
+
+                <div class="ai-chat-actions">
+                    <span class="ai-session-label">
+                        SESSION ACTIVE
+                    </span>
+
+                    <button type="button" id="aiClearChat" title="Clear conversation" aria-label="Clear conversation">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div class="ai-messages" id="aiPlaygroundMessages" aria-live="polite" aria-label="Chat conversation">
+
+                <!-- INITIAL WELCOME MESSAGE -->
+                <div class="ai-welcome-state">
+
+                    <div class="ai-welcome-orb">
+                        <div class="ai-welcome-orb-inner">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <span class="ai-welcome-orb-ring"></span>
+                        <span class="ai-welcome-orb-ring ring-two"></span>
+                    </div>
+
+                    <div class="ai-welcome-status">
+                        <span class="ai-welcome-status-dot"></span>
+                        MARKOS INTELLIGENCE SYSTEM
+                    </div>
+
+                    <h2>How can I help you today?</h2>
+
+                    <p>
+                        I'm <strong>MARKOS AI</strong>, your personal portfolio
+                        assistant. Explore my knowledge about Mark's background,
+                        technical expertise, education, and development projects.
+                    </p>
+
+                    <div class="ai-welcome-divider">
+                        <span></span>
+                        <i class="fa-solid fa-terminal"></i>
+                        <span></span>
+                    </div>
+
+                    <div class="ai-welcome-hint">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        <span>Choose a suggested prompt or type your own question below.</span>
+                    </div>
+
+                </div>
+
+                <!-- MESSAGES WILL BE APPENDED HERE BY JAVASCRIPT -->
+
+            </div>
+
+            <!-- SUGGESTED PROMPTS -->
+            <div class="ai-prompt-area">
+
+                <div class="ai-prompt-heading">
+                    <span>QUICK PROMPTS</span>
+                    <span>SELECT A QUESTION</span>
+                </div>
+
+                <div class="ai-prompt-list">
+
+                    <button type="button" data-ai-prompt="Tell me about Mark.">
+                        <i class="fa-solid fa-user"></i>
+                        About Mark
+                    </button>
+
+                    <button type="button" data-ai-prompt="What are his technical skills?">
+                        <i class="fa-solid fa-code"></i>
+                        Technical Skills
+                    </button>
+
+                    <button type="button" data-ai-prompt="What projects has he developed?">
+                        <i class="fa-solid fa-folder-open"></i>
+                        Projects
+                    </button>
+
+                    <button type="button" data-ai-prompt="What is his educational background?">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        Education
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- MESSAGE COMPOSER -->
+            <form class="ai-composer" id="aiPlaygroundForm" autocomplete="off">
+
+                <div class="ai-composer-input">
+                    <i class="fa-solid fa-terminal"></i>
+
+                    <input type="text" id="aiPlaygroundInput" name="message" placeholder="Ask MARKOS AI something..." maxlength="1000" autocomplete="off" aria-label="Type your message" required />
+
+                    <span class="ai-input-indicator"></span>
+                </div>
+
+                <button type="submit" id="aiSendButton" aria-label="Send message" title="Send message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </form>
+
+            <footer class="ai-chat-footer">
+                <span>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    MARKOS PERSONAL ASSISTANT
+                </span>
+
+                <span>POWERED BY LOCAL DEMO KNOWLEDGE</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</section>

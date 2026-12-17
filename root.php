@@ -1,0 +1,329 @@
+<?php
+
+if (($_GET['view'] ?? '') === 'mobile') {
+    ?>
+    <!-- Mobile / Unsupported Screen Notice -->
+    <div id="deviceNotice">
+        <div class="device-notice-card">
+
+            <div class="device-notice-topline">
+                <span class="device-brand">
+                    <i class="fa-solid fa-microchip"></i>
+                    MARKOS SYSTEM
+                </span>
+
+                <span class="device-status">
+                    <span class="device-status-dot"></span>
+                    DISPLAY RESTRICTION
+                </span>
+            </div>
+
+            <div class="device-notice-content">
+
+                <div class="device-notice-icon">
+                    <div class="device-icon-ring ring-primary"></div>
+                    <div class="device-icon-ring ring-secondary"></div>
+
+                    <div class="device-icon-core">
+                        <i class="fa-solid fa-desktop"></i>
+                    </div>
+                </div>
+
+                <span class="device-notice-label">
+                    SYSTEM REQUIREMENTS <span>/ 001</span>
+                </span>
+
+                <h1>
+                    MOBILE VIEW
+                    <span>NOT YET SUPPORTED</span>
+                </h1>
+
+                <div class="device-notice-divider">
+                    <span></span>
+                </div>
+
+                <p class="device-notice-message">
+                    This portfolio is optimized for desktop and larger screens.
+                    Mobile viewing is not currently supported.
+                </p>
+
+                <div class="device-recommendation">
+                    <div class="recommendation-icon">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+
+                    <div class="recommendation-content">
+                        <strong>RECOMMENDED EXPERIENCE</strong>
+                        <span>
+                            Please access this portfolio using a desktop or laptop
+                            for the best viewing experience.
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="device-notice-bottomline">
+                <span>MARKOS / PERSONAL PORTFOLIO</span>
+                <span class="device-build">BUILD 2.1.0</span>
+            </div>
+
+        </div>
+    </div>
+    <?php
+    return;
+}
+?>
+
+<section class="os-access" id="osAccess" aria-label="MARKOS system standby">
+    <div class="access-grid" aria-hidden="true"></div>
+
+    <div class="access-topline">
+        <span><i class="fa-solid fa-microchip"></i> MARKOS / PERSONAL COMPUTING ENVIRONMENT</span>
+        <span>BUILD 2.1.0 <b class="access-live-dot"></b> STANDBY</span>
+    </div>
+
+    <div class="access-center" id="standbyPanel">
+        <div class="access-emblem">
+            <span class="emblem-ring ring-a"></span>
+            <span class="emblem-ring ring-b"></span>
+            <span class="emblem-core"><i class="fa-solid fa-terminal"></i></span>
+        </div>
+
+        <div class="access-kicker" id="accessKicker">PERSONAL COMPUTING ENVIRONMENT</div>
+        <h1 class="access-wordmark">MARK<span>OS</span></h1>
+        <p class="access-description" id="accessDescription">A personal portfolio showcasing my projects, technical skills, and work in software development. Initialize the environment to explore.</p>
+
+        <div class="access-state" id="accessState">
+            <span class="state-indicator"></span>
+            SYSTEM STANDBY <span class="state-divider">/</span> READY FOR INITIALIZATION
+        </div>
+
+        <button type="button" class="initialize-button" id="initializeSystem">
+            <span class="button-icon"><i class="fa-solid fa-power-off"></i></span>
+            <span>INITIALIZE SYSTEM</span>
+            <i class="fa-solid fa-arrow-right button-arrow"></i>
+        </button>
+
+        <div class="boot-sequence" id="bootSequence" hidden aria-live="polite">
+            <div class="boot-sequence-heading">
+                <span>MARKOS KERNEL STARTUP</span>
+                <b id="bootPercent">00%</b>
+            </div>
+            <div class="boot-sequence-track"><span id="bootProgress"></span></div>
+            <div class="boot-sequence-output" id="bootSequenceOutput"></div>
+            <div class="boot-sequence-status" id="bootSequenceStatus">WAITING FOR USER INITIALIZATION</div>
+        </div>
+
+        <div class="access-footnote" id="accessFootnote">
+            <span>PUBLIC PORTFOLIO INTERFACE</span>
+            <span>ASYNC MODULE LOADING</span>
+            <span>MARKOS KERNEL</span>
+        </div>
+    </div>
+
+    <div class="access-bottomline">
+        <span>MARKOS KERNEL INTERFACE</span>
+        <span>INTERACTIVE DIGITAL PROFILE</span>
+        <span id="accessClock">--:--:--</span>
+    </div>
+</section>
+
+<canvas id="matrixCanvas" aria-hidden="true"></canvas>
+
+<div class="bg-glows" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+</div>
+
+<main class="terminal-main container-fluid">
+    <div class="terminal-layout">
+
+        <aside class="terminal-sidebar">
+            <section class="shell-window" aria-label="Interactive portfolio terminal">
+                <div class="shell-topbar">
+                    <div class="window-controls">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+
+                    <span class="shell-title">mark@markos: ~</span>
+
+                    <span class="shell-live">
+                        <span class="status-dot"></span>
+                        ONLINE
+                    </span>
+                </div>
+
+                <div class="shell-screen">
+                    <div class="shell-session-label">
+                        TERMINAL SESSION
+                        <span>portfolio shell</span>
+                    </div>
+
+                    <div class="boot-output" id="bootOutput" aria-live="polite">
+                        <div class="boot-line">
+                            <span class="terminal-muted">[ OK ]</span>
+                            Portfolio environment initialized.
+                        </div>
+
+                        <div class="boot-line">
+                            <span class="terminal-muted">[ OK ]</span>
+                            Database connection established.
+                        </div>
+
+                        <div class="boot-line">
+                            <span class="terminal-muted">[ READY ]</span>
+                            Shell session started.
+                        </div>
+
+                        <div class="welcome-line">
+                            Type
+                            <button type="button" class="inline-command" data-command="help">help</button>
+                            to see available commands.
+                        </div>
+                    </div>
+
+                    <div class="command-input-row">
+                        <label for="commandInput">
+                            <span class="prompt-user">mark@markos</span>
+                            <span class="prompt-path">:~$</span>
+                        </label>
+
+                        <input type="text" id="commandInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a Linux command..." aria-label="Enter a terminal command">
+
+                        <button type="button" id="runCommand" aria-label="Execute command">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="input-hint">
+                        ENTER execute
+                        <span>·</span>
+                        ↑ ↓ history
+                        <span>·</span>
+                        TAB suggestions
+                    </div>
+                </div>
+            </section>
+
+            <section class="quick-command-panel">
+                <div class="quick-panel-heading">
+                    <span>COMMAND SHORTCUTS</span>
+                    <span>CLICK TO TYPE</span>
+                </div>
+
+                <div class="command-suggestions">
+                    <button type="button" class="command-chip" data-command="browser /var/www/html/home.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span><b>HOME</b><small>Open homepage</small></span>
+                    </button>
+
+                    <button type="button" class="command-chip" data-command="browser /var/www/html/about.html">
+                        <i class="fa-regular fa-user"></i>
+                        <span><b>ABOUT</b><small>View my profile</small></span>
+                    </button>
+
+                    <button type="button" class="command-chip" data-command="browser /var/www/html/skills.html">
+                        <i class="fa-solid fa-code"></i>
+                        <span><b>SKILLS</b><small>Technical expertise</small></span>
+                    </button>
+
+                    <button type="button" class="command-chip" data-command="browser /var/www/html/projects.html">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span><b>PROJECTS</b><small>Explore projects</small></span>
+                    </button>
+
+                    <button type="button" class="command-chip" data-command="browser /var/www/html/journey.html">
+                        <i class="fa-solid fa-route"></i>
+                        <span><b>JOURNEY</b><small>Professional journey</small></span>
+                    </button>
+
+                    <button type="button" class="command-chip" data-command="browser /var/www/html/contact.html">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <span><b>CONTACT</b><small>Get in touch</small></span>
+                    </button>
+
+                    <button type="button" class="command-chip" data-command="launch ai">
+                        <i class="fa-solid fa-robot"></i>
+                        <span><b>AI ASSISTANT</b><small>Chat with my AI</small></span>
+                    </button>
+
+                    <button type="button" class="command-chip" data-command="wget /var/www/html/assets/docs/Mark_Chito_Anteja_CV.pdf">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span><b>DOWNLOAD CV</b><small>Download my CV</small></span>
+                    </button>
+                </div>
+            </section>
+        </aside>
+
+        <section class="output-panel" aria-label="Terminal output">
+            <div class="output-topbar">
+                <div>
+                    <span class="status-dot"></span>
+                    <span class="output-title">STANDARD OUTPUT</span>
+                </div>
+
+                <span class="output-path" id="outputPath">/home/mark</span>
+            </div>
+
+            <section class="result-area" id="resultArea" aria-live="polite" aria-atomic="false">
+
+                <div class="result-placeholder" id="resultPlaceholder">
+                    <div class="placeholder-icon">
+                        <i class="fa-solid fa-terminal"></i>
+                    </div>
+
+                    <div>
+                        <strong>Waiting for command</strong>
+                        <p>
+                            Command results and portfolio pages will appear here.
+                            Try <code>ls -la</code> or <code>cat about.txt</code>.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="standardOutput" class="standard-output-view" hidden aria-live="polite">
+                    <div class="standard-output-heading">
+                        <div>
+                            <span class="standard-output-indicator"></span>
+                            <strong>COMMAND RESULT</strong>
+                        </div>
+                        <span class="standard-output-label">STDOUT</span>
+                    </div>
+
+                    <pre id="standardOutputText" class="standard-output-text"></pre>
+                </div>
+
+                <div id="preparationLog" class="preparation-log" hidden></div>
+
+                <div id="pageContent" class="page-content" hidden></div>
+
+                <div id="resultLoader" class="result-loader" hidden aria-live="polite">
+                    <div class="result-loader-panel">
+                        <div class="result-loader-emblem">
+                            <span></span>
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+
+                        <strong>MARKOS SYSTEM</strong>
+                        <small>LOADING ENVIRONMENT</small>
+
+                        <div class="result-loader-track"><span></span></div>
+
+                        <p id="resultLoaderMessage">Resolving requested module...</p>
+
+                        <div class="result-loader-meta">
+                            <span>MODULE</span>
+                            <b id="resultLoaderPage">HOME</b>
+                            <span class="result-loader-live">PROCESSING</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </div>
+</main>
+
+<div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
