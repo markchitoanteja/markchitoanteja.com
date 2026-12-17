@@ -871,8 +871,6 @@ $httpStatus = (int) curl_getinfo(
     CURLINFO_HTTP_CODE
 );
 
-curl_close($curl);
-
 /*
 |--------------------------------------------------------------------------
 | 17. HANDLE CONNECTION ERRORS

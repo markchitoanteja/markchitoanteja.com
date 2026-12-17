@@ -64,12 +64,12 @@ $baseUrl = rtrim(BASE_URL, '/') . '/';
 
 
 <body class="terminal-site os-locked">
-    <div id="root"></div>
+    <div id="root" data-app-version="<?= e(APP_VERSION) ?>"></div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
-    <script src="<?= e($baseUrl) ?>system/loader.js?v=<?= time() ?>"></script>
+    <script src="<?= e($baseUrl) ?>system/loader.js<?= APP_VERSION !== '' ? '?v=' . rawurlencode(APP_VERSION) : '' ?>"></script>
 </body>
 
 </html>

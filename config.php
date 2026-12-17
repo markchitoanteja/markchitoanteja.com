@@ -2,6 +2,38 @@
 declare(strict_types=1);
 
 
+function loadAppVersion(): string
+{
+  $environmentFile = __DIR__ . '/.env';
+
+  if (!is_file($environmentFile) || !is_readable($environmentFile)) {
+    error_log('Application version file is unavailable; using an unversioned asset URL.');
+    return '';
+  }
+
+  $environment = parse_ini_file($environmentFile, false, INI_SCANNER_RAW);
+
+  if ($environment === false) {
+    throw new RuntimeException('Unable to parse the application environment file.');
+  }
+
+  $version = trim((string) ($environment['APP_VERSION'] ?? ''));
+
+  if ($version === '') {
+    error_log('APP_VERSION is missing from the environment file; using an unversioned asset URL.');
+    return '';
+  }
+
+  if (!preg_match('/^[A-Za-z0-9._-]+$/', $version)) {
+    throw new RuntimeException('APP_VERSION contains unsupported characters.');
+  }
+
+  return $version;
+}
+
+define('APP_VERSION', loadAppVersion());
+
+
 // =========================================================
 // 0. DYNAMIC APPLICATION BASE URL
 // =========================================================
