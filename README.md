@@ -2,13 +2,15 @@
 
 MARKOS is an interactive, terminal-inspired personal portfolio for **Mark Chito Anteja**, an IT professional and web developer. It combines a desktop-style Linux experience, AJAX-powered portfolio pages, a SQLite-backed content system, a contact form, and an AI assistant.
 
-[![Live Website](https://img.shields.io/badge/Live-markchitoanteja.com-38bdf8?style=for-the-badge)](https://markchitoanteja.com)
+[![Live Website](https://img.shields.io/badge/Live-markchitoanteja.com-38bdf8?style=for-the-badge)](https://www.markchitoanteja.com/)
 [![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111827)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 ## Preview
+
+**Live website:** [https://www.markchitoanteja.com/](https://www.markchitoanteja.com/)
 
 <p align="center">
   <img src="assets/img/markos-preview.jpg" alt="MARKOS portfolio preview" width="100%">
