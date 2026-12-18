@@ -10,7 +10,8 @@ $allowedPages = [
     'projects',
     'journey',
     'contact',
-    'ai'
+    'ai',
+    'cv'
 ];
 $page = $_GET['page'] ?? 'home';
 

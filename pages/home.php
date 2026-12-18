@@ -83,7 +83,7 @@ $projects = db()->query(
                 <div class="orbit-ring orbit-ring-three"></div>
 
                 <div class="profile-photo">
-                    <img src="https://avatars.githubusercontent.com/u/73330554?v=4" alt="Mark Chito Anteja" loading="eager" referrerpolicy="no-referrer">
+                    <img src="assets/img/me.jpeg" alt="Mark Chito Anteja" loading="eager" referrerpolicy="no-referrer">
                 </div>
 
                 <div class="orbit-node node-top">

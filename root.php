@@ -250,9 +250,9 @@ if (($_GET['view'] ?? '') === 'mobile') {
                         <span><b>AI ASSISTANT</b><small>Chat with my AI</small></span>
                     </button>
 
-                    <button type="button" class="command-chip" data-command="wget /var/www/html/assets/docs/Mark_Chito_Anteja_CV.pdf">
+                    <button type="button" class="command-chip" data-command="browser /var/www/html/cv.html">
                         <i class="fa-solid fa-file-pdf"></i>
-                        <span><b>DOWNLOAD CV</b><small>Download my CV</small></span>
+                        <span><b>SHOW MY CV</b><small>View my CV</small></span>
                     </button>
                 </div>
             </section>
@@ -270,17 +270,49 @@ if (($_GET['view'] ?? '') === 'mobile') {
 
             <section class="result-area" id="resultArea" aria-live="polite" aria-atomic="false">
 
-                <div class="result-placeholder" id="resultPlaceholder">
-                    <div class="placeholder-icon">
-                        <i class="fa-solid fa-terminal"></i>
+                <div class="result-placeholder standby-screen" id="resultPlaceholder" hidden>
+                    <div class="standby-topline">
+                        <span><i class="fa-solid fa-terminal" aria-hidden="true"></i> MARKOS SHELL</span>
+                        <span class="standby-state"><i class="fa-solid fa-circle" aria-hidden="true"></i> READY</span>
                     </div>
 
-                    <div>
-                        <strong>Waiting for command</strong>
-                        <p>
-                            Command results and portfolio pages will appear here.
-                            Try <code>ls -la</code> or <code>cat about.txt</code>.
-                        </p>
+                    <div class="standby-main">
+                        <div class="placeholder-icon" aria-hidden="true">
+                            <i class="fa-solid fa-terminal"></i>
+                        </div>
+
+                        <div class="standby-message">
+                            <span class="standby-eyebrow">SESSION RESET / TTY 0</span>
+                            <strong>Terminal cleared.</strong>
+                            <p>Select a command below or type one in the terminal to continue.</p>
+                        </div>
+                    </div>
+
+                    <div class="standby-command-area">
+                        <span class="standby-command-heading">SELECT A COMMAND TO CONTINUE</span>
+
+                        <div class="standby-command-grid">
+                            <button type="button" class="standby-command" data-command="help">
+                                <code>help</code>
+                                <span>Browse available commands</span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="standby-command" data-command="ls -la">
+                                <code>ls -la</code>
+                                <span>Explore the workspace</span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="standby-command" data-command="neofetch">
+                                <code>neofetch</code>
+                                <span>View system information</span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="standby-footer">
+                        <span><i class="fa-solid fa-circle" aria-hidden="true"></i> ALL SYSTEMS OPERATIONAL</span>
+                        <span class="standby-prompt">mark@markos:~$ <b aria-hidden="true">_</b></span>
                     </div>
                 </div>
 

@@ -57,7 +57,7 @@ portfolioHeader(
         <aside class="glass about-identity-card">
 
             <div class="about-profile-photo">
-                <img src="https://avatars.githubusercontent.com/u/73330554?v=4" alt="<?= e(setting('name')) ?>" loading="eager" decoding="async" referrerpolicy="no-referrer">
+                <img src="assets/img/me.jpeg" alt="<?= e(setting('name')) ?>" loading="eager" decoding="async" referrerpolicy="no-referrer">
             </div>
 
             <span class="section-index">PROFILE METADATA</span>

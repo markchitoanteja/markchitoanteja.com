@@ -30,7 +30,6 @@
 
         <!-- LEFT INFORMATION PANEL -->
         <aside class="ai-sidebar">
-
             <div class="ai-profile-card">
                 <div class="ai-orb">
                     <div class="ai-orb-inner">
@@ -48,27 +47,46 @@
                 <div class="ai-profile-divider"></div>
 
                 <div class="ai-capability">
-                    <i class="fa-solid fa-user"></i>
-                    <span>Personal Background</span>
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Personal Profile</span>
                 </div>
 
                 <div class="ai-capability">
                     <i class="fa-solid fa-code"></i>
-                    <span>Technical Skills</span>
-                </div>
-
-                <div class="ai-capability">
-                    <i class="fa-solid fa-folder-open"></i>
-                    <span>Development Projects</span>
-                </div>
-
-                <div class="ai-capability">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span>Education & Qualifications</span>
+                    <span>Skills & Projects</span>
                 </div>
             </div>
 
-            <div class="ai-sidebar-note">
+            <section class="ai-telemetry" id="aiTelemetryPanel" aria-label="AI inference telemetry">
+                <div class="ai-telemetry-heading">
+                    <span><i class="fa-solid fa-wave-square"></i> INFERENCE TELEMETRY</span>
+                    <span class="ai-telemetry-status">
+                        <span class="ai-telemetry-status-dot"></span>
+                        <span data-telemetry-status>INITIALIZING</span>
+                    </span>
+                </div>
+                <div class="ai-telemetry-grid">
+                    <div class="ai-telemetry-metric"><span>Provider</span><strong data-telemetry-value="provider">N/A</strong></div>
+                    <div class="ai-telemetry-metric"><span>Model</span><strong data-telemetry-value="model">N/A</strong></div>
+                    <div class="ai-telemetry-metric"><span>Elapsed Time</span><strong data-telemetry-value="elapsed_ms">N/A</strong></div>
+                    <div class="ai-telemetry-metric"><span>Input Tokens</span><strong data-telemetry-value="input_tokens">N/A</strong></div>
+                    <div class="ai-telemetry-metric"><span>Output Tokens</span><strong data-telemetry-value="output_tokens">N/A</strong></div>
+                    <div class="ai-telemetry-metric"><span>Total Tokens</span><strong data-telemetry-value="total_tokens">N/A</strong></div>
+                    <div class="ai-telemetry-metric ai-telemetry-throughput">
+                        <span>Throughput</span>
+                        <strong data-telemetry-value="throughput_tps">N/A</strong>
+                        <small data-telemetry-throughput-label></small>
+                    </div>
+                    <div class="ai-telemetry-metric"><span>Temperature</span><strong data-telemetry-value="temperature">N/A</strong></div>
+                    <div class="ai-telemetry-metric"><span>Context Window</span><strong data-telemetry-value="context_window">N/A</strong></div>
+                    <div class="ai-telemetry-metric"><span>Output Limit</span><strong data-telemetry-value="output_limit_tokens">N/A</strong></div>
+                    <div class="ai-telemetry-metric"><span>Model Load Time</span><strong data-telemetry-value="model_load_ms">N/A</strong></div>
+                    <div class="ai-telemetry-metric"><span>Prompt Evaluation</span><strong data-telemetry-value="prompt_eval_time_ms">N/A</strong></div>
+                    <!-- <div class="ai-telemetry-metric"><span>Generation Time</span><strong data-telemetry-value="generation_time_ms">N/A</strong></div> -->
+                </div>
+            </section>
+
+            <!-- <div class="ai-sidebar-note">
                 <i class="fa-solid fa-circle-info"></i>
                 <div>
                     <strong>ABOUT THIS ASSISTANT</strong>
@@ -77,8 +95,7 @@
                         knowledge base. An AI API is not yet connected.
                     </p>
                 </div>
-            </div>
-
+            </div> -->
         </aside>
 
         <!-- CHAT PANEL -->

@@ -267,29 +267,62 @@ portfolioSectionTitle(
 
             <article class="glass project-detail-card">
 
-                <!-- PROJECT IMAGE -->
+                <!-- PROJECT IMAGE — HOVER FLIP -->
 
-                <div class="project-visual">
+                <div class="project-visual project-flip-container">
 
-                    <?php if ($imageUrl !== ''): ?>
+                    <div class="project-flip-card">
 
-                        <img src="<?= e($imageUrl) ?>" alt="<?= e($project['title']) ?> project preview" class="project-preview-image" loading="lazy" decoding="async" data-fullscreen-src="<?= e($imageUrl) ?>" data-image-title="<?= e($project['title']) ?>" role="button" tabindex="0" aria-label="View <?= e($project['title']) ?> image in fullscreen">
+                        <!-- FRONT: PLACEHOLDER -->
 
-                    <?php else: ?>
+                        <div class="project-flip-front">
 
-                        <div class="project-placeholder">
+                            <div class="project-placeholder">
 
-                            <span class="placeholder-grid"></span>
+                                <span class="placeholder-grid"></span>
 
-                            <i class="fa-solid fa-code"></i>
+                                <div class="project-placeholder-content">
 
-                            <small>
-                                PROJECT PREVIEW / <?= e($entryNumber) ?>
-                            </small>
+                                    <i class="fa-solid fa-image"></i>
+
+                                    <small>
+                                        PROJECT PREVIEW / <?= e($entryNumber) ?>
+                                    </small>
+
+                                    <span class="project-preview-hint">
+                                        <i class="fa-solid fa-arrow-rotate-right"></i>
+                                        HOVER TO PREVIEW
+                                    </span>
+
+                                </div>
+
+                            </div>
 
                         </div>
 
-                    <?php endif; ?>
+                        <!-- BACK: ACTUAL IMAGE -->
+
+                        <div class="project-flip-back">
+
+                            <?php if ($imageUrl !== ''): ?>
+
+                                <img src="<?= e($imageUrl) ?>" alt="<?= e($project['title']) ?> project preview" class="project-preview-image" loading="lazy" decoding="async" data-fullscreen-src="<?= e($imageUrl) ?>" data-image-title="<?= e($project['title']) ?>" role="button" tabindex="0" aria-label="View <?= e($project['title']) ?> image in fullscreen">
+
+                            <?php else: ?>
+
+                                <div class="project-image-unavailable">
+
+                                    <i class="fa-regular fa-image"></i>
+
+                                    <span>IMAGE NOT AVAILABLE</span>
+
+                                </div>
+
+                            <?php endif; ?>
+
+                        </div>
+
+                    </div>
 
                 </div>
 

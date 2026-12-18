@@ -1,6 +1,3 @@
-
-
-
 $(document).ready(function () {
     "use strict";
 
@@ -8,49 +5,208 @@ $(document).ready(function () {
     // 0. BASIC BROWSER INSPECTION RESTRICTIONS
     // =========================================================
 
-    (function protectInterface() {
+    // (function protectInterface() {
+    //     "use strict";
+
+    //     // Disable right-click context menu.
+    //     document.addEventListener("contextmenu", function (event) {
+    //         event.preventDefault();
+    //     });
+
+    //     // Block common inspection shortcuts.
+    //     // Ctrl + U is intentionally allowed.
+    //     document.addEventListener("keydown", function (event) {
+    //         const key = event.key.toLowerCase();
+    //         const ctrlOrMeta = event.ctrlKey || event.metaKey;
+
+    //         // F12 - Developer Tools
+    //         if (key === "f12") {
+    //             event.preventDefault();
+    //             event.stopPropagation();
+    //             return false;
+    //         }
+
+    //         // Ctrl + Shift + I - Developer Tools
+    //         // Ctrl + Shift + J - Console
+    //         // Ctrl + Shift + C - Inspect Element
+    //         if (
+    //             ctrlOrMeta &&
+    //             event.shiftKey &&
+    //             ["i", "j", "c"].includes(key)
+    //         ) {
+    //             event.preventDefault();
+    //             event.stopPropagation();
+    //             return false;
+    //         }
+
+    //         // Ctrl + S - Save Page
+    //         if (ctrlOrMeta && key === "s") {
+    //             event.preventDefault();
+    //             event.stopPropagation();
+    //             return false;
+    //         }
+
+    //         // Ctrl + U is deliberately not blocked.
+    //     }, true);
+    // })();
+
+    /* =========================================================
+   PROJECT CARD — FLIP SOUND EFFECT
+========================================================= */
+
+    (function () {
         "use strict";
 
-        // Disable right-click context menu.
-        document.addEventListener("contextmenu", function (event) {
-            event.preventDefault();
-        });
+        const flipSound = new Audio("assets/audio/flip-card.mp3");
 
-        // Block common inspection shortcuts.
-        // Ctrl + U is intentionally allowed.
-        document.addEventListener("keydown", function (event) {
-            const key = event.key.toLowerCase();
-            const ctrlOrMeta = event.ctrlKey || event.metaKey;
+        flipSound.preload = "auto";
+        flipSound.volume = 0.45;
 
-            // F12 - Developer Tools
-            if (key === "f12") {
-                event.preventDefault();
-                event.stopPropagation();
-                return false;
+        let lastFlipTime = 0;
+
+        function playFlipSound() {
+            const now = Date.now();
+
+            // Prevent repeated playback from rapid hover events.
+            if (now - lastFlipTime < 250) return;
+
+            lastFlipTime = now;
+
+            flipSound.currentTime = 0;
+
+            flipSound.play().catch(() => {
+                // Ignore browser autoplay restrictions.
+            });
+        }
+
+        // Flip forward when hovering.
+        $(document).on(
+            "mouseenter",
+            ".project-flip-container",
+            playFlipSound
+        );
+
+        // Flip backward when leaving.
+        $(document).on(
+            "mouseleave",
+            ".project-flip-container",
+            playFlipSound
+        );
+
+    })();
+
+    /*
+    |--------------------------------------------------------------------------
+    | AI PROMPT BUTTON STATE
+    |--------------------------------------------------------------------------
+    */
+
+    function setAIPromptButtonsDisabled(disabled) {
+
+        $(".ai-prompt-list button")
+            .prop("disabled", disabled)
+            .toggleClass("disabled", disabled)
+            .attr("aria-disabled", disabled ? "true" : "false");
+
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | MARKOS AI — LIVE MESSAGE TIMESTAMPS
+    |--------------------------------------------------------------------------
+    */
+
+    (function () {
+        "use strict";
+
+        const TIMESTAMP_SELECTOR = ".ai-response-source";
+
+        function formatAITimestamp(timestamp) {
+            const date = new Date(Number(timestamp));
+            const now = new Date();
+
+            if (Number.isNaN(date.getTime())) {
+                return "";
             }
 
-            // Ctrl + Shift + I - Developer Tools
-            // Ctrl + Shift + J - Console
-            // Ctrl + Shift + C - Inspect Element
-            if (
-                ctrlOrMeta &&
-                event.shiftKey &&
-                ["i", "j", "c"].includes(key)
-            ) {
-                event.preventDefault();
-                event.stopPropagation();
-                return false;
+            const elapsed = Math.max(0, now.getTime() - date.getTime());
+
+            const seconds = Math.floor(elapsed / 1000);
+            const minutes = Math.floor(elapsed / 60000);
+
+            // Less than one minute
+            if (minutes < 1) {
+                return "Just now";
             }
 
-            // Ctrl + S - Save Page
-            if (ctrlOrMeta && key === "s") {
-                event.preventDefault();
-                event.stopPropagation();
-                return false;
+            // Between one and 59 minutes
+            if (minutes < 60) {
+                return minutes === 1
+                    ? "1 minute ago"
+                    : `${minutes} minutes ago`;
             }
 
-            // Ctrl + U is deliberately not blocked.
-        }, true);
+            const sameDay =
+                date.getFullYear() === now.getFullYear() &&
+                date.getMonth() === now.getMonth() &&
+                date.getDate() === now.getDate();
+
+            // Same day: show local time
+            if (sameDay) {
+                return new Intl.DateTimeFormat("en-PH", {
+                    hour: "numeric",
+                    minute: "2-digit",
+                    hour12: true
+                }).format(date).toLowerCase();
+            }
+
+            // Previous seven days: show weekday and time
+            if (elapsed < 7 * 24 * 60 * 60 * 1000) {
+                return new Intl.DateTimeFormat("en-PH", {
+                    weekday: "long",
+                    hour: "numeric",
+                    minute: "2-digit",
+                    hour12: true
+                }).format(date);
+            }
+
+            // Older messages: show complete date and time
+            return new Intl.DateTimeFormat("en-PH", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+                hour: "numeric",
+                minute: "2-digit",
+                hour12: true
+            }).format(date);
+        }
+
+        function updateAITimestamps() {
+            document.querySelectorAll(TIMESTAMP_SELECTOR).forEach(element => {
+                const timestamp = element.dataset.timestamp;
+
+                if (!timestamp) {
+                    return;
+                }
+
+                const formatted = formatAITimestamp(timestamp);
+
+                if (formatted && element.textContent !== formatted) {
+                    element.textContent = formatted;
+                }
+            });
+        }
+
+        // Update immediately
+        updateAITimestamps();
+
+        // Keep timestamps updated while the page remains open
+        setInterval(updateAITimestamps, 15000);
+
+        // Make the updater available to the chat handler
+        window.updateAITimestamps = updateAITimestamps;
+        window.formatAITimestamp = formatAITimestamp;
+
     })();
 
     // =========================================================
@@ -743,7 +899,8 @@ $(document).ready(function () {
             "/var/www/html/projects.html": "<!-- MARKOS projects page resource -->",
             "/var/www/html/journey.html": "<!-- MARKOS journey page resource -->",
             "/var/www/html/contact.html": "<!-- MARKOS contact page resource -->",
-            "/var/www/html/ai.html": "<!-- MARKOS AI Assistant resource -->"
+            "/var/www/html/ai.html": "<!-- MARKOS AI Assistant resource -->",
+            "/var/www/html/cv.html": "<!-- MARKOS CV viewer resource -->"
         };
 
         const DIRECTORIES = [
@@ -786,7 +943,8 @@ $(document).ready(function () {
             "projects.html": "projects",
             "journey.html": "journey",
             "contact.html": "contact",
-            "ai.html": "ai"
+            "ai.html": "ai",
+            "cv.html": "cv"
         };
 
         const PORTFOLIO_PAGES = {
@@ -801,7 +959,8 @@ $(document).ready(function () {
             "journey.html": "journey",
             "contact.sh": "contact",
             "contact.html": "contact",
-            "ai.html": "ai"
+            "ai.html": "ai",
+            "cv.html": "cv"
         };
 
         // =========================================================
@@ -1050,27 +1209,301 @@ $(document).ready(function () {
         // =========================================================
 
         function formatAIResponse(response) {
+
             if (typeof response !== "string" || !response.trim()) {
-                return "<p>No response was generated.</p>";
+                return '<p class="ai-empty-response">No response was generated.</p>';
             }
+
+            // -----------------------------------------------------
+            // FALLBACK IF MARKDOWN LIBRARIES ARE UNAVAILABLE
+            // -----------------------------------------------------
 
             if (
                 typeof marked === "undefined" ||
                 typeof DOMPurify === "undefined"
             ) {
+
                 console.error("MARKOS AI: Markdown libraries are unavailable.");
 
-                return "<p>" + escapeHTML(response).replace(/\n/g, "<br>") + "</p>";
+                return (
+                    '<div class="ai-response-content">' +
+                    '<p class="ai-plain-response">' +
+                    escapeHTML(response).replace(/\n/g, "<br>") +
+                    '</p>' +
+                    '</div>'
+                );
             }
 
-            const html = marked.parse(response, {
-                breaks: true,
-                gfm: true
-            });
+            try {
 
-            return DOMPurify.sanitize(html, {
-                USE_PROFILES: { html: true }
-            });
+                // -------------------------------------------------
+                // MARKDOWN PARSING
+                // -------------------------------------------------
+
+                const rawHTML = marked.parse(response, {
+                    gfm: true,
+                    breaks: true,
+                    pedantic: false
+                });
+
+                // -------------------------------------------------
+                // SANITIZE GENERATED HTML
+                // -------------------------------------------------
+
+                const cleanHTML = DOMPurify.sanitize(rawHTML, {
+                    USE_PROFILES: {
+                        html: true
+                    },
+
+                    FORBID_TAGS: [
+                        "script",
+                        "iframe",
+                        "object",
+                        "embed",
+                        "form",
+                        "input",
+                        "textarea",
+                        "style"
+                    ],
+
+                    FORBID_ATTR: [
+                        "onerror",
+                        "onclick",
+                        "onload",
+                        "onmouseover",
+                        "onfocus"
+                    ]
+                });
+
+                // -------------------------------------------------
+                // BUILD FORMATTED RESPONSE DOM
+                // -------------------------------------------------
+
+                const template = document.createElement("template");
+
+                template.innerHTML = cleanHTML;
+
+                const fragment = template.content;
+
+                // -------------------------------------------------
+                // HEADINGS
+                // -------------------------------------------------
+
+                fragment.querySelectorAll("h1, h2, h3, h4, h5, h6")
+                    .forEach(function (heading) {
+
+                        heading.classList.add("ai-response-heading");
+
+                        heading.classList.add(
+                            "ai-heading-" + heading.tagName.toLowerCase()
+                        );
+                    });
+
+                // -------------------------------------------------
+                // PARAGRAPHS
+                // -------------------------------------------------
+
+                fragment.querySelectorAll("p").forEach(function (paragraph) {
+
+                    paragraph.classList.add("ai-response-paragraph");
+
+                });
+
+                // -------------------------------------------------
+                // LISTS
+                // -------------------------------------------------
+
+                fragment.querySelectorAll("ul, ol").forEach(function (list) {
+
+                    list.classList.add("ai-response-list");
+
+                });
+
+                // -------------------------------------------------
+                // BLOCKQUOTES
+                // -------------------------------------------------
+
+                fragment.querySelectorAll("blockquote")
+                    .forEach(function (quote) {
+
+                        quote.classList.add("ai-response-quote");
+
+                    });
+
+                // -------------------------------------------------
+                // TABLES
+                // -------------------------------------------------
+
+                fragment.querySelectorAll("table").forEach(function (table) {
+
+                    table.classList.add("ai-response-table");
+
+                    const wrapper = document.createElement("div");
+
+                    wrapper.className = "ai-table-wrapper";
+
+                    table.parentNode.insertBefore(wrapper, table);
+
+                    wrapper.appendChild(table);
+
+                });
+
+                // -------------------------------------------------
+                // LINKS
+                // -------------------------------------------------
+
+                fragment.querySelectorAll("a").forEach(function (link) {
+
+                    const href = link.getAttribute("href") || "";
+
+                    // Only allow safe URL protocols.
+                    const safeURL = /^(https?:|mailto:|\/|#)/i.test(href);
+
+                    if (!safeURL) {
+
+                        link.removeAttribute("href");
+
+                    } else if (/^https?:/i.test(href)) {
+
+                        link.setAttribute("target", "_blank");
+
+                        link.setAttribute("rel", "noopener noreferrer");
+
+                    }
+
+                    link.classList.add("ai-response-link");
+
+                });
+
+                // -------------------------------------------------
+                // INLINE CODE
+                // -------------------------------------------------
+
+                fragment.querySelectorAll("code").forEach(function (code) {
+
+                    if (!code.closest("pre")) {
+
+                        code.classList.add("ai-inline-code");
+
+                    }
+
+                });
+
+                // -------------------------------------------------
+                // CODE BLOCKS
+                // -------------------------------------------------
+
+                fragment.querySelectorAll("pre").forEach(function (pre) {
+
+                    const code = pre.querySelector("code");
+
+                    if (!code) return;
+
+                    const languageClass = Array.from(code.classList)
+                        .find(function (className) {
+                            return className.startsWith("language-");
+                        });
+
+                    const language = languageClass
+                        ? languageClass.replace("language-", "")
+                        : "CODE";
+
+                    const wrapper = document.createElement("div");
+
+                    wrapper.className = "ai-code-wrapper";
+
+                    // Code header.
+                    const header = document.createElement("div");
+
+                    header.className = "ai-code-header";
+
+                    const languageLabel = document.createElement("span");
+
+                    languageLabel.className = "ai-code-language";
+
+                    languageLabel.textContent = language.toUpperCase();
+
+                    // Copy button.
+                    const copyButton = document.createElement("button");
+
+                    copyButton.type = "button";
+
+                    copyButton.className = "ai-code-copy";
+
+                    copyButton.setAttribute("data-copy-code", "");
+
+                    copyButton.innerHTML =
+                        '<i class="fa-regular fa-copy"></i>' +
+                        '<span>Copy</span>';
+
+                    header.appendChild(languageLabel);
+
+                    header.appendChild(copyButton);
+
+                    // Insert wrapper around the code block.
+                    pre.parentNode.insertBefore(wrapper, pre);
+
+                    wrapper.appendChild(header);
+
+                    wrapper.appendChild(pre);
+
+                    pre.classList.add("ai-code-block");
+
+                    // Optional syntax highlighting.
+                    if (
+                        typeof hljs !== "undefined" &&
+                        typeof hljs.highlightElement === "function"
+                    ) {
+
+                        try {
+                            hljs.highlightElement(code);
+                        } catch (error) {
+                            console.warn(
+                                "MARKOS AI: Syntax highlighting failed.",
+                                error
+                            );
+                        }
+                    }
+
+                });
+
+                // -------------------------------------------------
+                // HORIZONTAL RULES
+                // -------------------------------------------------
+
+                fragment.querySelectorAll("hr").forEach(function (hr) {
+
+                    hr.classList.add("ai-response-divider");
+
+                });
+
+                // -------------------------------------------------
+                // RETURN FINAL HTML
+                // -------------------------------------------------
+
+                const output = document.createElement("div");
+
+                output.className = "ai-response-content";
+
+                output.appendChild(fragment);
+
+                return output.innerHTML;
+
+            } catch (error) {
+
+                console.error(
+                    "MARKOS AI: Response formatting failed.",
+                    error
+                );
+
+                return (
+                    '<div class="ai-response-content">' +
+                    '<p class="ai-plain-response">' +
+                    escapeHTML(response).replace(/\n/g, "<br>") +
+                    '</p>' +
+                    '</div>'
+                );
+            }
         }
 
         function terminal(message, type = "terminal-response") {
@@ -1187,6 +1620,25 @@ $(document).ready(function () {
         // 8. UNIVERSAL LOADING OVERLAY
         // =========================================================
 
+        function positionResultLoader() {
+            const resultArea = elements.resultArea[0];
+            const resultLoader = elements.resultLoader[0];
+
+            if (!resultArea || !resultLoader || resultLoader.hidden) return;
+
+            resultLoader.style.top = resultArea.scrollTop + "px";
+            resultLoader.style.bottom = "auto";
+            resultLoader.style.height = resultArea.clientHeight + "px";
+        }
+
+        elements.resultArea
+            .off("scroll.resultLoader")
+            .on("scroll.resultLoader", positionResultLoader);
+
+        $(window)
+            .off("resize.resultLoader")
+            .on("resize.resultLoader", positionResultLoader);
+
         function showResultLoader(command) {
             if (!elements.resultLoader.length) return;
 
@@ -1210,6 +1662,8 @@ $(document).ready(function () {
             elements.resultLoader
                 .prop("hidden", false)
                 .removeClass("is-leaving");
+
+            positionResultLoader();
 
             elements.resultArea.attr("aria-busy", "true");
 
@@ -1247,6 +1701,10 @@ $(document).ready(function () {
                 elements.resultLoader
                     .prop("hidden", true)
                     .removeClass("is-leaving");
+
+                elements.resultLoader[0].style.top = "";
+                elements.resultLoader[0].style.bottom = "";
+                elements.resultLoader[0].style.height = "";
             }, 230);
         }
 
@@ -2281,12 +2739,17 @@ $(document).ready(function () {
                 .removeClass("is-error")
                 .prop("hidden", true);
 
+            elements.standardOutput
+                .empty()
+                .prop("hidden", true);
+
             elements.pageContent
                 .empty()
                 .prop("hidden", true);
 
             elements.resultPlaceholder.prop("hidden", false);
 
+            elements.resultArea.scrollTop(0);
             elements.outputPath.text(state.currentDirectory);
         }
 
@@ -2305,7 +2768,7 @@ $(document).ready(function () {
 
             wget: "wget - download an approved public file\n\nUsage: wget FILE\n\nAvailable file:\n  /var/www/html/assets/docs/Mark_Chito_Anteja_CV.pdf\n\nDownloads the portfolio CV through the browser.",
 
-            browser: "browser - render a portfolio HTML resource in the main display\n\nUsage: browser /var/www/html/FILE.html\n\nAvailable files:\n  home.html\n  about.html\n  skills.html\n  projects.html\n  journey.html\n  contact.html\n  ai.html\n\nThis is a custom MARKOS command. It loads the selected portfolio page using AJAX in the existing display.",
+            browser: "browser - render a portfolio HTML resource in the main display\n\nUsage: browser /var/www/html/FILE.html\n\nAvailable files:\n  home.html\n  about.html\n  skills.html\n  projects.html\n  journey.html\n  contact.html\n  ai.html\n  cv.html\n\nThis is a custom MARKOS command. It loads the selected portfolio page using AJAX in the existing display.",
 
             launch: "launch - start an installed MARKOS application\n\nUsage: launch APPLICATION\n\nAvailable applications:\n  ai              MARKOS AI Assistant\n  markos-ai       MARKOS AI Assistant\n\nOptions:\n  --list, -l      List installed applications\n\nExamples:\n  launch ai\n  launch markos-ai\n  launch --list",
 
@@ -2413,6 +2876,7 @@ $(document).ready(function () {
                 "  browser /var/www/html/journey.html",
                 "  browser /var/www/html/contact.html",
                 "  browser /var/www/html/ai.html",
+                "  browser /var/www/html/cv.html",
                 "",
                 "Note: This is a simulated Linux environment.",
                 "Application commands are managed by the MARKOS shell.",
@@ -2625,7 +3089,8 @@ $(document).ready(function () {
                 "projects",
                 "journey",
                 "contact",
-                "ai"
+                "ai",
+                "cv"
             ];
 
             const commandName = options.commandName || "cat";
@@ -2942,7 +3407,7 @@ $(document).ready(function () {
                     }
 
                     output.push("● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●");
-                    
+
                     printOutput(output.join("\n"));
                     break;
                 }
@@ -3292,14 +3757,25 @@ $(document).ready(function () {
         );
 
 
+
+
         // =========================================================
-        // MARKOS AI — CHAT SUBMISSION
+        // MARKOS AI — SMOOTH REAL-TIME STREAMING CHAT
+        // Supports:
+        // - Ollama NDJSON streaming
+        // - Groq JSON responses
+        // - Local FAQ fallback
+        // - Immediate auto-scroll
+        // - Smooth batched text rendering
+        // - Live Markdown formatting
+        // - Futuristic typing sound effects
         // =========================================================
 
         $(document).on(
             "submit",
             "#pageContent #aiPlaygroundForm",
-            function (event) {
+            async function (event) {
+
                 event.preventDefault();
 
                 const form = $(this);
@@ -3311,141 +3787,541 @@ $(document).ready(function () {
 
                 const message = String(input.val() || "").trim();
 
-                if (!message) return;
-
-                if (!messages.length) {
-                    console.error("MARKOS AI: #aiPlaygroundMessages was not found.");
-                    return;
-                }
+                if (!message || !messages.length) return;
 
                 form.data("processing", true);
 
-                // -------------------------------------------------
-                // DISPLAY USER MESSAGE
-                // -------------------------------------------------
+                const messageContainer = messages[0];
+
+                // -----------------------------------------------------
+                // SCROLL MANAGEMENT
+                // -----------------------------------------------------
+
+                function scrollToBottom(smooth = false) {
+
+                    if (!messageContainer) return;
+
+                    messageContainer.scrollTo({
+                        top: messageContainer.scrollHeight,
+                        behavior: smooth ? "smooth" : "auto"
+                    });
+                }
+
+                function scrollAfterLayout(smooth = false) {
+
+                    requestAnimationFrame(function () {
+                        scrollToBottom(smooth);
+                    });
+                }
+
+                // -----------------------------------------------------
+                // FUTURISTIC TYPING SOUND
+                // Uses Web Audio API. No external audio files needed.
+                // -----------------------------------------------------
+
+                let audioContext = null;
+                let lastSoundTime = 0;
+                let soundCounter = 0;
+
+                function initializeAudio() {
+
+                    try {
+
+                        const AudioContextClass =
+                            window.AudioContext || window.webkitAudioContext;
+
+                        if (!AudioContextClass) return;
+
+                        if (!audioContext) {
+                            audioContext = new AudioContextClass();
+                        }
+
+                        if (audioContext.state === "suspended") {
+                            audioContext.resume().catch(() => { });
+                        }
+
+                    } catch (error) {
+
+                        console.warn("MARKOS AI: Audio unavailable.", error);
+                    }
+                }
+
+                // Initialize audio during the user's submit interaction.
+                initializeAudio();
+
+                // -----------------------------------------------------
+                // USER MESSAGE
+                // -----------------------------------------------------
 
                 const userMessage = $(`
-            <div class="ai-message ai-message-user">
-                <div class="ai-message-avatar">
-                    <i class="fa-solid fa-user"></i>
-                </div>
+                    <div class="ai-message ai-message-user">
+                        <div class="ai-message-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
 
-                <div class="ai-message-content">
-                    <div class="ai-message-label">
-                        YOU <span>JUST NOW</span>
+                        <div class="ai-message-content">
+                            <div class="ai-message-label">
+                                YOU
+                                <span class="ai-response-source">Just now</span>
+                            </div>
+
+                            <div class="ai-message-bubble"></div>
+                        </div>
                     </div>
-
-                    <div class="ai-message-bubble"></div>
-                </div>
-            </div>
-        `);
+                `);
 
                 userMessage.find(".ai-message-bubble").text(message);
 
                 messages.append(userMessage);
 
+                // Initialize timestamp
+                userMessage.find(".ai-response-source")
+                    .attr("data-timestamp", Date.now());
+
+                if (window.updateAITimestamps) {
+                    window.updateAITimestamps();
+                }
+
+                scrollAfterLayout(true);
+
                 input.val("").prop("disabled", true);
                 button.prop("disabled", true);
 
-                // -------------------------------------------------
-                // THREE-DOT TYPING INDICATOR
-                // -------------------------------------------------
+                setAIPromptButtonsDisabled(true);
+
+                // -----------------------------------------------------
+                // TYPING INDICATOR
+                // -----------------------------------------------------
 
                 const typingIndicator = $(`
-            <div class="ai-message ai-message-assistant ai-typing">
-                <div class="ai-message-avatar">
-                    <i class="fa-solid fa-robot"></i>
-                </div>
+                    <div class="ai-message ai-message-assistant ai-typing">
+                        <div class="ai-message-avatar">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
 
-                <div class="ai-message-content">
-                    <div class="ai-message-label">MARKOS AI</div>
+                        <div class="ai-message-content">
+                            <div class="ai-message-label">MARKOS AI</div>
 
-                    <div class="ai-message-bubble ai-typing-bubble">
-                        <span class="ai-typing-dots">
-                            <i></i>
-                            <i></i>
-                            <i></i>
-                        </span>
+                            <div class="ai-message-bubble ai-typing-bubble">
+                                <span class="ai-typing-dots">
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
-        `);
+                `);
 
                 messages.append(typingIndicator);
 
-                messages.scrollTop(messages[0].scrollHeight);
+                // Scroll again after the typing indicator is inserted.
+                scrollAfterLayout(false);
 
-                // -------------------------------------------------
-                // REMOVE TYPING INDICATOR BEFORE SHOWING RESPONSE
-                // -------------------------------------------------
-
-                function stopThinkingIndicator() {
-                    return new Promise(function (resolve) {
-
-                        // Stop existing animations and hide the indicator.
-                        typingIndicator.stop(true, true).fadeOut(180, function () {
-
-                            // Completely remove the indicator.
-                            typingIndicator.remove();
-
-                            // Confirm removal before displaying the response.
-                            resolve();
-                        });
-
-                    });
+                function removeTypingIndicator() {
+                    typingIndicator.stop(true, true).remove();
                 }
 
-                // -------------------------------------------------
-                // RENDER ASSISTANT RESPONSE
-                // -------------------------------------------------
+                // -----------------------------------------------------
+                // ASSISTANT MESSAGE
+                // -----------------------------------------------------
 
-                function displayAssistantMessage(reply, source) {
+                let assistantMessage = null;
+
+                let finalText = "";
+                let responseSource = "ollama";
+
+                let streamCompleted = false;
+                let streamError = false;
+                let telemetryTimer = null;
+                let telemetryStartedAt = null;
+                let telemetryData = {
+                    provider: null,
+                    model: null,
+                    status: "INITIALIZING",
+                    elapsed_ms: null,
+                    input_tokens: null,
+                    output_tokens: null,
+                    total_tokens: null,
+                    throughput_tps: null,
+                    throughput_label: null,
+                    temperature: null,
+                    context_window: null,
+                    output_limit_tokens: null,
+                    model_load_ms: null,
+                    prompt_eval_time_ms: null,
+                    generation_time_ms: null,
+                    output_tokens_estimated: false
+                };
+
+                function formatTelemetryTime(milliseconds) {
+
+                    if (
+                        milliseconds === null ||
+                        milliseconds === undefined ||
+                        milliseconds === "" ||
+                        !Number.isFinite(Number(milliseconds)) ||
+                        Number(milliseconds) < 0
+                    ) {
+                        return "N/A";
+                    }
+
+                    const totalMilliseconds = Math.round(Number(milliseconds));
+                    const minutes = Math.floor(totalMilliseconds / 60000);
+                    const seconds = Math.floor((totalMilliseconds % 60000) / 1000);
+                    const remainder = totalMilliseconds % 1000;
+
+                    if (minutes > 0) {
+                        return `${minutes}:${String(seconds).padStart(2, "0")}.${String(remainder).padStart(3, "0")}`;
+                    }
+
+                    return `${seconds}.${String(remainder).padStart(3, "0")} s`;
+                }
+
+                function renderTelemetry() {
+
+                    const panel = $("#pageContent #aiTelemetryPanel");
+
+                    if (!panel.length) return;
+
+                    const status = [
+                        "INITIALIZING",
+                        "GENERATING",
+                        "COMPLETED",
+                        "FALLBACK",
+                        "FAILED"
+                    ].includes(telemetryData.status)
+                        ? telemetryData.status
+                        : "INITIALIZING";
+
+                    panel
+                        .removeClass("is-initializing is-generating is-completed is-fallback is-failed")
+                        .addClass(`is-${status.toLowerCase()}`);
+
+                    panel.find("[data-telemetry-status]").text(status);
+
+                    const formatCount = function (value, estimated) {
+                        if (!Number.isFinite(Number(value))) return "N/A";
+                        const count = Number(value).toLocaleString();
+                        return estimated
+                            ? `~ ${count} tokens`
+                            : `${count} tokens`;
+                    };
+
+                    const formatValue = function (key, value) {
+
+                        if (value === null || value === undefined || value === "") {
+                            return "N/A";
+                        }
+
+                        switch (key) {
+                            case "input_tokens":
+                            case "output_tokens":
+                            case "total_tokens":
+                                return formatCount(
+                                    value,
+                                    key === "output_tokens" &&
+                                    telemetryData.output_tokens_estimated
+                                );
+                            case "elapsed_ms":
+                            case "model_load_ms":
+                            case "prompt_eval_time_ms":
+                            case "generation_time_ms":
+                                return formatTelemetryTime(value);
+                            case "throughput_tps":
+                                return Number.isFinite(Number(value))
+                                    ? `${Number(value).toFixed(2)} tok/s`
+                                    : "N/A";
+                            case "context_window":
+                                return `${Number(value).toLocaleString()} tokens`;
+                            case "output_limit_tokens":
+                                return typeof value === "number"
+                                    ? `${value.toLocaleString()} tokens`
+                                    : String(value);
+                            case "temperature":
+                                return Number.isFinite(Number(value))
+                                    ? Number(value).toFixed(2)
+                                    : String(value);
+                            default:
+                                return String(value);
+                        }
+                    };
+
+                    [
+                        "provider",
+                        "model",
+                        "elapsed_ms",
+                        "input_tokens",
+                        "output_tokens",
+                        "total_tokens",
+                        "throughput_tps",
+                        "temperature",
+                        "context_window",
+                        "output_limit_tokens",
+                        "model_load_ms",
+                        "prompt_eval_time_ms",
+                        "generation_time_ms"
+                    ].forEach(function (key) {
+                        panel
+                            .find(`[data-telemetry-value="${key}"]`)
+                            .text(formatValue(key, telemetryData[key]));
+                    });
+
+                    panel
+                        .find("[data-telemetry-throughput-label]")
+                        .text(telemetryData.throughput_label || "");
+                }
+
+                function updateTelemetry(data) {
+
+                    if (!data || typeof data !== "object") return;
+
+                    Object.keys(data).forEach(function (key) {
+
+                        const value = data[key];
+
+                        if (value === null || value === undefined) return;
+
+                        if (key === "output_tokens_estimated") {
+                            telemetryData.output_tokens_estimated = value === true;
+                            return;
+                        }
+
+                        if (key === "output_tokens") {
+                            if (!Number.isFinite(Number(value))) return;
+                            telemetryData.output_tokens = Number(value);
+                            telemetryData.output_tokens_estimated = false;
+                            return;
+                        }
+
+                        telemetryData[key] = value;
+                    });
+
+                    renderTelemetry();
+                }
+
+                function startTelemetryTimer() {
+
+                    stopTelemetryTimer();
+                    telemetryStartedAt = performance.now();
+
+                    const refreshElapsedTime = function () {
+                        updateTelemetry({
+                            elapsed_ms: performance.now() - telemetryStartedAt
+                        });
+                    };
+
+                    refreshElapsedTime();
+                    telemetryTimer = setInterval(refreshElapsedTime, 250);
+                }
+
+                function stopTelemetryTimer() {
+
+                    if (telemetryTimer !== null) {
+                        clearInterval(telemetryTimer);
+                        telemetryTimer = null;
+                    }
+
+                    if (
+                        telemetryStartedAt !== null &&
+                        !Number.isFinite(Number(telemetryData.elapsed_ms))
+                    ) {
+                        telemetryData.elapsed_ms = performance.now() - telemetryStartedAt;
+                        renderTelemetry();
+                    }
+
+                    telemetryStartedAt = null;
+                }
+
+                function createFinalMessage() {
+
+                    if (assistantMessage) return;
+
+                    assistantMessage = $(`
+                        <div class="ai-message ai-message-assistant">
+                            <div class="ai-message-avatar">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+
+                            <div class="ai-message-content">
+                                <div class="ai-message-label">
+                                    MARKOS AI
+                                    <span class="ai-response-source">
+                                        Just now
+                                    </span>
+                                </div>
+
+                                <div class="ai-message-bubble ai-message-formatted"></div>
+                            </div>
+                        </div>
+                    `);
+
+                    messages.append(assistantMessage);
+
+                    scrollAfterLayout(false);
+                }
+
+                // -----------------------------------------------------
+                // SMOOTH TEXT RENDERING
+                //
+                // Ollama can send many tiny chunks.
+                // Instead of redrawing for every chunk, we collect them
+                // and update the display at controlled intervals.
+                // -----------------------------------------------------
+
+                let renderTimer = null;
+
+                function renderAssistantText() {
+
+                    if (!assistantMessage || !finalText) return;
+
+                    const bubble = assistantMessage.find(
+                        ".ai-message-bubble"
+                    );
+
+                    // Format the accumulated response immediately.
+                    if (typeof formatAIResponse === "function") {
+
+                        bubble.html(formatAIResponse(finalText));
+
+                    } else {
+
+                        // Safe fallback if the formatter is unavailable.
+                        bubble.text(finalText);
+                    }
+
+                    scrollToBottom(false);
+                }
+
+                function scheduleRender() {
+
+                    if (renderTimer !== null) return;
+
+                    // Batch incoming chunks to reduce unnecessary DOM updates.
+                    renderTimer = setTimeout(function () {
+
+                        renderTimer = null;
+
+                        requestAnimationFrame(function () {
+                            renderAssistantText();
+                        });
+
+                    }, 45);
+                }
+
+                function flushPendingRender() {
+
+                    if (renderTimer !== null) {
+
+                        clearTimeout(renderTimer);
+                        renderTimer = null;
+                    }
+
+                    renderAssistantText();
+                }
+
+                // -----------------------------------------------------
+                // APPEND GENERATED TEXT
+                // -----------------------------------------------------
+
+                function appendFinalContent(text) {
+
+                    if (typeof text !== "string" || !text) return;
+
+                    removeTypingIndicator();
+                    createFinalMessage();
+
+                    // Accumulate incoming text.
+                    finalText += text;
+
+                    updateTelemetry({
+                        status: "GENERATING",
+                        output_tokens: Math.ceil(finalText.length / 4),
+                        output_tokens_estimated: true
+                    });
+
+                    // Schedule smooth rendering.
+                    scheduleRender();
+                }
+
+                // -----------------------------------------------------
+                // FINISH RESPONSE
+                // -----------------------------------------------------
+
+
+                function finishFinalMessage(source) {
+
+                    if (!finalText || !assistantMessage) return;
+
+                    stopTelemetryTimer();
+                    updateTelemetry({
+                        status: source === "local_fallback" ? "FALLBACK" : "COMPLETED"
+                    });
+
+                    // Flush the remaining streamed content.
+                    flushPendingRender();
 
                     const isFallback = source === "local_fallback";
 
-                    const assistantMessage = $(`
-                <div class="ai-message ai-message-assistant">
-                    <div class="ai-message-avatar">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
+                    const timestampElement = assistantMessage.find(
+                        ".ai-response-source"
+                    );
 
-                    <div class="ai-message-content">
-                        <div class="ai-message-label">
-                            MARKOS AI
-                            <span class="ai-response-source"></span>
-                        </div>
+                    if (isFallback) {
 
-                        <div class="ai-message-bubble ai-message-formatted"></div>
-                    </div>
-                </div>
-            `);
+                        timestampElement
+                            .text("LOCAL KNOWLEDGE")
+                            .removeAttr("data-timestamp");
 
-                    assistantMessage
-                        .find(".ai-response-source")
-                        .text(
-                            isFallback
-                                ? "LOCAL KNOWLEDGE"
-                                : "JUST NOW"
+                    } else {
+
+                        timestampElement.attr(
+                            "data-timestamp",
+                            Date.now()
                         );
 
-                    assistantMessage
-                        .find(".ai-message-bubble")
-                        .html(formatAIResponse(reply));
+                        if (window.updateAITimestamps) {
+                            window.updateAITimestamps();
+                        }
+                    }
+
+                    // Final formatting pass.
+                    if (typeof formatAIResponse === "function") {
+
+                        assistantMessage
+                            .find(".ai-message-bubble")
+                            .html(formatAIResponse(finalText));
+
+                    }
 
                     if (isFallback) {
                         assistantMessage.addClass("ai-local-response");
                     }
 
-                    messages.append(assistantMessage);
+                    scrollAfterLayout(false);
 
-                    messages.scrollTop(messages[0].scrollHeight);
+                    // Re-enable controls ONLY after final rendering.
+                    input.prop("disabled", false);
+                    button.prop("disabled", false);
+
+                    setAIPromptButtonsDisabled(false);
                 }
 
-                // -------------------------------------------------
-                // DISPLAY ERROR
-                // -------------------------------------------------
+                // -----------------------------------------------------
+                // ERROR MESSAGE
+                // -----------------------------------------------------
 
                 function displayError(errorMessage) {
+
+                    if (streamError) return;
+
+                    streamError = true;
+
+                    stopTelemetryTimer();
+                    updateTelemetry({ status: "FAILED" });
+                    flushPendingRender();
+
+                    removeTypingIndicator();
 
                     const errorElement = $(`
                 <div class="ai-message ai-message-assistant error-message">
@@ -3467,137 +4343,363 @@ $(document).ready(function () {
 
                     messages.append(errorElement);
 
-                    messages.scrollTop(messages[0].scrollHeight);
+                    scrollAfterLayout(false);
                 }
 
-                // -------------------------------------------------
-                // AJAX REQUEST
-                // -------------------------------------------------
+                // -----------------------------------------------------
+                // NORMAL JSON RESPONSE
+                // Groq + local fallback
+                // -----------------------------------------------------
 
-                $.ajax({
-                    url: "api/assistant.php",
-                    method: "POST",
-                    data: {
-                        message: message
-                    },
-                    dataType: "json",
-                    timeout: 60000
+                function handleJsonResponse(response) {
 
-                })
+                    if (
+                        !response ||
+                        response.success !== true ||
+                        !response.reply
+                    ) {
 
-                    // -------------------------------------------------
-                    // SUCCESS RESPONSE
-                    // -------------------------------------------------
-
-                    .done(async function (response) {
-
-                        // Wait until the three dots are completely removed.
-                        await stopThinkingIndicator();
-
-                        if (
-                            !response ||
-                            response.success !== true ||
-                            !response.reply
-                        ) {
-                            displayError(
-                                response && response.reply
-                                    ? response.reply
-                                    : "MARKOS AI could not generate a response."
-                            );
-
-                            return;
-                        }
-
-                        // Show the answer only after the indicator disappears.
-                        displayAssistantMessage(
-                            response.reply,
-                            response.source || "groq"
+                        displayError(
+                            response && response.reply
+                                ? response.reply
+                                : "MARKOS AI could not generate a response."
                         );
 
-                    })
+                        return;
+                    }
 
-                    // -------------------------------------------------
-                    // FAILED REQUEST
-                    // -------------------------------------------------
+                    responseSource = response.source || "unknown";
 
-                    .fail(async function (xhr, status) {
+                    if (response.telemetry) {
+                        updateTelemetry(response.telemetry);
+                    } else if (responseSource === "local_fallback") {
+                        updateTelemetry({
+                            provider: "LOCAL KNOWLEDGE",
+                            model: "No model inference",
+                            status: "FALLBACK",
+                            input_tokens: null,
+                            output_tokens: null,
+                            total_tokens: null,
+                            throughput_tps: null,
+                            temperature: null,
+                            context_window: null,
+                            output_limit_tokens: null,
+                            model_load_ms: null,
+                            generation_time_ms: null,
+                            output_tokens_estimated: false
+                        });
+                    }
 
-                        // Remove the three dots before displaying any error.
-                        await stopThinkingIndicator();
+                    finalText = String(response.reply);
 
-                        let errorMessage = "Unable to connect to MARKOS AI.";
+                    removeTypingIndicator();
+                    createFinalMessage();
 
-                        const response = xhr.responseJSON || (function () {
-                            try {
-                                return JSON.parse(xhr.responseText || "{}");
-                            } catch (error) {
-                                return null;
+                    finishFinalMessage(responseSource);
+                }
+
+                // -----------------------------------------------------
+                // STREAM EVENT PROCESSOR
+                // Ollama sends NDJSON events.
+                // -----------------------------------------------------
+
+                function processStreamEvent(line) {
+
+                    line = line.trim();
+
+                    if (!line) return;
+
+                    let event;
+
+                    try {
+
+                        event = JSON.parse(line);
+
+                    } catch (error) {
+
+                        console.warn(
+                            "MARKOS AI: Invalid stream event.",
+                            line
+                        );
+
+                        return;
+                    }
+
+                    switch (event.type) {
+
+                        case "meta":
+                        case "telemetry":
+
+                            updateTelemetry(event.telemetry);
+
+                            break;
+
+                        case "content":
+
+                            if (typeof event.content === "string") {
+                                appendFinalContent(event.content);
                             }
-                        })();
 
-                        if (response && response.reply) {
+                            break;
 
-                            displayAssistantMessage(
-                                response.reply,
-                                response.source || "local_fallback"
+                        case "done":
+
+                            responseSource = event.source || "ollama";
+
+                            if (event.telemetry) {
+                                updateTelemetry(event.telemetry);
+                            }
+
+                            streamCompleted = true;
+
+                            if (finalText) {
+                                finishFinalMessage(responseSource);
+                            } else {
+                                displayError("MARKOS AI returned an empty response.");
+                            }
+
+                            break;
+
+                        case "error":
+
+                            displayError(
+                                event.message ||
+                                "The AI request encountered an error."
                             );
 
-                        } else if (status === "timeout") {
+                            break;
 
-                            errorMessage = "The request timed out. Please try again.";
-                            displayError(errorMessage);
+                        // Thinking events are intentionally ignored.
+                    }
+                }
 
-                        } else if (xhr.status === 404) {
+                // -----------------------------------------------------
+                // REQUEST
+                // -----------------------------------------------------
 
-                            errorMessage = "AI endpoint not found. Check api/assistant.php.";
-                            displayError(errorMessage);
+                const controller = new AbortController();
 
-                        } else if (xhr.status === 429) {
+                const timeoutId = setTimeout(function () {
+                    controller.abort();
+                }, 180000);
 
-                            errorMessage =
-                                "The AI usage limit has been reached, and the local fallback could not respond.";
+                try {
 
-                            displayError(errorMessage);
+                    renderTelemetry();
+                    startTelemetryTimer();
 
-                        } else if (xhr.status === 500) {
+                    const response = await fetch("api/assistant.php", {
 
-                            errorMessage = "The AI server encountered an internal error.";
-                            displayError(errorMessage);
+                        method: "POST",
 
-                        } else if (xhr.status === 502 || xhr.status === 503) {
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded;charset=UTF-8"
+                        },
 
-                            errorMessage = "The AI service is temporarily unavailable.";
-                            displayError(errorMessage);
+                        body: new URLSearchParams({
+                            message: message
+                        }),
 
-                        } else {
+                        signal: controller.signal
+                    });
 
-                            displayError(errorMessage);
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "Server returned HTTP " + response.status
+                        );
+                    }
+
+                    const contentType = (
+                        response.headers.get("content-type") || ""
+                    ).toLowerCase();
+
+                    // -------------------------------------------------
+                    // JSON RESPONSE
+                    // -------------------------------------------------
+
+                    if (
+                        contentType.includes("application/json") ||
+                        !response.body
+                    ) {
+
+                        const json = await response.json();
+
+                        handleJsonResponse(json);
+
+                    } else {
+
+                        // ---------------------------------------------
+                        // REAL-TIME STREAMING RESPONSE
+                        // ---------------------------------------------
+
+                        const reader = response.body.getReader();
+                        const decoder = new TextDecoder();
+
+                        let streamBuffer = "";
+
+                        while (true) {
+
+                            const result = await reader.read();
+
+                            if (result.done) break;
+
+                            streamBuffer += decoder.decode(
+                                result.value,
+                                { stream: true }
+                            );
+
+                            const lines = streamBuffer.split("\n");
+
+                            streamBuffer = lines.pop() || "";
+
+                            lines.forEach(processStreamEvent);
                         }
 
-                        console.error(
-                            "MARKOS AI Error:",
-                            xhr.status,
-                            response || xhr.responseText
+                        // Process remaining decoder data.
+                        streamBuffer += decoder.decode();
+
+                        if (streamBuffer.trim()) {
+                            processStreamEvent(streamBuffer);
+                        }
+
+                        // ---------------------------------------------
+                        // FINAL STREAM VALIDATION
+                        // ---------------------------------------------
+
+                        if (!streamError && !streamCompleted) {
+                            displayError(
+                                finalText
+                                    ? "The AI stream ended before completion. The response may be incomplete."
+                                    : "MARKOS AI finished without returning a final answer."
+                            );
+                        }
+                    }
+
+                } catch (error) {
+
+                    console.error("MARKOS AI Error:", error);
+
+                    if (error.name === "AbortError") {
+
+                        displayError(
+                            "The AI request timed out. Please try again."
                         );
 
-                    })
+                    } else {
 
-                    // -------------------------------------------------
-                    // RESTORE CHAT INPUT
-                    // -------------------------------------------------
+                        displayError(
+                            error.message ||
+                            "Unable to connect to MARKOS AI."
+                        );
+                    }
 
-                    .always(function () {
+                } finally {
 
-                        form.data("processing", false);
+                    clearTimeout(timeoutId);
+                    stopTelemetryTimer();
 
-                        input
-                            .prop("disabled", false)
-                            .trigger("focus");
+                    // Cancel any pending rendering timer.
+                    if (renderTimer !== null) {
 
-                        button.prop("disabled", false);
+                        clearTimeout(renderTimer);
+                        renderTimer = null;
+                    }
 
-                        messages.scrollTop(messages[0].scrollHeight);
-                    });
+                    removeTypingIndicator();
+
+                    form.data("processing", false);
+
+                    input
+                        .prop("disabled", false)
+                        .trigger("focus");
+
+                    button.prop("disabled", false);
+                    setAIPromptButtonsDisabled(false);
+
+                    scrollAfterLayout(false);
+                }
+            }
+        );
+
+
+        // =========================================================
+        // MARKOS AI — CODE BLOCK COPY BUTTON
+        // =========================================================
+
+        $(document).on(
+            "click",
+            "#pageContent .ai-code-copy",
+            async function () {
+
+                const button = $(this);
+
+                const code = button
+                    .closest(".ai-code-wrapper")
+                    .find("pre code")
+                    .first()
+                    .text();
+
+                if (!code) return;
+
+                const originalHTML = button.html();
+
+                try {
+
+                    if (navigator.clipboard && window.isSecureContext) {
+
+                        await navigator.clipboard.writeText(code);
+
+                    } else {
+
+                        // Fallback for local HTTP development.
+                        const textarea = document.createElement("textarea");
+
+                        textarea.value = code;
+
+                        textarea.style.position = "fixed";
+                        textarea.style.opacity = "0";
+
+                        document.body.appendChild(textarea);
+
+                        textarea.select();
+
+                        const copied = document.execCommand("copy");
+
+                        textarea.remove();
+
+                        if (!copied) {
+                            throw new Error("Copy operation failed.");
+                        }
+                    }
+
+                    button.html(
+                        '<i class="fa-solid fa-check"></i><span>Copied</span>'
+                    );
+
+                    button.addClass("copied");
+
+                    setTimeout(function () {
+
+                        button.html(originalHTML);
+
+                        button.removeClass("copied");
+
+                    }, 1800);
+
+                } catch (error) {
+
+                    console.error("MARKOS AI: Copy failed.", error);
+
+                    button.html(
+                        '<i class="fa-solid fa-xmark"></i><span>Failed</span>'
+                    );
+
+                    setTimeout(function () {
+                        button.html(originalHTML);
+                    }, 1800);
+                }
             }
         );
 
