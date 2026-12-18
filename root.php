@@ -211,9 +211,9 @@ if (($_GET['view'] ?? '') === 'mobile') {
             <section class="quick-command-panel">
                 <div class="quick-panel-heading">
                     <span>COMMAND SHORTCUTS</span>
-                    <button type="button" class="palette-open-trigger" id="openCommandPalette">
+                    <!-- <button type="button" class="palette-open-trigger" id="openCommandPalette">
                         <kbd>CTRL</kbd> + <kbd>ALT</kbd> + <kbd>K</kbd>
-                    </button>
+                    </button> -->
                 </div>
 
                 <div class="command-suggestions">
