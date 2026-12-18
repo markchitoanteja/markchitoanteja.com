@@ -80,9 +80,28 @@ Visitors can:
 - Interactive command prompt
 - Command history and Tab-style suggestions
 - Quick command shortcut panel
+- Developer command palette (`Ctrl + Alt + K`) for website-only diagnostics and interface preferences
 - Virtual filesystem-style navigation
 - Loading states and standard-output views
 - Desktop-width restriction with a dedicated unsupported-device screen
+
+### Developer Command Palette
+
+Open the palette with **Ctrl + Alt + K**, then type a command. Press **Enter** to run it, use the arrow keys to navigate suggestions or command history, and press **Escape** to close it. The palette is available across AJAX-loaded pages.
+
+| Command | Action |
+|---|---|
+| `dev enable` / `dev disable` / `dev status` | Toggle website restrictions and inspection/debug access, or check the current state |
+| `debug enable` / `debug disable` / `debug status` | Show, hide, or check the in-page diagnostics panel |
+| `inspect enable` / `inspect disable` / `inspect status` | Inspect page element tags, classes, and dimensions; `Escape` exits inspection mode |
+| `ui animations on` / `ui animations off` | Toggle and save animation preference |
+| `ui sounds on` / `ui sounds off` | Toggle and save sound preference |
+| `ui theme dark` / `ui theme light` | Change and save the workspace theme |
+| `system info` / `system status` / `system help` / `system clear` | View safe browser/page details, current UI states, help, or clear palette output |
+
+Developer mode is disabled by default. In that state, MARKOS suppresses the website's right-click context menu and attempts to intercept F12 and Ctrl+Shift+I/J/C. These are website-level restrictions only: browsers and operating systems may still provide native developer tools or other ways to inspect a page. Run `dev enable` to restore the site's context menu and allow the website inspection/debug commands; use `inspect enable` or `debug enable` to activate those tools. `dev disable` restores the website restrictions and deactivates inspection/debug panels.
+
+The selected developer-mode state, along with theme, animation, and sound preferences, is stored locally in the browser. The diagnostics output avoids form values and credentials. The palette and its `Ctrl + Alt + K` shortcut remain available regardless of developer mode.
 
 ### Portfolio Pages
 

@@ -211,7 +211,9 @@ if (($_GET['view'] ?? '') === 'mobile') {
             <section class="quick-command-panel">
                 <div class="quick-panel-heading">
                     <span>COMMAND SHORTCUTS</span>
-                    <span>CLICK TO TYPE</span>
+                    <button type="button" class="palette-open-trigger" id="openCommandPalette">
+                        <kbd>CTRL</kbd> + <kbd>ALT</kbd> + <kbd>K</kbd>
+                    </button>
                 </div>
 
                 <div class="command-suggestions">
@@ -359,3 +361,126 @@ if (($_GET['view'] ?? '') === 'mobile') {
 </main>
 
 <div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
+
+<div
+    class="markos-command-palette"
+    id="markosCommandPalette"
+    role="presentation"
+    aria-hidden="true"
+    hidden
+>
+    <div class="markos-command-backdrop" data-palette-close></div>
+
+    <section
+        class="markos-command-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="markosCommandTitle"
+        aria-describedby="markosCommandDescription"
+    >
+        <header class="markos-command-header">
+            <div class="markos-command-brand">
+                <span class="markos-command-emblem" aria-hidden="true">
+                    <i class="fa-solid fa-terminal"></i>
+                </span>
+                <div>
+                    <span class="markos-command-eyebrow">MARKOS / DEVELOPER TOOLS</span>
+                    <h2 id="markosCommandTitle">Command Palette</h2>
+                </div>
+            </div>
+
+            <div class="markos-command-header-actions">
+                <span class="markos-dev-status" id="markosDeveloperStatus">
+                    <i class="fa-solid fa-circle" aria-hidden="true"></i>
+                    DEV MODE OFF
+                </span>
+                <button
+                    type="button"
+                    class="markos-command-close"
+                    id="closeCommandPalette"
+                    aria-label="Close command palette"
+                    title="Close palette"
+                >
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+        </header>
+
+        <p class="markos-command-description" id="markosCommandDescription">
+            Run website-only controls. This palette does not open or control browser Developer Tools.
+        </p>
+
+        <label class="markos-command-input-wrap" for="markosCommandInput">
+            <span class="markos-command-prompt" aria-hidden="true">&gt;</span>
+            <input
+                id="markosCommandInput"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Type a command, e.g. system help"
+                aria-autocomplete="list"
+                aria-controls="markosCommandSuggestions"
+            >
+            <kbd class="markos-command-escape">ESC</kbd>
+        </label>
+
+        <div
+            class="markos-command-suggestions"
+            id="markosCommandSuggestions"
+            role="listbox"
+            aria-label="Command suggestions"
+        ></div>
+
+        <div
+            class="markos-command-output"
+            id="markosCommandOutput"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
+            aria-label="Command results"
+        >
+            <p class="markos-command-output-hint">Try <code>system help</code> to browse available controls.</p>
+        </div>
+
+        <footer class="markos-command-footer">
+            <span><kbd>↑</kbd><kbd>↓</kbd> suggestions / history</span>
+            <span><kbd>ENTER</kbd> run</span>
+            <span><kbd>ESC</kbd> close</span>
+        </footer>
+    </section>
+</div>
+
+<div class="markos-dev-badge" id="markosDeveloperBadge" hidden>
+    <i class="fa-solid fa-code" aria-hidden="true"></i>
+    DEVELOPER MODE
+</div>
+
+<aside class="markos-debug-panel" id="markosDebugPanel" aria-label="MARKOS debug interface" hidden>
+    <header>
+        <div>
+            <span class="markos-debug-eyebrow">WEBSITE DIAGNOSTICS</span>
+            <strong><i class="fa-solid fa-bug" aria-hidden="true"></i> Debug Interface</strong>
+        </div>
+        <button type="button" id="closeMarkosDebugPanel" aria-label="Close debug interface">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+    </header>
+    <dl>
+        <div><dt>Current page</dt><dd id="markosDebugPage">N/A</dd></div>
+        <div><dt>Viewport</dt><dd id="markosDebugViewport">N/A</dd></div>
+        <div><dt>Network</dt><dd id="markosDebugNetwork">N/A</dd></div>
+        <div><dt>Theme / Motion</dt><dd id="markosDebugTheme">N/A</dd></div>
+        <div><dt>Sound</dt><dd id="markosDebugSound">N/A</dd></div>
+    </dl>
+    <p>Website state only. No form values, credentials, or browser tools are inspected.</p>
+</aside>
+
+<div class="markos-inspect-overlay" id="markosInspectOverlay" aria-hidden="true" hidden>
+    <div class="markos-inspect-badge">
+        <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+        INSPECTION MODE <span>Click an element · ESC exits</span>
+    </div>
+    <div class="markos-inspect-frame" id="markosInspectFrame"></div>
+    <div class="markos-inspect-label" id="markosInspectLabel"></div>
+</div>
