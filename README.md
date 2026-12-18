@@ -3,7 +3,7 @@
 MARKOS is an interactive, terminal-inspired personal portfolio for **Mark Chito Anteja**, an IT professional and web developer. It combines a desktop-style Linux experience, AJAX-powered portfolio pages, a SQLite-backed content system, a contact form, and an AI assistant.
 
 [![Live Website](https://img.shields.io/badge/Live-markchitoanteja.com-38bdf8?style=for-the-badge)](https://www.markchitoanteja.com/)
-[![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111827)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
@@ -18,16 +18,34 @@ MARKOS is an interactive, terminal-inspired personal portfolio for **Mark Chito 
 
 > The application deliberately displays a mobile notice on viewports below 992 px and is designed primarily for desktop and laptop displays.
 
+## Screenshots
+
+These screenshots show the running desktop interface, portfolio pages, and the AI assistant with its persistent inference-telemetry panel.
+
+<p align="center">
+  <img src="assets/img/screenshots/terminal-home.png" alt="MARKOS terminal and home page running locally" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/img/screenshots/projects-page.png" alt="MARKOS projects page displayed in the terminal workspace" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/img/screenshots/ai-assistant.png" alt="MARKOS AI assistant with inference telemetry in the left sidebar" width="100%">
+</p>
+
 ## Table of Contents
 
 - [Overview](#overview)
 - [Features](#features)
 - [Project Gallery](#project-gallery)
+- [Screenshots](#screenshots)
 - [Technology Stack](#technology-stack)
 - [Architecture](#architecture)
 - [Project Structure](#project-structure)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Using MARKOS](#using-markos)
 - [AI Assistant Setup](#ai-assistant-setup)
 - [Database](#database)
 - [Terminal Commands](#terminal-commands)
@@ -48,10 +66,10 @@ Visitors can:
 2. Navigate through a simulated terminal.
 3. Open profile, skills, projects, journey, contact, and AI sections.
 4. Execute a Linux-style command set.
-5. Download the portfolio CV.
+5. View the portfolio CV and download its PDF.
 6. Browse project records populated from SQLite.
 7. Send contact messages through a protected form.
-8. Chat with MARKOS AI using Groq or a local knowledge-base fallback.
+8. Chat with MARKOS AI using Ollama locally, Groq on a public host, or the local knowledge fallback.
 
 ## Features
 
@@ -82,13 +100,13 @@ Portfolio settings, projects, skills, and journey entries are read from SQLite a
 
 ### AI Assistant
 
-The AI endpoint can use:
+The AI endpoint selects a provider automatically based on the request host:
 
-- Groq-hosted language models
-- A curated local FAQ fallback
-- Matching text from `data/reference.txt`
+- `localhost` and other local hosts use Ollama (`gemma3:1b` by default).
+- Public hosts use the Groq API.
+- If inference is unavailable, the assistant can answer from its curated FAQ and `data/reference.txt`.
 
-If no API key is configured, cURL is unavailable, the API is unreachable, or the configured rate limit is reached, the assistant returns a knowledge-base response instead of failing.
+The AI page keeps inference telemetry in the left sidebar. It reports provider/model and available timing or token statistics; unavailable measurements are shown as `N/A`. Knowledge-base fallback answers are identified as fallback rather than model-generated responses.
 
 ### Contact Form
 
@@ -137,8 +155,8 @@ The portfolio also showcases the following project records.
 | AJAX / DOM | jQuery 3.7 |
 | Markdown | Marked |
 | HTML Sanitization | DOMPurify |
-| AI Provider | Groq OpenAI-compatible chat completions API |
-| Local AI | Ollama / local fallback content |
+| AI Providers | Ollama locally; Groq on public hosts |
+| AI fallback | Curated local knowledge and `data/reference.txt` |
 | Server | Apache or another PHP-capable web server |
 | Recommended Environment | XAMPP on Windows |
 
@@ -169,7 +187,8 @@ index.php
   |     +-- Validation and SQLite message storage
   |
   +-- api/assistant.php
-        +-- Groq API
+        +-- Ollama streaming / Groq chat completions
+        +-- Inference telemetry
         +-- Curated knowledge fallback
 
 config.php
@@ -185,14 +204,14 @@ config.php
 ```text
 markchitoanteja.com/
 ├── api/
-│   ├── assistant.php       # Groq and local-fallback AI endpoint
+│   ├── assistant.php       # Ollama/Groq AI endpoint, telemetry, and fallback
 │   ├── contact-submit.php  # Protected contact form handler
 │   └── page.php            # AJAX page-fragment router
 ├── assets/
 │   ├── audio/              # Boot and interaction audio
 │   ├── css/                # Portfolio and AI assistant styles
 │   ├── docs/               # Downloadable CV
-│   ├── img/                # Portfolio and project previews
+│   ├── img/                # Portfolio, project, and README screenshots
 │   └── js/main.js          # Terminal, navigation, and forms
 ├── config/
 │   └── ai.php              # AI provider configuration
@@ -206,6 +225,7 @@ markchitoanteja.com/
 │   ├── about.php
 │   ├── ai.php
 │   ├── contact.php
+│   ├── cv.php
 │   ├── home.php
 │   ├── journey.php
 │   ├── projects.php
@@ -218,6 +238,11 @@ markchitoanteja.com/
 ```
 
 ## Requirements
+
+- Windows with XAMPP is the documented local setup; other PHP-capable web servers also work.
+- PHP 8.1 or newer.
+- A modern desktop browser with JavaScript enabled and a viewport at least `992 px` wide.
+- No Composer or npm install step is currently required.
 
 ### PHP Extensions
 
@@ -241,39 +266,93 @@ markchitoanteja.com/
 
 ### XAMPP on Windows
 
-1. Install XAMPP.
-2. Enable Apache.
-3. Enable **SQLite3** and **cURL** in `php.ini`.
-4. Clone or copy this project into:
+1. Install XAMPP with PHP 8.1 or newer.
+2. Clone or extract the project so its files are directly inside:
 
    ```text
    C:\xampp\htdocs\markchitoanteja.com
    ```
 
-5. Ensure the Apache process can read and write the `database/` directory.
-6. Start Apache from the XAMPP control panel.
-7. Open:
+   For example, from PowerShell:
 
-   ```text
-   http://localhost/markchitoanteja.com
+   ```powershell
+   Set-Location C:\xampp\htdocs
+   git clone https://github.com/markchitoanteja/markchitoanteja.com.git
    ```
 
-The application calculates its base URL dynamically, so it can also operate under a domain or subdirectory.
+3. Open `C:\xampp\php\php.ini`. Enable `pdo_sqlite`, `sqlite3`, and `curl` if they are commented out, then restart Apache from the XAMPP Control Panel.
+4. Confirm the extensions are available in the PHP version used by Apache. From the XAMPP Shell or PowerShell, run:
+
+   ```powershell
+   php -m
+   ```
+
+   Check for `PDO`, `pdo_sqlite`, `sqlite3`, and `curl`.
+
+5. Allow Apache to read and write to `database/` and `logs/`. The SQLite database is initialized and migrated by the application when needed.
+6. (Optional) Create a `.env` file in the project root for an asset version and/or a Groq key. `.env` is ignored by Git:
+
+   ```ini
+   APP_VERSION=local-dev
+   GROQ_API_KEY=
+   ```
+
+   A Groq key is not needed for the default localhost/Ollama setup.
+7. Start Apache and open:
+
+   ```text
+   http://localhost/markchitoanteja.com/
+   ```
+
+The application detects its base URL, so it also works from a subdirectory or a configured domain.
 
 ### PHP Built-In Server
 
-For local development:
+As an alternative to Apache, run the PHP development server from the project directory:
 
 ```powershell
-cd C:\xampp\htdocs\markchitoanteja.com
+Set-Location C:\xampp\htdocs\markchitoanteja.com
 php -S localhost:8000
 ```
 
-Then open `http://localhost:8000`.
+Then open `http://localhost:8000/`. Stop the server with `Ctrl+C` when finished.
+
+## Using MARKOS
+
+1. Open the local URL in a desktop browser at least `992 px` wide.
+2. Select **INITIALIZE SYSTEM** and wait for the startup sequence.
+3. Enter commands in the terminal on the left, press **Enter**, or click one of the command shortcuts.
+4. Use `help` to list available commands. For example:
+
+   ```text
+   ls -la
+   browser /var/www/html/projects.html
+   launch ai
+   clear
+   ```
+
+   `browser` opens portfolio pages inside the workspace. `clear` resets the output and displays a standby screen with command shortcuts.
+5. Select **SHOW MY CV** to view the CV; use its **Download CV** button to download the PDF.
+6. Select **AI ASSISTANT** or run `launch ai` to open the chat. The inference telemetry panel remains in the left sidebar.
+
+The terminal is a browser-based simulation, not a Windows or Linux shell. Commands are handled by MARKOS and do not execute arbitrary operating-system commands.
 
 ## AI Assistant Setup
 
-Set the Groq API key through the environment instead of storing a credential in source code.
+### Local development with Ollama
+
+On `localhost`, the assistant automatically selects Ollama. Install Ollama, then download the configured model:
+
+```powershell
+ollama pull gemma3:1b
+ollama list
+```
+
+Keep the Ollama service running at `http://127.0.0.1:11434`. On Windows, the Ollama app normally starts the service; if it is not running, start it with `ollama serve`. The first request may take longer while the model loads. If Ollama is unavailable, the assistant uses its local knowledge fallback.
+
+### Groq cloud provider
+
+Public hostnames automatically select Groq. Set `GROQ_API_KEY` in the server environment or in the root `.env` file:
 
 PowerShell:
 
@@ -282,7 +361,14 @@ $env:GROQ_API_KEY = "your-api-key"
 php -S localhost:8000
 ```
 
-Persistent Windows user environment variable:
+For Apache, setting the key in the project-root `.env` file is usually the simplest local option:
+
+```ini
+APP_VERSION=local-dev
+GROQ_API_KEY=your-api-key
+```
+
+Alternatively, configure a persistent Windows user environment variable:
 
 ```powershell
 [Environment]::SetEnvironmentVariable(
@@ -294,16 +380,16 @@ Persistent Windows user environment variable:
 
 Restart Apache or your terminal after setting the variable.
 
-AI configuration is located in [config/ai.php](config/ai.php). It defines:
+On `localhost`, automatic selection still prefers Ollama even if a Groq key is present. To test Groq locally, temporarily set `'provider' => 'groq'` in [config/ai.php](config/ai.php); restore `'provider' => 'auto'` afterward.
 
-- Groq provider and model
-- API endpoint
-- Maximum output tokens
-- Request timeout
+AI configuration in [config/ai.php](config/ai.php) defines:
+
+- Automatic/local provider selection and model names
+- Provider endpoints, timeouts, generation settings, and output limits
 - Knowledge-reference file
 - Session rate limits
 
-The default request policy allows 15 AI requests per 60-second session window. Reaching the limit uses the local fallback.
+The default policy allows 15 AI requests per 60-second session window. Reaching the limit uses the local knowledge fallback.
 
 ## Database
 
@@ -333,7 +419,8 @@ Run `help` inside MARKOS to see the complete command list.
 Useful commands include:
 
 ```text
-ls -lah
+help
+ls -la
 pwd
 cd /
 tree
@@ -366,6 +453,7 @@ browser /var/www/html/projects.html
 browser /var/www/html/journey.html
 browser /var/www/html/contact.html
 browser /var/www/html/ai.html
+browser /var/www/html/cv.html
 ```
 
 Launch the AI assistant:
@@ -380,6 +468,8 @@ Download the CV:
 ```text
 wget /var/www/html/assets/docs/Mark_Chito_Anteja_CV.pdf
 ```
+
+The CV page also has a dedicated **Download CV** button beneath the image preview.
 
 ## Configuration
 
@@ -454,6 +544,7 @@ For a production Apache deployment:
 
 Check:
 
+- For local development, confirm Ollama is running and `gemma3:1b` appears in `ollama list`.
 - `GROQ_API_KEY`
 - PHP cURL availability
 - Network access to the Groq endpoint
