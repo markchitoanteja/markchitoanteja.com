@@ -49,12 +49,14 @@ function projectImageUrl(?string $image): string
     // Only allow images from the portfolio image directory.
     if (
         !preg_match(
-            '/^assets\/img\/[a-zA-Z0-9._-]+\.(png|jpe?g|webp|gif)$/i',
+            '/^assets\/(?:img|images)\/[a-zA-Z0-9._-]+\.(png|jpe?g|webp|gif)$/i',
             $image
         )
     ) {
         return '';
     }
+
+    $image = preg_replace('#\Aassets/img/#', 'assets/images/', $image);
 
     return rtrim(BASE_URL, '/') . '/' . $image;
 }
@@ -253,8 +255,9 @@ portfolioSectionTitle(
             $imageHeight = null;
 
             if ($imageUrl !== '' && !validExternalUrl($storedImagePath)) {
-                $imageFile = dirname(__DIR__) . DIRECTORY_SEPARATOR
-                    . str_replace('/', DIRECTORY_SEPARATOR, $storedImagePath);
+                $assetPath = preg_replace('#\Aassets/img/#', 'assets/images/', $storedImagePath);
+                $imageFile = PUBLIC_PATH . DIRECTORY_SEPARATOR
+                    . str_replace('/', DIRECTORY_SEPARATOR, $assetPath);
 
                 if (is_file($imageFile)) {
                     $imageUrl .= '?v=' . filemtime($imageFile);
@@ -271,9 +274,9 @@ portfolioSectionTitle(
                         $webpPath = preg_replace(
                             '/\.[^.]+$/',
                             '-' . $width . '.webp',
-                            $storedImagePath
+                            $assetPath
                         );
-                        $webpFile = dirname(__DIR__) . DIRECTORY_SEPARATOR
+                        $webpFile = PUBLIC_PATH . DIRECTORY_SEPARATOR
                             . str_replace('/', DIRECTORY_SEPARATOR, $webpPath);
 
                         if (!is_file($webpFile)) {

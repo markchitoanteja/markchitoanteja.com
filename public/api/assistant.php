@@ -7,6 +7,7 @@
 */
 
 header('Content-Type: application/json; charset=utf-8');
+require_once dirname(__DIR__, 2) . '/app/bootstrap/app.php';
 
 /*
 |--------------------------------------------------------------------------
@@ -260,8 +261,7 @@ function logFallback(
     string $provider = ''
 ): void {
 
-    $projectRoot = dirname(__DIR__);
-    $logDirectory = $projectRoot . '/logs';
+    $logDirectory = STORAGE_PATH . '/logs';
     $logFile = $logDirectory . '/markos-ai-fallback.log';
 
     if (!is_dir($logDirectory)) {
@@ -788,7 +788,7 @@ if (getMessageLength($message) > 1000) {
 |--------------------------------------------------------------------------
 */
 
-$configPath = dirname(__DIR__) . '/config/ai.php';
+$configPath = APP_ROOT . '/config/ai.php';
 $config = [];
 
 if (is_file($configPath) && is_readable($configPath)) {
@@ -812,7 +812,7 @@ if (is_file($configPath) && is_readable($configPath)) {
 */
 
 $referenceFile = $config['reference_file']
-    ?? dirname(__DIR__) . '/data/reference.txt';
+    ?? PROJECT_ROOT . '/resources/knowledge/reference.txt';
 
 $reference = '';
 
@@ -1840,7 +1840,7 @@ if ($finishReason === 'length') {
     logFallback(
         'Groq response reached its output-token limit.',
         $message,
-        'The response may be incomplete. Increase groq_max_output_tokens in config/ai.php if necessary.',
+        'The response may be incomplete. Increase groq_max_output_tokens in app/config/ai.php if necessary.',
         $reply,
         'groq'
     );

@@ -1,10 +1,15 @@
 <?php
 declare(strict_types=1);
 
+define('PROJECT_ROOT', dirname(__DIR__, 2));
+define('APP_ROOT', dirname(__DIR__));
+define('PUBLIC_PATH', PROJECT_ROOT . '/public');
+define('STORAGE_PATH', PROJECT_ROOT . '/storage');
+define('ASSETS_PATH', PUBLIC_PATH . '/assets');
 
 function loadAppVersion(): string
 {
-  $environmentFile = __DIR__ . '/.env';
+  $environmentFile = PROJECT_ROOT . '/.env';
 
   if (!is_file($environmentFile) || !is_readable($environmentFile)) {
     error_log('Application version file is unavailable; using an unversioned asset URL.');
@@ -58,7 +63,7 @@ function detectBaseUrl(): string
 
   // Detect application directory relative to document root.
   $documentRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
-  $applicationRoot = realpath(__DIR__);
+  $applicationRoot = realpath(PROJECT_ROOT);
 
   $basePath = '';
 
@@ -101,6 +106,7 @@ function detectBaseUrl(): string
 define('BASE_URL', detectBaseUrl());
 
 define('BASE_PATH', parse_url(BASE_URL, PHP_URL_PATH) ?: '');
+define('ASSETS_URL', rtrim(BASE_URL, '/') . '/assets/');
 
 // =========================================================
 // 1. SESSION CONFIGURATION
@@ -128,7 +134,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 // 2. DATABASE CONFIGURATION
 // =========================================================
 
-const DB_PATH = __DIR__ . '/database/portfolio.sqlite';
+define('DB_PATH', STORAGE_PATH . '/database/portfolio.sqlite');
 
 
 function db(): PDO
@@ -310,7 +316,7 @@ function db(): PDO
         'Grade Monitoring System',
         'A grade management platform developed for Can-Avid National High School, designed to organize and monitor students’ academic grade records.',
         'PHP, MySQL, JavaScript, Bootstrap',
-        'assets/img/grade-monitoring-system.png',
+        'assets/images/grade-monitoring-system.png',
         'https://github.com/markchitoanteja/Grade-Monitoring-System-For-Can-Avid-National-High-School',
         0
       ],
@@ -320,7 +326,7 @@ function db(): PDO
         'MarkLM',
         'A focused AI assistant concept designed to answer customer questions using Kuya Mark Wi-Fi service information.',
         'Python, Ollama, Local AI, Knowledge Base',
-        'assets/img/marklm.png',
+        'assets/images/marklm.png',
         'https://github.com/markchitoanteja/MarkLM',
         1
       ],
@@ -330,7 +336,7 @@ function db(): PDO
         'Kuya Mark Wi-Fi',
         'A Wi-Fi and IT services business providing connectivity, networking, device support, and practical technology services.',
         'Internet Services, MikroTik, IT Support, Networking',
-        'assets/img/kuya-mark-wifi.png',
+        'assets/images/kuya-mark-wifi.png',
         'https://github.com/markchitoanteja/markchitoanteja.github.io',
         2
       ],
@@ -340,7 +346,7 @@ function db(): PDO
         'Barangay Information System',
         'A PHP-based household information management system designed to help barangay officials organize household records, manage resident information, and streamline administrative workflows.',
         'PHP, MySQL, JavaScript, Bootstrap',
-        'assets/img/barangay-household-monitoring-system.png',
+        'assets/images/barangay-household-monitoring-system.png',
         'https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System',
         3
       ]

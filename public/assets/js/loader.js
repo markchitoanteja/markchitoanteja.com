@@ -25,7 +25,7 @@
     function versionedScriptUrl(path) {
         const query = "path=" + encodeURIComponent(path);
 
-        return "system/script.php?" + query + (
+        return "assets/js/serve.php?" + query + (
             appVersion
                 ? "&v=" + encodeURIComponent(appVersion)
                 : ""

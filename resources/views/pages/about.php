@@ -60,10 +60,10 @@ portfolioHeader(
                 <picture class="profile-photo-picture">
                     <source
                         type="image/webp"
-                        srcset="assets/img/me-640.webp?v=<?= filemtime(__DIR__ . '/../assets/img/me-640.webp') ?>"
+                        srcset="assets/images/me-640.webp?v=<?= filemtime(PUBLIC_PATH . '/assets/images/me-640.webp') ?>"
                     >
                     <img
-                        src="assets/img/me.jpeg?v=<?= filemtime(__DIR__ . '/../assets/img/me.jpeg') ?>"
+                        src="assets/images/me.jpeg?v=<?= filemtime(PUBLIC_PATH . '/assets/images/me.jpeg') ?>"
                         alt="<?= e(setting('name')) ?>"
                         width="992"
                         height="1001"

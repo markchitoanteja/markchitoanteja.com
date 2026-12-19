@@ -1111,8 +1111,8 @@
 
             // Only allow explicitly approved downloadable files.
             const downloads = {
-                "/var/www/html/assets/docs/Mark_Chito_Anteja_CV.pdf":
-                    "assets/docs/Mark_Chito_Anteja_CV.pdf"
+                "/var/www/html/public/assets/documents/mark-chito-anteja-cv.pdf":
+                    "assets/documents/mark-chito-anteja-cv.pdf"
             };
 
             const fileUrl = downloads[requestedPath];
@@ -1544,7 +1544,7 @@
 
             cat: "cat - concatenate files and print on standard output\n\nUsage: cat [FILE]...",
 
-            wget: "wget - download an approved public file\n\nUsage: wget FILE\n\nAvailable file:\n  /var/www/html/assets/docs/Mark_Chito_Anteja_CV.pdf\n\nDownloads the portfolio CV through the browser.",
+            wget: "wget - download an approved public file\n\nUsage: wget FILE\n\nAvailable file:\n  /var/www/html/public/assets/documents/mark-chito-anteja-cv.pdf\n\nDownloads the portfolio CV through the browser.",
 
             browser: "browser - render a portfolio HTML resource in the main display\n\nUsage: browser /var/www/html/FILE.html\n\nAvailable files:\n  home.html\n  about.html\n  skills.html\n  projects.html\n  journey.html\n  contact.html\n  ai.html\n  cv.html\n\nThis is a custom MARKOS command. It loads the selected portfolio page using AJAX in the existing display.",
 

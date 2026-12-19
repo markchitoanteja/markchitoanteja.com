@@ -3,3 +3,6 @@
 !.env.example
 
 /vendor/
+/storage/cache/
+/storage/uploads/
+/storage/logs/*.log

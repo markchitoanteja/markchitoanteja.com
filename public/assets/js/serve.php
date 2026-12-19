@@ -4,7 +4,7 @@ declare(strict_types=1);
 $scriptPath = (string) ($_GET['path'] ?? '');
 
 if (!preg_match(
-    '#\A(?:system/loader\.js|assets/js/main\.js|assets/js/modules/[a-z0-9-]+\.js)\z#D',
+    '#\A(?:assets/js/loader\.js|system/loader\.js|assets/js/main\.js|assets/js/modules/[a-z0-9-]+\.js)\z#D',
     $scriptPath
 )) {
     http_response_code(404);
@@ -12,8 +12,11 @@ if (!preg_match(
     exit('Script not found.');
 }
 
-$filePath = dirname(__DIR__) . DIRECTORY_SEPARATOR
-    . str_replace('/', DIRECTORY_SEPARATOR, $scriptPath);
+$resolvedScriptPath = $scriptPath === 'system/loader.js'
+    ? 'assets/js/loader.js'
+    : $scriptPath;
+$filePath = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR
+    . str_replace('/', DIRECTORY_SEPARATOR, $resolvedScriptPath);
 
 if (!is_file($filePath) || !is_readable($filePath)) {
     http_response_code(404);

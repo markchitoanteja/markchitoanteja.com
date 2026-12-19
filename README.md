@@ -13,7 +13,7 @@ MARKOS is an interactive, terminal-inspired personal portfolio for **Mark Chito 
 **Live website:** [https://www.markchitoanteja.com/](https://www.markchitoanteja.com/)
 
 <p align="center">
-  <img src="assets/img/markos-preview.jpg" alt="MARKOS portfolio preview" width="100%">
+  <img src="public/assets/images/markos-preview.jpg" alt="MARKOS portfolio preview" width="100%">
 </p>
 
 > The application deliberately displays a mobile notice on viewports below 992 px and is designed primarily for desktop and laptop displays.
@@ -23,15 +23,15 @@ MARKOS is an interactive, terminal-inspired personal portfolio for **Mark Chito 
 These screenshots show the running desktop interface, portfolio pages, and the AI assistant with its persistent inference-telemetry panel.
 
 <p align="center">
-  <img src="assets/img/screenshots/terminal-home.png" alt="MARKOS terminal and home page running locally" width="100%">
+  <img src="public/assets/images/screenshots/terminal-home.png" alt="MARKOS terminal and home page running locally" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/img/screenshots/projects-page.png" alt="MARKOS projects page displayed in the terminal workspace" width="100%">
+  <img src="public/assets/images/screenshots/projects-page.png" alt="MARKOS projects page displayed in the terminal workspace" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/img/screenshots/ai-assistant.png" alt="MARKOS AI assistant with inference telemetry in the left sidebar" width="100%">
+  <img src="public/assets/images/screenshots/ai-assistant.png" alt="MARKOS AI assistant with inference telemetry in the left sidebar" width="100%">
 </p>
 
 ## Table of Contents
@@ -115,7 +115,7 @@ The selected developer-mode state, along with theme, animation, and sound prefer
 
 ### Dynamic Content
 
-Portfolio settings, projects, skills, and journey entries are read from SQLite and can be initialized or migrated automatically when `config.php` is loaded.
+Portfolio settings, projects, skills, and journey entries are read from SQLite and can be initialized or migrated automatically when the application bootstrap is loaded.
 
 ### AI Assistant
 
@@ -123,7 +123,7 @@ The AI endpoint selects a provider automatically based on the request host:
 
 - `localhost` and other local hosts use Ollama (`gemma3:1b` by default).
 - Public hosts use the Groq API.
-- If inference is unavailable, the assistant can answer from its curated FAQ and `data/reference.txt`.
+- If inference is unavailable, the assistant can answer from its curated FAQ and `resources/knowledge/reference.txt`.
 
 The AI page keeps inference telemetry in the left sidebar. It reports provider/model and available timing or token statistics; unavailable measurements are shown as `N/A`. Knowledge-base fallback answers are identified as fallback rather than model-generated responses.
 
@@ -143,21 +143,21 @@ The portfolio also showcases the following project records.
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/img/grade-monitoring-system.png" alt="Grade Monitoring System" width="100%">
+      <img src="public/assets/images/grade-monitoring-system.png" alt="Grade Monitoring System" width="100%">
       <br><strong>Grade Monitoring System</strong>
     </td>
     <td width="50%" align="center">
-      <img src="assets/img/marklm.png" alt="MarkLM AI assistant" width="100%">
+      <img src="public/assets/images/marklm.png" alt="MarkLM AI assistant" width="100%">
       <br><strong>MarkLM</strong>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/img/kuya-mark-wifi.png" alt="Kuya Mark Wi-Fi" width="100%">
+      <img src="public/assets/images/kuya-mark-wifi.png" alt="Kuya Mark Wi-Fi" width="100%">
       <br><strong>Kuya Mark Wi-Fi</strong>
     </td>
     <td width="50%" align="center">
-      <img src="assets/img/barangay-household-monitoring-system.png" alt="Barangay Household Monitoring System" width="100%">
+      <img src="public/assets/images/barangay-household-monitoring-system.png" alt="Barangay Household Monitoring System" width="100%">
       <br><strong>Barangay Household Monitoring System</strong>
     </td>
   </tr>
@@ -175,7 +175,7 @@ The portfolio also showcases the following project records.
 | Markdown | Marked |
 | HTML Sanitization | DOMPurify |
 | AI Providers | Ollama locally; Groq on public hosts |
-| AI fallback | Curated local knowledge and `data/reference.txt` |
+| AI fallback | Curated local knowledge and `resources/knowledge/reference.txt` |
 | Server | Apache or another PHP-capable web server |
 | Recommended Environment | XAMPP on Windows |
 
@@ -186,74 +186,66 @@ Browser
   |
   |  HTTP / AJAX
   v
-index.php
+index.php -> public/index.php
   |
-  +-- system/loader.js
+  +-- public/assets/js/loader.js
   |     +-- Device detection
   |     +-- Boot experience
   |     +-- main application script loading
   |
-  +-- assets/js/main.js
+  +-- public/assets/js/main.js
   |     +-- Terminal command interpreter
   |     +-- Page loading
   |     +-- Contact form handling
   |     +-- AI chat handling
   |
-  +-- api/page.php
-  |     +-- Portfolio page fragments
+  +-- public/api/page.php
+  |     +-- resources/views/pages/
   |
-  +-- api/contact-submit.php
+  +-- public/api/contact-submit.php
   |     +-- Validation and SQLite message storage
   |
-  +-- api/assistant.php
+  +-- public/api/assistant.php
         +-- Ollama streaming / Groq chat completions
         +-- Inference telemetry
         +-- Curated knowledge fallback
 
-config.php
-  +-- Dynamic base URL detection
+app/bootstrap/app.php
+  +-- Central paths and dynamic base URL detection
   +-- Secure session configuration
-  +-- PDO SQLite initialization
-  +-- Table creation and migration
-  +-- Default content seeding
+  +-- PDO SQLite initialization and default content seeding
 ```
 
 ## Project Structure
 
 ```text
 markchitoanteja.com/
-├── api/
-│   ├── assistant.php       # Ollama/Groq AI endpoint, telemetry, and fallback
-│   ├── contact-submit.php  # Protected contact form handler
-│   └── page.php            # AJAX page-fragment router
-├── assets/
-│   ├── audio/              # Boot and interaction audio
-│   ├── css/                # Portfolio and AI assistant styles
-│   ├── docs/               # Downloadable CV
-│   ├── img/                # Portfolio, project, and README screenshots
-│   └── js/main.js          # Terminal, navigation, and forms
-├── config/
-│   └── ai.php              # AI provider configuration
-├── data/
-│   └── reference.txt       # AI knowledge reference
-├── database/
-│   ├── .htaccess           # Direct database access denial
-│   └── portfolio.sqlite    # Application database
-├── pages/
-│   ├── _helpers.php
-│   ├── about.php
-│   ├── ai.php
-│   ├── contact.php
-│   ├── cv.php
-│   ├── home.php
-│   ├── journey.php
-│   ├── projects.php
-│   └── skills.php
-├── system/
-│   └── loader.js           # Device detection and boot loader
-├── config.php              # Shared configuration and database setup
-├── index.php               # HTML document entry point
-└── root.php                # Desktop shell and mobile notice
+├── app/
+│   ├── bootstrap/app.php   # Shared paths, sessions, SQLite, and helpers
+│   └── config/ai.php       # AI provider configuration
+├── public/
+│   ├── api/                # AJAX endpoints
+│   ├── assets/
+│   │   ├── audio/
+│   │   ├── css/
+│   │   ├── documents/      # Downloadable CV and previews
+│   │   ├── images/         # Portfolio, project, and README images
+│   │   └── js/             # Loader, application, and modules
+│   ├── favicon.ico
+│   └── index.php           # Public HTML entry point
+├── resources/
+│   ├── knowledge/reference.txt
+│   └── views/
+│       ├── layouts/shell.php
+│       └── pages/          # AJAX-loaded portfolio pages and helpers
+├── storage/
+│   ├── database/portfolio.sqlite
+│   └── logs/
+├── .env                    # Local secrets; not tracked or web-accessible
+├── .env.example            # Safe environment-variable template
+├── .htaccess               # XAMPP compatibility routing and access rules
+├── index.php               # Root compatibility entry point
+└── root.php                # Root compatibility endpoint for the shell
 ```
 
 ## Requirements
@@ -308,8 +300,8 @@ markchitoanteja.com/
 
    Check for `PDO`, `pdo_sqlite`, `sqlite3`, and `curl`.
 
-5. Allow Apache to read and write to `database/` and `logs/`. The SQLite database is initialized and migrated by the application when needed.
-6. (Optional) Create a `.env` file in the project root for an asset version and/or a Groq key. `.env` is ignored by Git:
+5. Allow Apache to read and write to `storage/database/` and `storage/logs/`. The SQLite database is initialized and migrated by the application when needed.
+6. (Optional) Create a `.env` file in the project root for an asset version and/or a Groq key. Use `.env.example` as the safe template, and do not overwrite an existing `.env`. `.env` is ignored by Git:
 
    ```ini
    APP_VERSION=local-dev
@@ -331,10 +323,12 @@ As an alternative to Apache, run the PHP development server from the project dir
 
 ```powershell
 Set-Location C:\xampp\htdocs\markchitoanteja.com
-php -S localhost:8000
+php -S localhost:8000 -t public
 ```
 
-Then open `http://localhost:8000/`. Stop the server with `Ctrl+C` when finished.
+Then open `http://localhost:8000/`. The public directory is the document root, so the PHP development server does not need Apache rewrite rules. Stop the server with `Ctrl+C` when finished.
+
+For the normal XAMPP subfolder URL, Apache must allow `.htaccess` overrides and have `mod_rewrite` enabled. The root rules map the existing `/assets`, `/api`, and `/root.php` URLs into `public/`; source, configuration, and storage directories are denied direct requests.
 
 ## Using MARKOS
 
@@ -399,9 +393,9 @@ Alternatively, configure a persistent Windows user environment variable:
 
 Restart Apache or your terminal after setting the variable.
 
-On `localhost`, automatic selection still prefers Ollama even if a Groq key is present. To test Groq locally, temporarily set `'provider' => 'groq'` in [config/ai.php](config/ai.php); restore `'provider' => 'auto'` afterward.
+On `localhost`, automatic selection still prefers Ollama even if a Groq key is present. To test Groq locally, temporarily set `'provider' => 'groq'` in [app/config/ai.php](app/config/ai.php); restore `'provider' => 'auto'` afterward.
 
-AI configuration in [config/ai.php](config/ai.php) defines:
+AI configuration in [app/config/ai.php](app/config/ai.php) defines:
 
 - Automatic/local provider selection and model names
 - Provider endpoints, timeouts, generation settings, and output limits
@@ -415,7 +409,7 @@ The default policy allows 15 AI requests per 60-second session window. Reaching 
 The SQLite database is stored at:
 
 ```text
-database/portfolio.sqlite
+storage/database/portfolio.sqlite
 ```
 
 The database configuration automatically creates these tables:
@@ -429,7 +423,7 @@ The database configuration automatically creates these tables:
 
 On the first load, default settings and sample portfolio content are inserted. The database also includes migration logic for older project records.
 
-For deployments, back up `database/portfolio.sqlite` regularly and restrict direct web access. The database directory includes `.htaccess` rules that deny direct access.
+For deployments, back up `storage/database/portfolio.sqlite` regularly. Root access rules and `storage/.htaccess` prevent direct web access to runtime data.
 
 ## Terminal Commands
 
@@ -485,14 +479,14 @@ run ai
 Download the CV:
 
 ```text
-wget /var/www/html/assets/docs/Mark_Chito_Anteja_CV.pdf
+wget /var/www/html/public/assets/documents/mark-chito-anteja-cv.pdf
 ```
 
 The CV page also has a dedicated **Download CV** button beneath the image preview.
 
 ## Configuration
 
-Main configuration is handled in [config.php](config.php).
+Shared configuration, path constants, sessions, database initialization, and common helpers are handled in [app/bootstrap/app.php](app/bootstrap/app.php).
 
 Editable portfolio values include:
 
@@ -524,7 +518,7 @@ Before deploying publicly:
 - Rotate any credentials that may previously have been committed or shared.
 - Set `GROQ_API_KEY` through server environment configuration.
 - Change the default administrator credentials and remove unused demo account logic.
-- Keep `database/` and `config/` outside public serving scope or rely on server-level denial rules.
+- Keep `.env`, `app/`, `resources/`, and `storage/` private; root `.htaccess` rules deny direct access.
 - Use HTTPS and secure session cookies.
 - Keep PHP, Apache, SQLite, and system packages updated.
 - Back up the SQLite database before migrations or deployments.
@@ -539,9 +533,9 @@ For a production Apache deployment:
 1. Upload the project into the web server document root or a dedicated subdirectory.
 2. Confirm PHP, PDO SQLite, cURL, and the required sessions/module configuration are enabled.
 3. Set `GROQ_API_KEY` as a server environment variable.
-4. Give the web server write access to `database/`.
+4. Give the web server write access to `storage/database/` and `storage/logs/`.
 5. Enable HTTPS.
-6. Confirm `database/` and `config/` cannot be fetched directly.
+6. Confirm `.env`, `app/`, `resources/`, and `storage/` cannot be fetched directly.
 7. Replace sample/default portfolio values.
 8. Test:
    - Desktop and mobile viewport behavior
@@ -556,7 +550,7 @@ For a production Apache deployment:
 ### The site opens but the database is unavailable
 
 - Confirm `pdo_sqlite` and `sqlite3` are enabled.
-- Confirm PHP can write to `database/`.
+- Confirm PHP can write to `storage/database/`.
 - Check Apache/PHP error logs.
 
 ### The AI returns fallback responses
@@ -584,7 +578,7 @@ MARKOS is intentionally limited to viewports of at least 992 px. Increase the br
 
 - Refresh the page to obtain a valid CSRF token.
 - Confirm PHP sessions are enabled.
-- Confirm `database/` is writable.
+- Confirm `storage/database/` is writable.
 - Check that the POST endpoint is reachable.
 
 ## Customization
@@ -594,13 +588,13 @@ Common customization points:
 | Content or behavior | Location |
 |---|---|
 | Page title, SEO, and preview image | [index.php](index.php) |
-| Portfolio defaults and database | [config.php](config.php) |
-| Device width threshold | [system/loader.js](system/loader.js) |
-| Terminal commands | [assets/js/main.js](assets/js/main.js) |
-| AI provider and limits | [config/ai.php](config/ai.php) |
-| AI knowledge text | [data/reference.txt](data/reference.txt) |
-| Portfolio styles | [assets/css/style.css](assets/css/style.css) |
-| AI styles | [assets/css/ai-assistant.css](assets/css/ai-assistant.css) |
+| Portfolio defaults and database | [app/bootstrap/app.php](app/bootstrap/app.php) |
+| Device width threshold | [public/assets/js/loader.js](public/assets/js/loader.js) |
+| Terminal commands | [public/assets/js/main.js](public/assets/js/main.js) |
+| AI provider and limits | [app/config/ai.php](app/config/ai.php) |
+| AI knowledge text | [resources/knowledge/reference.txt](resources/knowledge/reference.txt) |
+| Portfolio styles | [public/assets/css/style.css](public/assets/css/style.css) |
+| AI styles | [public/assets/css/modules/ai-chat.css](public/assets/css/modules/ai-chat.css) |
 | Project image records | `projects` table |
 
 ## License

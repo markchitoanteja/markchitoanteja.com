@@ -6,7 +6,7 @@
 |--------------------------------------------------------------------------
 */
 
-$projectRoot = dirname(__DIR__);
+$projectRoot = PROJECT_ROOT;
 $envFile = $projectRoot . '/.env';
 
 /*
@@ -126,7 +126,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'reference_file' => $projectRoot . '/data/reference.txt',
+    'reference_file' => $projectRoot . '/resources/knowledge/reference.txt',
 
     /*
     |--------------------------------------------------------------------------

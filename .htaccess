@@ -1,6 +1,10 @@
-<Files ".env">
+<FilesMatch "^\.">
     Require all denied
-</Files>
+</FilesMatch>
+
+<FilesMatch "(?i)\.(?:sqlite|sqlite3|db|log|bak|backup)$">
+    Require all denied
+</FilesMatch>
 
 <FilesMatch "\.css$">
     Header set Cache-Control "no-cache, must-revalidate" env=!MARKOS_VERSIONED_ASSET
@@ -8,9 +12,23 @@
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    RewriteRule ^(?:app|resources|storage|database|config|data|pages)/ - [F,NC,L]
+
     RewriteCond %{QUERY_STRING} (^|&)v=[^&]+(&|$)
     RewriteRule \.(css|js|jpe?g|png|webp|avif|gif|svg|ico|mp3|ogg|woff2|pdf)$ - [NC,E=MARKOS_VERSIONED_ASSET:1]
-    RewriteRule ^assets/css/style\.css$ assets/css/style-bundle.php [L]
+
+    RewriteRule ^assets/css/style\.css$ public/assets/css/style-bundle.php [L]
+    RewriteRule ^assets/docs/Mark_Chito_Anteja_CV-preview\.png$ public/assets/documents/mark-chito-anteja-cv-preview.png [L,NC]
+    RewriteRule ^assets/docs/Mark_Chito_Anteja_CV-preview\.webp$ public/assets/documents/mark-chito-anteja-cv-preview.webp [L,NC]
+    RewriteRule ^assets/docs/Mark_Chito_Anteja_CV\.pdf$ public/assets/documents/mark-chito-anteja-cv.pdf [L,NC]
+    RewriteRule ^assets/img/(.*)$ public/assets/images/$1 [L]
+    RewriteRule ^assets/docs/(.*)$ public/assets/documents/$1 [L]
+    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+    RewriteRule ^api/(.*)$ public/api/$1 [L]
+    RewriteRule ^system/script\.php$ public/assets/js/serve.php [L]
+    RewriteRule ^system/loader\.js$ public/assets/js/loader.js [L]
+    RewriteRule ^favicon\.ico$ public/favicon.ico [L]
 </IfModule>
 
 <IfModule mod_headers.c>
