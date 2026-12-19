@@ -13,6 +13,8 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    RewriteRule ^(?:deployment-builder/)?index\.php$ - [R=404,L,NC]
+
     RewriteRule ^(?:\.git|vendor|app|resources|storage|database|config|data|pages|scripts|\.vscode)/ - [F,NC,L]
 
     RewriteCond %{QUERY_STRING} (^|&)v=[^&]+(&|$)

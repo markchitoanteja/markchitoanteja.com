@@ -880,6 +880,53 @@
 
                     let renderTimer = null;
 
+                    function brandMarkosText(container) {
+                        const root = container && container[0] ? container[0] : container;
+                        if (!root) return;
+
+                        const walker = document.createTreeWalker(
+                            root,
+                            NodeFilter.SHOW_TEXT,
+                            {
+                                acceptNode(textNode) {
+                                    if (!textNode.nodeValue.includes("MARKOS")) {
+                                        return NodeFilter.FILTER_REJECT;
+                                    }
+
+                                    const parent = textNode.parentElement;
+                                    if (
+                                        parent &&
+                                        (parent.closest("pre, code, .ai-brand-os") ||
+                                            parent.classList.contains("ai-brand-os"))
+                                    ) {
+                                        return NodeFilter.FILTER_REJECT;
+                                    }
+
+                                    return NodeFilter.FILTER_ACCEPT;
+                                }
+                            }
+                        );
+
+                        let textNode;
+                        while ((textNode = walker.nextNode())) {
+                            const parts = textNode.nodeValue.split("MARKOS");
+                            if (parts.length < 2) continue;
+
+                            const fragment = document.createDocumentFragment();
+                            parts.forEach(function (part, index) {
+                                fragment.append(document.createTextNode(part));
+                                if (index < parts.length - 1) {
+                                    fragment.append(document.createTextNode("MARK"));
+                                    const os = document.createElement("span");
+                                    os.className = "ai-brand-os";
+                                    os.textContent = "OS";
+                                    fragment.append(os);
+                                }
+                            });
+                            textNode.replaceWith(fragment);
+                        }
+                    }
+
                     function renderAssistantText() {
 
                         if (!assistantMessage || !finalText) return;
@@ -898,6 +945,7 @@
                             // Safe fallback if the formatter is unavailable.
                             bubble.text(finalText);
                         }
+                        brandMarkosText(bubble);
 
                         scrollToBottom(false);
                     }
@@ -997,9 +1045,11 @@
                         // Final formatting pass.
                         if (typeof formatAIResponse === "function") {
 
-                            assistantMessage
-                                .find(".ai-message-bubble")
-                                .html(formatAIResponse(finalText));
+                            const finalBubble = assistantMessage.find(
+                                ".ai-message-bubble"
+                            );
+                            finalBubble.html(formatAIResponse(finalText));
+                            brandMarkosText(finalBubble);
 
                         }
 

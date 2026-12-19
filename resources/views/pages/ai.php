@@ -13,7 +13,7 @@
             </div>
 
             <div>
-                <span class="ai-eyebrow">MARKOS / INTELLIGENCE</span>
+                <span class="ai-eyebrow">MARK<span class="ai-brand-os">OS</span> / INTELLIGENCE</span>
                 <h1>Personal AI Assistant</h1>
                 <p>Your interactive guide to my portfolio.</p>
             </div>
@@ -38,7 +38,7 @@
                 </div>
 
                 <span class="ai-profile-label">AI PERSONALITY</span>
-                <h2>MARKOS AI</h2>
+                <h2>MARK<span class="ai-brand-os">OS</span> AI</h2>
                 <p>
                     A portfolio assistant designed to answer questions
                     about Mark's background, skills, and projects.
@@ -108,7 +108,7 @@
                     </div>
 
                     <div>
-                        <strong>MARKOS Assistant</strong>
+                        <strong>MARK<span class="ai-brand-os">OS</span> Assistant</strong>
                         <span>
                             <span class="ai-online-dot"></span>
                             Ready to respond

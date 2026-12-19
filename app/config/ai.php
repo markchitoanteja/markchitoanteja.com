@@ -6,30 +6,8 @@
 |--------------------------------------------------------------------------
 */
 
+require_once APP_ROOT . '/config/environment.php';
 $projectRoot = PROJECT_ROOT;
-$envFile = $projectRoot . '/.env';
-
-/*
-|--------------------------------------------------------------------------
-| 1. LOAD ENVIRONMENT VARIABLES
-|--------------------------------------------------------------------------
-*/
-
-$env = [];
-
-if (is_file($envFile) && is_readable($envFile)) {
-    $parsedEnv = parse_ini_file(
-        $envFile,
-        false,
-        INI_SCANNER_RAW
-    );
-
-    if (is_array($parsedEnv)) {
-        $env = $parsedEnv;
-    } else {
-        error_log('MARKOS AI: Failed to parse .env file.');
-    }
-}
 
 /*
 |--------------------------------------------------------------------------
@@ -37,12 +15,7 @@ if (is_file($envFile) && is_readable($envFile)) {
 |--------------------------------------------------------------------------
 */
 
-$apiKey = $_ENV['GROQ_API_KEY']
-    ?? $_SERVER['GROQ_API_KEY']
-    ?? getenv('GROQ_API_KEY')
-    ?: ($env['GROQ_API_KEY'] ?? '');
-
-$apiKey = trim((string) $apiKey);
+$apiKey = trim((string) (markosEnvironmentValue('GROQ_API_KEY') ?? ''));
 
 /*
 |--------------------------------------------------------------------------

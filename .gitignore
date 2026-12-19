@@ -8,3 +8,5 @@
 /storage/logs/*.log
 /storage/backups/
 /storage/build/
+/app/config/production.php
+/deployment-builder/storage/builds/

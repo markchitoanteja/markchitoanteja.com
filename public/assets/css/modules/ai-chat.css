@@ -2,6 +2,13 @@
    MARKOS AI ASSISTANT
 ========================================================= */
 
+.ai-brand-os,
+.ai-message-label .ai-brand-os,
+.ai-welcome-status .ai-brand-os {
+  color: #57dfff;
+  text-shadow: 0 0 16px rgba(87,223,255,.3);
+}
+
 .ai-page {
   --ai-cyan: #38bdf8;
   --ai-text: #e2e8f0;

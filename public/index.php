@@ -108,10 +108,12 @@ $pageUrl = $baseUrl;
         id="root"
         data-app-version="<?= e(APP_VERSION) ?>"
         data-build-id="<?= e(BUILD_ID) ?>"
+        data-deployment-builder-url="<?= e(rtrim(BASE_URL, '/') . '/deployment-builder') ?>"
         data-asset-versions="<?= e($assetVersionsJson) ?>"
         data-audio-version="<?= e($audioVersion) ?>"
     ></div>
 
+    <script src="<?= e($baseUrl) ?>assets/js/markos-branding.js" defer></script>
     <script src="<?= e($baseUrl) ?>assets/js/serve.php?path=assets%2Fjs%2Floader.js&amp;v=<?= e($assetVersions['assets/js/loader.js']) ?>" fetchpriority="high" defer></script>
 </body>
 

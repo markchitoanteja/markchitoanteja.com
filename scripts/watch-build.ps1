@@ -40,6 +40,43 @@ if (
     throw 'Build monitor timing values in scripts/build-monitor.config.json are invalid.'
 }
 
+$script:VersionBump = [string]$script:Config.version_bump
+if (!$script:VersionBump) {
+    $script:VersionBump = 'patch'
+}
+if ($script:VersionBump -notin @('major', 'minor', 'patch')) {
+    throw 'version_bump in scripts/build-monitor.config.json must be major, minor, or patch.'
+}
+
+function Get-NextSemanticVersion {
+    param([string]$Version)
+
+    if ($Version -notmatch '^(\d+)\.(\d+)\.(\d+)(?:-[A-Za-z0-9.-]+)?$') {
+        throw 'The build manifest version must use major.minor.patch format.'
+    }
+
+    $major = [int]$Matches[1]
+    $minor = [int]$Matches[2]
+    $patch = [int]$Matches[3]
+
+    switch ($script:VersionBump) {
+        'major' {
+            $major++
+            $minor = 0
+            $patch = 0
+        }
+        'minor' {
+            $minor++
+            $patch = 0
+        }
+        'patch' {
+            $patch++
+        }
+    }
+
+    return '{0}.{1}.{2}' -f $major, $minor, $patch
+}
+
 function Write-MonitorLog {
     param([string]$Message)
 
@@ -581,6 +618,11 @@ function Save-BuildBatch {
     $categories = @($changes | ForEach-Object category | Sort-Object -Unique)
     $changedPaths = @($changes | ForEach-Object path)
     $nextBuild = [int]$manifest.build + 1
+    $nextVersion = Get-NextSemanticVersion -Version ([string]$manifest.version)
+    $manifest.major = [int]($nextVersion.Split('.')[0])
+    $manifest.minor = [int]($nextVersion.Split('.')[1])
+    $manifest.patch = [int]($nextVersion.Split('.')[2])
+    $manifest.version = $nextVersion
     $timestamp = Get-Date -Format "yyyy-MM-ddTHH:mm:sszzz"
     $changeWord = if ($changes.Count -eq 1) {
         [string]$changes[0].change
@@ -592,7 +634,7 @@ function Save-BuildBatch {
     } else {
         'Source changes grouped into one save batch'
     }
-    $buildId = 'MARKOS-{0}+{1:D4}' -f $manifest.version, $nextBuild
+    $buildId = 'MARKOS-{0}+{1:D4}' -f $nextVersion, $nextBuild
     $record = [ordered]@{
         build_id = $buildId
         built_at = $timestamp

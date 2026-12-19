@@ -29,7 +29,11 @@ final class ContactConfirmationMailer
         $mail->SMTPAuth = true;
         $mail->Username = $configuration['smtp_username'];
         $mail->Password = $configuration['password'];
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        $encryption = strtolower((string) $configuration['smtp_encryption']);
+        $mail->SMTPSecure = $encryption === 'tls'
+            ? PHPMailer::ENCRYPTION_STARTTLS
+            : PHPMailer::ENCRYPTION_SMTPS;
+        $mail->SMTPAutoTLS = $encryption !== 'none';
         $mail->Port = (int) $configuration['smtp_port'];
         $mail->Timeout = 15;
         $mail->SMTPDebug = 0;
@@ -77,12 +81,14 @@ final class ContactConfirmationMailer
 
         $senderAddress = (string) ($configuration['address'] ?? '');
         $smtpUsername = (string) ($configuration['smtp_username'] ?? '');
+        $port = (int) $configuration['smtp_port'];
+        $encryption = strtolower((string) ($configuration['smtp_encryption'] ?? ''));
         $settingsValid = [
             'EMAIL_ADDRESS' => filter_var($senderAddress, FILTER_VALIDATE_EMAIL) !== false,
             'EMAIL_PASSWORD' => ($configuration['password'] ?? '') !== '',
-            'SMTP_HOST' => ($configuration['smtp_host'] ?? '') === 'smtp.hostinger.com',
-            'SMTP_PORT' => $port === 465,
-            'SMTP_ENCRYPTION' => ($configuration['smtp_encryption'] ?? '') === 'ssl',
+            'SMTP_HOST' => trim((string) ($configuration['smtp_host'] ?? '')) !== '',
+            'SMTP_PORT' => ($encryption === 'ssl' && $port === 465) || ($encryption === 'tls' && $port === 587),
+            'SMTP_ENCRYPTION' => in_array($encryption, ['ssl', 'tls'], true),
             'SMTP_USERNAME' => filter_var($smtpUsername, FILTER_VALIDATE_EMAIL) !== false
                 && strcasecmp($smtpUsername, $senderAddress) === 0
         ];

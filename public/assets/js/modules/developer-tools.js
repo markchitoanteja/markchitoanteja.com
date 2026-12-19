@@ -85,6 +85,7 @@
                 inspection: "inspect <enable|disable|status>",
                 ui: "ui <animations|sounds|theme> <on|off|dark|light>",
                 interface: "ui <animations|sounds|theme> <on|off|dark|light>",
+                builder: "builder",
                 system: "system <info|status|help|clear>",
                 sys: "system <info|status|help|clear>"
             };
@@ -503,6 +504,27 @@
 
             const commands = [
                 {
+                    syntax: "builder",
+                    aliases: ["open builder", "deployment builder"],
+                    description: "Open the MARKOS Deployment Builder.",
+                    run: function () {
+                        const root = document.getElementById("root");
+                        const builderUrl = root
+                            ? root.dataset.deploymentBuilderUrl
+                            : "";
+
+                        window.setTimeout(function () {
+                            if (builderUrl) {
+                                window.location.assign(builderUrl);
+                            }
+                        }, 80);
+
+                        return builderUrl
+                            ? success("Opening the Deployment Builder.")
+                            : information("Deployment Builder URL is unavailable.");
+                    }
+                },
+                {
                     syntax: "dev enable",
                     aliases: ["developer enable", "dev on", "developer on"],
                     description: "Enable MARKOS developer mode.",
@@ -788,6 +810,7 @@
             function renderSuggestions() {
                 const query = input.value.trim().toLowerCase();
                 const quickCommands = [
+                    "builder",
                     "system help",
                     "dev status",
                     "debug status",
@@ -1066,6 +1089,18 @@
                     event.ctrlKey &&
                     event.altKey &&
                     !event.shiftKey &&
+                    !event.metaKey &&
+                    !isEditableTarget(event.target)
+                ) {
+                    event.preventDefault();
+                    openPalette();
+                }
+
+                if (
+                    key === "k" &&
+                    event.ctrlKey &&
+                    event.shiftKey &&
+                    !event.altKey &&
                     !event.metaKey &&
                     !isEditableTarget(event.target)
                 ) {

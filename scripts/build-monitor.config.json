@@ -4,6 +4,7 @@
   "heartbeat_seconds": 10,
   "synced_environment_file": ".env",
   "synced_environment_key": "APP_VERSION",
+  "version_bump": "patch",
   "excluded_directories": [
     ".git",
     "vendor",

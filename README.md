@@ -99,7 +99,10 @@ Open the palette with **Ctrl + Alt + K**, then type a command. Press **Enter** t
 | `ui animations on` / `ui animations off` | Toggle and save animation preference |
 | `ui sounds on` / `ui sounds off` | Toggle and save sound preference |
 | `ui theme dark` / `ui theme light` | Change and save the workspace theme |
+| `builder` / `open builder` / `deployment builder` | Open the loopback-only MARKOS Deployment Builder |
 | `system info` / `system status` / `system help` / `system clear` | View safe browser/page details, current UI states, help, or clear palette output |
+
+The palette is also available with **Ctrl + Shift + K**. **Ctrl + Alt + K** remains supported for compatibility.
 
 Developer mode is disabled by default. In that state, MARKOS suppresses the website's right-click context menu and attempts to intercept F12 and Ctrl+Shift+I/J/C. These are website-level restrictions only: browsers and operating systems may still provide native developer tools or other ways to inspect a page. Run `dev enable` to restore the site's context menu and allow the website inspection/debug commands; use `inspect enable` or `debug enable` to activate those tools. `dev disable` restores the website restrictions and deactivates inspection/debug panels.
 
@@ -121,7 +124,23 @@ To monitor source changes on Windows:
 3. Open the command palette with **Ctrl + Alt + K**, run `dev enable`, then `debug enable` to view **SYSTEM BUILD MONITOR**. The panel refreshes every 15 seconds while visible.
 4. Stop the monitor with **Ctrl + C** in its task terminal.
 
-The monitor's exclusions and event timing are in [scripts/build-monitor.config.json](scripts/build-monitor.config.json). After each build, the watcher synchronizes `.env`'s `APP_VERSION` to the full build identifier (for example, `MARKOS-2.1.0+0007`). Editing that line also triggers a build; other `.env` values remain excluded and are neither hashed nor logged. The watcher requires Windows PowerShell and is a local development tool; it does not expose a browser action for incrementing builds. Build status is limited to loopback requests or an authenticated administrator session. CSS and JavaScript URLs use per-file content fingerprints; the CSS bundle fingerprint includes all CSS modules.
+The monitor's exclusions and event timing are in [scripts/build-monitor.config.json](scripts/build-monitor.config.json). The semantic release bump is controlled by `version_bump`, which accepts `major`, `minor`, or `patch` (the default is `patch`). Each saved batch increments the sequential build number and, according to the configured bump, the semantic version. After each build, the watcher synchronizes `.env`'s `APP_VERSION` to the full build identifier (for example, `MARKOS-2.1.1+0046`). Editing that line also triggers a build; other `.env` values remain excluded and are neither hashed nor logged. The watcher requires Windows PowerShell and is a local development tool; it does not expose a browser action for incrementing builds. Build status is limited to loopback requests or an authenticated administrator session. CSS and JavaScript URLs use per-file content fingerprints; the CSS bundle fingerprint includes all CSS modules.
+
+The manifest also records `major`, `minor`, and `patch` fields.
+
+### MARK-OS Branding
+
+MARKOS interface branding distinguishes the name as **MARK** plus a differently colored **OS** in selected brand, heading, and UI-name contexts. Terminal output, logs, consoles, command text, and plain text/prose remain unmodified. The AI welcome/status and chat labels remain plain text in the AI interface; generated AI responses may use normal MARKOS branding outside exempt code and terminal/log contexts.
+
+The global branding script is [public/assets/js/markos-branding.js](public/assets/js/markos-branding.js). AI-specific styling is in [public/assets/css/modules/ai-chat.css](public/assets/css/modules/ai-chat.css).
+
+### Deployment Builder
+
+The local Deployment Builder is available at `http://localhost/markchitoanteja.com/deployment-builder` (directory URL, without `index.php`) and is protected for loopback access.
+
+The builder reads and validates `.env`, generates protected `app/config/production.php`, performs non-sending SMTP and Groq checks, refuses failed integration validation, and packages only production allowlisted application files. `.env`, development tooling, repository metadata, documentation, logs, backups, uploads, and local database data are excluded. The package is clean and does not include deployment instruction or deployment-manifest add-on files.
+
+It uses AJAX for build status and package output. `/deployment-builder/index.php` is disabled by the Apache rewrite rules; use the directory URL.
 
 ### System Audit
 
@@ -572,6 +591,8 @@ Before deploying publicly:
 The contact endpoint includes CSRF validation, honeypot protection, input limits, escaping, prepared SQLite statements, and database exception logging. Accepted messages are stored before a visitor confirmation email is attempted; a delivery failure is reported without exposing SMTP details or losing the saved message.
 
 ## Deployment
+
+For the local MARKOS Deployment Builder workflow, use `http://localhost/markchitoanteja.com/deployment-builder`, generate a package through its AJAX interface, keep the resulting ZIP private, and verify the package contents before upload.
 
 For a production Apache deployment:
 

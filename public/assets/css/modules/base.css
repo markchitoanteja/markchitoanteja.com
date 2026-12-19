@@ -13,6 +13,11 @@
   --mono: 'DM Mono', monospace
 }
 
+.markos-os {
+  color: #57dfff;
+  text-shadow: 0 0 18px rgba(87, 223, 255, .28);
+}
+
 * {
   box-sizing: border-box
 }
