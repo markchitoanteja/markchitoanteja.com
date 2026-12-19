@@ -19,6 +19,11 @@
             const inspectOverlay = document.getElementById("markosInspectOverlay");
             const inspectFrame = document.getElementById("markosInspectFrame");
             const inspectLabel = document.getElementById("markosInspectLabel");
+            const buildMonitorState = {
+                intervalId: null,
+                controller: null,
+                requestPending: false
+            };
 
             if (
                 !palette ||
@@ -121,6 +126,175 @@
                 }
             }
 
+            function setBuildMonitorStatus(state, label) {
+                const status = document.getElementById("markosBuildMonitorStatus");
+
+                if (!status) return;
+
+                status.textContent = label;
+                status.dataset.state = state;
+            }
+
+            function formatBuildTimestamp(value) {
+                if (!value) return "N/A";
+
+                const timestamp = new Date(value);
+                if (Number.isNaN(timestamp.getTime())) return String(value);
+
+                return new Intl.DateTimeFormat(undefined, {
+                    dateStyle: "medium",
+                    timeStyle: "short"
+                }).format(timestamp);
+            }
+
+            function renderBuildHistory(records) {
+                const history = document.getElementById("markosBuildHistory");
+                if (!history) return;
+
+                history.replaceChildren();
+
+                if (!Array.isArray(records) || records.length === 0) {
+                    const empty = document.createElement("li");
+                    empty.textContent = "No recorded builds.";
+                    history.appendChild(empty);
+                    return;
+                }
+
+                records.forEach(function (record) {
+                    const item = document.createElement("li");
+                    const identifier = document.createElement("strong");
+                    const details = document.createElement("span");
+                    const files = Array.isArray(record.modified_files)
+                        ? record.modified_files.map(function (file) {
+                            return file.path + " (" + file.change + ")";
+                        })
+                        : [];
+                    const categories = Array.isArray(record.categories)
+                        ? record.categories.join(", ")
+                        : "";
+
+                    identifier.textContent = record.build_id || "Unknown build";
+                    details.textContent = [
+                        formatBuildTimestamp(record.built_at),
+                        files.length ? files.join(", ") : "Initial baseline",
+                        categories || "No source categories",
+                        record.reason || "No reason recorded"
+                    ].join(" · ");
+
+                    item.append(identifier, details);
+                    history.appendChild(item);
+                });
+            }
+
+            function renderBuildMonitor(data) {
+                const fields = {
+                    markosBuildDisplay: data.display_version,
+                    markosBuildApplication: data.application,
+                    markosBuildVersion: data.version,
+                    markosBuildNumber: data.build_number,
+                    markosBuildId: data.build_id,
+                    markosBuildTimestamp: formatBuildTimestamp(data.built_at),
+                    markosBuildLastFile: data.last_modified_file,
+                    markosBuildReason: data.build_reason,
+                    markosBuildTotal: data.total_builds,
+                    markosBuildFileCount: data.latest_file_count,
+                    markosBuildCategories: Array.isArray(data.latest_categories)
+                        ? data.latest_categories.join(", ")
+                        : ""
+                };
+
+                Object.keys(fields).forEach(function (id) {
+                    const node = document.getElementById(id);
+                    if (node) {
+                        const value = fields[id];
+                        node.textContent =
+                            value === null || value === undefined || value === ""
+                                ? "N/A"
+                                : String(value);
+                    }
+                });
+
+                setBuildMonitorStatus(
+                    String(data.monitoring_status || "UNKNOWN").toLowerCase(),
+                    data.monitoring_status || "UNKNOWN"
+                );
+                renderBuildHistory(data.history);
+            }
+
+            async function refreshBuildMonitor() {
+                if (
+                    !debugPanel ||
+                    debugPanel.hidden ||
+                    document.visibilityState === "hidden" ||
+                    buildMonitorState.requestPending
+                ) {
+                    return;
+                }
+
+                buildMonitorState.requestPending = true;
+                buildMonitorState.controller = new AbortController();
+                const timeoutId = window.setTimeout(function () {
+                    buildMonitorState.controller?.abort();
+                }, 8000);
+
+                try {
+                    const response = await fetch("api/build-status.php", {
+                        credentials: "same-origin",
+                        cache: "no-store",
+                        signal: buildMonitorState.controller.signal,
+                        headers: {
+                            "X-Requested-With": "XMLHttpRequest"
+                        }
+                    });
+
+                    if (response.status === 403 || response.status === 404) {
+                        setBuildMonitorStatus("restricted", "LOCAL / ADMIN ONLY");
+                        return;
+                    }
+
+                    if (!response.ok) {
+                        throw new Error("Build status request failed.");
+                    }
+
+                    const data = await response.json();
+                    renderBuildMonitor(data);
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        setBuildMonitorStatus("unavailable", "UNAVAILABLE");
+                    }
+                } finally {
+                    window.clearTimeout(timeoutId);
+                    buildMonitorState.controller = null;
+                    buildMonitorState.requestPending = false;
+                }
+            }
+
+            function updateBuildMonitorPolling() {
+                if (
+                    !debugPanel ||
+                    debugPanel.hidden ||
+                    document.visibilityState === "hidden"
+                ) {
+                    if (buildMonitorState.intervalId !== null) {
+                        window.clearInterval(buildMonitorState.intervalId);
+                        buildMonitorState.intervalId = null;
+                    }
+
+                    if (buildMonitorState.controller) {
+                        buildMonitorState.controller.abort();
+                    }
+                    return;
+                }
+
+                if (buildMonitorState.intervalId !== null) return;
+
+                refreshBuildMonitor();
+                buildMonitorState.intervalId = window.setInterval(
+                    refreshBuildMonitor,
+                    15000
+                );
+            }
+
             function updateDeveloperStatus() {
                 if (developerStatus) {
                     developerStatus.classList.toggle(
@@ -162,6 +336,7 @@
 
                 document.body.classList.toggle("markos-debug-enabled", enabled);
                 updateDebugPanel();
+                updateBuildMonitorPolling();
             }
 
             function inspectableElement(target) {
@@ -716,7 +891,7 @@
                         level: "ERROR",
                         message: usage
                             ? "Unknown command '" + commandText + "'. Usage: " +
-                                usage + ". Type 'system help' for available commands."
+                            usage + ". Type 'system help' for available commands."
                             : "Unknown command. Type 'system help' for available commands."
                     };
                 }
@@ -808,11 +983,22 @@
                 return true;
             }
 
+
             function handlePaletteKeydown(event) {
+                // Validate the event before processing it.
+                if (
+                    !event ||
+                    typeof event.key !== "string" ||
+                    !event.key
+                ) {
+                    return;
+                }
+
+                const key = event.key.toLowerCase();
                 const paletteIsVisible = !palette.hidden;
 
                 if (paletteIsVisible) {
-                    if (event.key === "Escape") {
+                    if (key === "escape") {
                         event.preventDefault();
                         closePalette();
 
@@ -825,7 +1011,7 @@
 
                     if (event.target !== input) return;
 
-                    if (event.key === "Enter") {
+                    if (key === "enter") {
                         event.preventDefault();
 
                         const selected = paletteState.visibleSuggestions[
@@ -838,19 +1024,17 @@
                         return;
                     }
 
-                    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                    if (key === "arrowup" || key === "arrowdown") {
                         event.preventDefault();
 
-                        const direction = event.key === "ArrowDown" ? 1 : -1;
+                        const direction = key === "arrowdown" ? 1 : -1;
                         const queryIsEmpty = input.value.trim() === "";
                         const historyActive =
-                            paletteState.historyIndex <
-                            paletteState.history.length;
+                            paletteState.historyIndex < paletteState.history.length;
 
                         if (
-                            (event.key === "ArrowUp" &&
-                                (queryIsEmpty || historyActive)) ||
-                            (event.key === "ArrowDown" && historyActive)
+                            (key === "arrowup" && (queryIsEmpty || historyActive)) ||
+                            (key === "arrowdown" && historyActive)
                         ) {
                             moveHistory(direction);
                             return;
@@ -871,17 +1055,14 @@
                     return;
                 }
 
-                if (
-                    event.key === "Escape" &&
-                    paletteState.inspect
-                ) {
+                if (key === "escape" && paletteState.inspect) {
                     event.preventDefault();
                     setInspectionMode(false);
                     return;
                 }
 
                 if (
-                    event.key.toLowerCase() === "k" &&
+                    key === "k" &&
                     event.ctrlKey &&
                     event.altKey &&
                     !event.shiftKey &&
@@ -894,6 +1075,10 @@
             }
 
             function isDeveloperToolsShortcut(event) {
+                if (!event || typeof event.key !== "string") {
+                    return false;
+                }
+
                 const key = event.key.toLowerCase();
 
                 return key === "f12" ||
@@ -907,12 +1092,17 @@
             function handleRestrictedKeydown(event) {
                 if (paletteState.developer) return;
 
+                if (!event || typeof event.key !== "string") return;
+
+                const key = event.key.toLowerCase();
+
+                // Keep CTRL + ALT + K available for the command palette.
                 if (
                     event.ctrlKey &&
                     event.altKey &&
                     !event.shiftKey &&
                     !event.metaKey &&
-                    event.key.toLowerCase() === "k"
+                    key === "k"
                 ) {
                     return;
                 }
@@ -1001,6 +1191,7 @@
             window.addEventListener("resize", updateDebugPanel);
             window.addEventListener("online", updateDebugPanel);
             window.addEventListener("offline", updateDebugPanel);
+            document.addEventListener("visibilitychange", updateBuildMonitorPolling);
 
             const outputPath = document.getElementById("outputPath");
             if (outputPath && "MutationObserver" in window) {

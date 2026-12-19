@@ -13,7 +13,7 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    RewriteRule ^(?:app|resources|storage|database|config|data|pages)/ - [F,NC,L]
+    RewriteRule ^(?:\.git|vendor|app|resources|storage|database|config|data|pages|scripts|\.vscode)/ - [F,NC,L]
 
     RewriteCond %{QUERY_STRING} (^|&)v=[^&]+(&|$)
     RewriteRule \.(css|js|jpe?g|png|webp|avif|gif|svg|ico|mp3|ogg|woff2|pdf)$ - [NC,E=MARKOS_VERSIONED_ASSET:1]

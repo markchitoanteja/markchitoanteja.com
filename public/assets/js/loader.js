@@ -16,18 +16,29 @@
         return;
     }
 
-    const appVersion = root.dataset.appVersion || "";
+    const buildId = root.dataset.buildId || "";
+    let assetVersions = {};
 
-    const version = appVersion
-        ? "?v=" + encodeURIComponent(appVersion)
-        : "";
+    try {
+        assetVersions = JSON.parse(root.dataset.assetVersions || "{}");
+    } catch (error) {
+        console.error("MARKOS: Asset version metadata is invalid.", error);
+    }
+
+    function assetVersionQuery(path) {
+        const normalizedPath = String(path).replace(/^\/+/, "");
+        const version = assetVersions[normalizedPath] || buildId;
+
+        return version ? "?v=" + encodeURIComponent(version) : "";
+    }
 
     function versionedScriptUrl(path) {
         const query = "path=" + encodeURIComponent(path);
+        const version = assetVersionQuery(path);
 
         return "assets/js/serve.php?" + query + (
-            appVersion
-                ? "&v=" + encodeURIComponent(appVersion)
+            version
+                ? "&" + version.slice(1)
                 : ""
         );
     }
@@ -855,7 +866,8 @@
 
             loadStylesheet(
                 "markos-main-styles",
-                "assets/css/style.css" + version
+                "assets/css/style-bundle.php" +
+                assetVersionQuery("assets/css/style.css")
             )
 
         ]);
@@ -1308,7 +1320,8 @@
                 ),
                 loadStylesheet(
                     "markos-device-notice-styles",
-                    "assets/css/modules/device-notice.css" + version
+                    "assets/css/modules/device-notice.css" +
+                    assetVersionQuery("assets/css/modules/device-notice.css")
                 )
             ]);
 

@@ -1,0 +1,190 @@
+{
+    "application":  "MARKOS",
+    "version":  "2.1.0",
+    "build":  10,
+    "build_id":  "MARKOS-2.1.0+0010",
+    "built_at":  "2026-12-19T16:06:23+08:00",
+    "last_modified_file":  ".env",
+    "build_reason":  "Source file modified",
+    "total_builds":  10,
+    "latest_files":  [
+                         {
+                             "path":  ".env",
+                             "change":  "modified",
+                             "category":  "Backend"
+                         }
+                     ],
+    "latest_categories":  [
+                              "Backend"
+                          ],
+    "history":  [
+                    {
+                        "build_id":  "MARKOS-2.1.0+0001",
+                        "built_at":  "2026-12-19T15:14:32+08:00",
+                        "modified_files":  [
+
+                                           ],
+                        "categories":  [
+
+                                       ],
+                        "reason":  "Initial project baseline"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.0+0002",
+                        "built_at":  "2026-12-19T15:37:59+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "docs/system-audit.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.0+0003",
+                        "built_at":  "2026-12-19T15:40:45+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/index.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "public/assets/js/loader.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend",
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.0+0004",
+                        "built_at":  "2026-12-19T15:52:00+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/audio.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.0+0005",
+                        "built_at":  "2026-12-19T15:52:07+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/audio.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.0+0006",
+                        "built_at":  "2026-12-19T15:52:26+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/index.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.0+0007",
+                        "built_at":  "2026-12-19T16:05:29+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "scripts/build-monitor.config.json",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "scripts/watch-build.ps1",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "docs/system-audit.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               },
+                                               {
+                                                   "path":  "README.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend",
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.0+0008",
+                        "built_at":  "2026-12-19T16:05:50+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/audio.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.0+0009",
+                        "built_at":  "2026-12-19T16:06:12+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  ".env",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.0+0010",
+                        "built_at":  "2026-12-19T16:06:23+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  ".env",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    }
+                ]
+}

@@ -46,6 +46,8 @@ These screenshots show the running desktop interface, portfolio pages, and the A
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Using MARKOS](#using-markos)
+- [System Build Monitor](#system-build-monitor)
+- [System Audit](#system-audit)
 - [AI Assistant Setup](#ai-assistant-setup)
 - [Database](#database)
 - [Terminal Commands](#terminal-commands)
@@ -102,6 +104,28 @@ Open the palette with **Ctrl + Alt + K**, then type a command. Press **Enter** t
 Developer mode is disabled by default. In that state, MARKOS suppresses the website's right-click context menu and attempts to intercept F12 and Ctrl+Shift+I/J/C. These are website-level restrictions only: browsers and operating systems may still provide native developer tools or other ways to inspect a page. Run `dev enable` to restore the site's context menu and allow the website inspection/debug commands; use `inspect enable` or `debug enable` to activate those tools. `dev disable` restores the website restrictions and deactivates inspection/debug panels.
 
 The selected developer-mode state, along with theme, animation, and sound preferences, is stored locally in the browser. The diagnostics output avoids form values and credentials. The palette and its `Ctrl + Alt + K` shortcut remain available regardless of developer mode.
+
+### System Build Monitor
+
+The project keeps its semantic version, sequential build number, timestamp, latest changes, and build history in [app/config/build-manifest.json](app/config/build-manifest.json). The initial baseline is `MARKOS v2.1.0+BUILD.0001`.
+
+To monitor source changes on Windows:
+
+1. In VS Code, run **Tasks: Run Task** and select **MARKOS: Start build monitor**, or use PowerShell:
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\watch-build.ps1
+   ```
+
+2. Leave the task running while editing. File content hashes and a short debounce group save-related events into one build; unchanged files are ignored.
+3. Open the command palette with **Ctrl + Alt + K**, run `dev enable`, then `debug enable` to view **SYSTEM BUILD MONITOR**. The panel refreshes every 15 seconds while visible.
+4. Stop the monitor with **Ctrl + C** in its task terminal.
+
+The monitor's exclusions and event timing are in [scripts/build-monitor.config.json](scripts/build-monitor.config.json). After each build, the watcher synchronizes `.env`'s `APP_VERSION` to the full build identifier (for example, `MARKOS-2.1.0+0007`). Editing that line also triggers a build; other `.env` values remain excluded and are neither hashed nor logged. The watcher requires Windows PowerShell and is a local development tool; it does not expose a browser action for incrementing builds. Build status is limited to loopback requests or an authenticated administrator session. CSS and JavaScript URLs use per-file content fingerprints; the CSS bundle fingerprint includes all CSS modules.
+
+### System Audit
+
+The project-wide audit findings and verification details are recorded in [docs/system-audit.md](docs/system-audit.md).
 
 ### Portfolio Pages
 
@@ -221,10 +245,11 @@ app/bootstrap/app.php
 ```text
 markchitoanteja.com/
 ├── app/
-│   ├── bootstrap/app.php   # Shared paths, sessions, SQLite, and helpers
-│   └── config/ai.php       # AI provider configuration
+│   ├── bootstrap/          # Application bootstrap and centralized version helpers
+│   ├── config/             # AI and build manifest configuration
+│   └── services/           # Contact email service
 ├── public/
-│   ├── api/                # AJAX endpoints
+│   ├── api/                # AJAX endpoints, including restricted build status
 │   ├── assets/
 │   │   ├── audio/
 │   │   ├── css/
@@ -240,7 +265,13 @@ markchitoanteja.com/
 │       └── pages/          # AJAX-loaded portfolio pages and helpers
 ├── storage/
 │   ├── database/portfolio.sqlite
+│   ├── build/              # Private build monitor state
 │   └── logs/
+├── scripts/
+│   ├── build-monitor.config.json
+│   └── watch-build.ps1
+├── docs/system-audit.md
+├── .vscode/tasks.json     # Windows build-monitor task
 ├── .env                    # Local secrets; not tracked or web-accessible
 ├── .env.example            # Safe environment-variable template
 ├── .htaccess               # XAMPP compatibility routing and access rules
@@ -252,8 +283,9 @@ markchitoanteja.com/
 
 - Windows with XAMPP is the documented local setup; other PHP-capable web servers also work.
 - PHP 8.1 or newer.
+- Composer 2 for the PHPMailer SMTP dependency.
 - A modern desktop browser with JavaScript enabled and a viewport at least `992 px` wide.
-- No Composer or npm install step is currently required.
+- No npm install step is required.
 
 ### PHP Extensions
 
@@ -291,25 +323,36 @@ markchitoanteja.com/
    git clone https://github.com/markchitoanteja/markchitoanteja.com.git
    ```
 
-3. Open `C:\xampp\php\php.ini`. Enable `pdo_sqlite`, `sqlite3`, and `curl` if they are commented out, then restart Apache from the XAMPP Control Panel.
-4. Confirm the extensions are available in the PHP version used by Apache. From the XAMPP Shell or PowerShell, run:
+3. Install the locked PHP dependencies from the project directory:
+
+   ```powershell
+   composer install --no-dev --optimize-autoloader
+   ```
+
+4. Open `C:\xampp\php\php.ini`. Enable `pdo_sqlite`, `sqlite3`, `curl`, and `openssl` if they are commented out, then restart Apache from the XAMPP Control Panel.
+5. Confirm the extensions are available in the PHP version used by Apache. From the XAMPP Shell or PowerShell, run:
 
    ```powershell
    php -m
    ```
 
-   Check for `PDO`, `pdo_sqlite`, `sqlite3`, and `curl`.
+   Check for `PDO`, `pdo_sqlite`, `sqlite3`, `curl`, and `openssl`.
 
-5. Allow Apache to read and write to `storage/database/` and `storage/logs/`. The SQLite database is initialized and migrated by the application when needed.
-6. (Optional) Create a `.env` file in the project root for an asset version and/or a Groq key. Use `.env.example` as the safe template, and do not overwrite an existing `.env`. `.env` is ignored by Git:
+6. Allow Apache to read and write to `storage/database/` and `storage/logs/`. The SQLite database is initialized and migrated by the application when needed.
+7. Create or update the project-root `.env` using `.env.example` as a template. Do not overwrite an existing `.env`; merge in the required keys. `.env` is ignored by Git:
 
    ```ini
-   APP_VERSION=local-dev
    GROQ_API_KEY=
+   EMAIL_ADDRESS=support@markchitoanteja.com
+   EMAIL_PASSWORD="your-hostinger-mailbox-password"
+   SMTP_HOST=smtp.hostinger.com
+   SMTP_PORT=465
+   SMTP_ENCRYPTION=ssl
+   SMTP_USERNAME=support@markchitoanteja.com
    ```
 
-   A Groq key is not needed for the default localhost/Ollama setup.
-7. Start Apache and open:
+   Replace the password locally; never commit it. Keep it quoted if it contains INI special characters. A Groq key is not needed for the default localhost/Ollama setup.
+8. Start Apache and open:
 
    ```text
    http://localhost/markchitoanteja.com/
@@ -377,7 +420,6 @@ php -S localhost:8000
 For Apache, setting the key in the project-root `.env` file is usually the simplest local option:
 
 ```ini
-APP_VERSION=local-dev
 GROQ_API_KEY=your-api-key
 ```
 
@@ -527,24 +569,27 @@ Before deploying publicly:
 - Back up the SQLite database before migrations or deployments.
 - Review contact form logging and data-retention requirements.
 
-The contact endpoint includes CSRF validation, honeypot protection, input limits, escaping, and database exception logging.
+The contact endpoint includes CSRF validation, honeypot protection, input limits, escaping, prepared SQLite statements, and database exception logging. Accepted messages are stored before a visitor confirmation email is attempted; a delivery failure is reported without exposing SMTP details or losing the saved message.
 
 ## Deployment
 
 For a production Apache deployment:
 
 1. Upload the project into the web server document root or a dedicated subdirectory.
-2. Confirm PHP, PDO SQLite, cURL, and the required sessions/module configuration are enabled.
-3. Set `GROQ_API_KEY` as a server environment variable.
-4. Give the web server write access to `storage/database/` and `storage/logs/`.
-5. Enable HTTPS.
-6. Confirm `.env`, `app/`, `resources/`, and `storage/` cannot be fetched directly.
-7. Replace sample/default portfolio values.
-8. Test:
+2. Run `composer install --no-dev --optimize-autoloader` from the project root.
+3. Confirm PHP, PDO SQLite, cURL, OpenSSL, and the required session/module configuration are enabled.
+4. Set the Hostinger SMTP variables in the server environment or the ignored project-root `.env` file.
+5. Set `GROQ_API_KEY` as a server environment variable if the hosted AI assistant should use Groq.
+6. Give the web server write access to `storage/database/` and `storage/logs/`.
+7. Enable HTTPS.
+8. Confirm `.env`, `app/`, `resources/`, and `storage/` cannot be fetched directly.
+9. Replace sample/default portfolio values.
+10. Test:
    - Desktop and mobile viewport behavior
    - Page and terminal navigation
    - CV download
    - Contact submission
+   - Hostinger SMTP confirmation delivery
    - AI response and fallback behavior
    - Database persistence
 

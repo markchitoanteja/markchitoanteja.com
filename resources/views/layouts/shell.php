@@ -68,7 +68,7 @@ if (($_GET['view'] ?? '') === 'mobile') {
 
             <div class="device-notice-bottomline">
                 <span>MARKOS / PERSONAL PORTFOLIO</span>
-                <span class="device-build">BUILD 2.1.0</span>
+                <span class="device-build"><?= e('BUILD.' . str_pad((string) BUILD_NUMBER, 4, '0', STR_PAD_LEFT)) ?></span>
             </div>
 
         </div>
@@ -83,7 +83,7 @@ if (($_GET['view'] ?? '') === 'mobile') {
 
     <div class="access-topline">
         <span><i class="fa-solid fa-microchip"></i> MARKOS / PERSONAL COMPUTING ENVIRONMENT</span>
-        <span>BUILD 2.1.0 <b class="access-live-dot"></b> STANDBY</span>
+        <span><?= e(buildVersionLabel()) ?> <b class="access-live-dot"></b> STANDBY</span>
     </div>
 
     <div class="access-center" id="standbyPanel">
@@ -564,6 +564,33 @@ if (($_GET['view'] ?? '') === 'mobile') {
         <div><dt>Theme / Motion</dt><dd id="markosDebugTheme">N/A</dd></div>
         <div><dt>Sound</dt><dd id="markosDebugSound">N/A</dd></div>
     </dl>
+    <section class="markos-build-monitor" id="markosBuildMonitor" aria-label="System build monitor">
+        <header>
+            <div>
+                <span class="markos-build-eyebrow">SYSTEM BUILD MONITOR</span>
+                <strong id="markosBuildDisplay">Loading build information</strong>
+            </div>
+            <span class="markos-build-status" id="markosBuildMonitorStatus" data-state="unknown">CHECKING</span>
+        </header>
+        <dl class="markos-build-metadata">
+            <div><dt>Application</dt><dd id="markosBuildApplication">N/A</dd></div>
+            <div><dt>Semantic version</dt><dd id="markosBuildVersion">N/A</dd></div>
+            <div><dt>Build number</dt><dd id="markosBuildNumber">N/A</dd></div>
+            <div><dt>Build identifier</dt><dd id="markosBuildId">N/A</dd></div>
+            <div><dt>Last build</dt><dd id="markosBuildTimestamp">N/A</dd></div>
+            <div><dt>Last modified file</dt><dd id="markosBuildLastFile">N/A</dd></div>
+            <div><dt>Build reason</dt><dd id="markosBuildReason">N/A</dd></div>
+            <div><dt>Total builds</dt><dd id="markosBuildTotal">N/A</dd></div>
+            <div><dt>Files changed</dt><dd id="markosBuildFileCount">N/A</dd></div>
+            <div><dt>Change categories</dt><dd id="markosBuildCategories">N/A</dd></div>
+        </dl>
+        <div class="markos-build-history">
+            <strong>BUILD HISTORY</strong>
+            <ol id="markosBuildHistory" aria-live="polite">
+                <li>Loading recorded builds...</li>
+            </ol>
+        </div>
+    </section>
     <p>Website state only. No form values, credentials, or browser tools are inspected.</p>
 </aside>
 

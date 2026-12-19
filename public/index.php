@@ -11,33 +11,11 @@ header('Pragma: no-cache');
 $siteName = setting('name');
 $siteRole = setting('role');
 $baseUrl = rtrim(BASE_URL, '/') . '/';
-$assetVersion = implode('-', [
-    APP_VERSION,
-    (string) filemtime(ASSETS_PATH . '/js/loader.js'),
-    (string) filemtime(ASSETS_PATH . '/js/serve.php'),
-    (string) filemtime(ASSETS_PATH . '/css/style.css'),
-    (string) filemtime(ASSETS_PATH . '/css/style-bundle.php'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/base.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/terminal.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/workspace-effects.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/developer-tools.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/loader-ui.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/portfolio-pages.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/contact.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/ai-chat.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/device-notice.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/ai-response.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/utilities.css'),
-    (string) filemtime(ASSETS_PATH . '/css/modules/project-gallery.css'),
-    (string) filemtime(ASSETS_PATH . '/js/main.js'),
-    (string) filemtime(ASSETS_PATH . '/js/modules/contact.js'),
-    (string) filemtime(ASSETS_PATH . '/js/modules/audio.js'),
-    (string) filemtime(ASSETS_PATH . '/js/modules/developer-tools.js'),
-    (string) filemtime(ASSETS_PATH . '/js/modules/matrix.js'),
-    (string) filemtime(ASSETS_PATH . '/js/modules/terminal.js'),
-    (string) filemtime(ASSETS_PATH . '/js/modules/ai-chat.js'),
-    (string) filemtime(ASSETS_PATH . '/js/modules/project-gallery.js')
-]);
+$assetVersions = publicAssetVersionMap();
+$assetVersionsJson = json_encode(
+    $assetVersions,
+    JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR
+);
 $audioVersion = implode('-', array_map('filemtime', [
     ASSETS_PATH . '/audio/access-denied.mp3',
     ASSETS_PATH . '/audio/access-granted.mp3',
@@ -47,6 +25,8 @@ $audioVersion = implode('-', array_map('filemtime', [
     ASSETS_PATH . '/audio/system-boot.mp3',
     ASSETS_PATH . '/audio/ui-click.mp3'
 ]));
+
+// This is a test Comment
 
 $description = $siteName . ' — IT Professional and Web Developer specializing in web development, software engineering, and IT solutions.';
 $previewImage = ASSETS_URL . 'images/markos-preview.jpg?v=' . filemtime(ASSETS_PATH . '/images/markos-preview.jpg');
@@ -65,7 +45,7 @@ $pageUrl = $baseUrl;
             const stylesheetPreload = document.createElement("link");
             stylesheetPreload.rel = "preload";
             stylesheetPreload.as = "style";
-            stylesheetPreload.href = "<?= e($baseUrl) ?>assets/css/style.css?v=<?= e(rawurlencode($assetVersion)) ?>";
+            stylesheetPreload.href = "<?= e($baseUrl) ?>assets/css/style-bundle.php?v=<?= e($assetVersions['assets/css/style.css']) ?>";
             document.head.appendChild(stylesheetPreload);
         }
     </script>
@@ -124,9 +104,15 @@ $pageUrl = $baseUrl;
 
 <body class="terminal-site os-locked">
 
-    <div id="root" data-app-version="<?= e($assetVersion) ?>" data-audio-version="<?= e($audioVersion) ?>"></div>
+    <div
+        id="root"
+        data-app-version="<?= e(APP_VERSION) ?>"
+        data-build-id="<?= e(BUILD_ID) ?>"
+        data-asset-versions="<?= e($assetVersionsJson) ?>"
+        data-audio-version="<?= e($audioVersion) ?>"
+    ></div>
 
-    <script src="<?= e($baseUrl) ?>assets/js/serve.php?path=assets%2Fjs%2Floader.js&amp;v=<?= e(rawurlencode($assetVersion)) ?>" fetchpriority="high" defer></script>
+    <script src="<?= e($baseUrl) ?>assets/js/serve.php?path=assets%2Fjs%2Floader.js&amp;v=<?= e($assetVersions['assets/js/loader.js']) ?>" fetchpriority="high" defer></script>
 </body>
 
 </html>

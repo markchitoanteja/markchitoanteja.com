@@ -124,6 +124,7 @@ $message = trim((string) ($_POST['message'] ?? ''));
 // Name
 if (
     $name === '' ||
+    preg_match('/[\r\n\0]/', $name) ||
     contactLength($name) > 100
 ) {
     contactResponse(422, [
@@ -235,6 +236,8 @@ try {
         )
     ]);
 
+    $messageId = (int) $pdo->lastInsertId();
+
     /*
     |--------------------------------------------------------------------------
     | 11. REGENERATE CSRF TOKEN
@@ -247,13 +250,49 @@ try {
 
     /*
     |--------------------------------------------------------------------------
-    | 12. SUCCESS RESPONSE
+    | 12. SEND VISITOR CONFIRMATION
+    |--------------------------------------------------------------------------
+    */
+
+    $confirmationEmailSent = false;
+
+    try {
+        require_once APP_ROOT . '/services/contact-confirmation-mailer.php';
+
+        $mailer = new \App\Services\ContactConfirmationMailer();
+        $mailer->send($email, $name);
+        $confirmationEmailSent = true;
+    } catch (Throwable $mailException) {
+        $cause = $mailException->getPrevious();
+        $failureType = $cause instanceof Throwable
+            ? get_class($cause)
+            : get_class($mailException);
+        $failureDetails = str_starts_with(
+            $mailException->getMessage(),
+            'SMTP configuration is missing or invalid for: '
+        )
+            ? $mailException->getMessage()
+            : $failureType;
+
+        error_log(sprintf(
+            '[MARKOS CONTACT FORM] Confirmation email delivery failed for saved message %d (%s).',
+            $messageId,
+            $failureDetails
+        ));
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | 13. SUCCESS RESPONSE
     |--------------------------------------------------------------------------
     */
 
     contactResponse(200, [
         'success' => true,
-        'message' => 'Your message has been successfully submitted. Thank you for reaching out!',
+        'message' => $confirmationEmailSent
+            ? 'Your message has been successfully submitted. Thank you for reaching out!'
+            : 'Your message has been received. I could not deliver the confirmation email, but I will still review your message and get back to you.',
+        'confirmation_email_sent' => $confirmationEmailSent,
         'csrf_token' => $_SESSION['contact_csrf_token']
     ]);
 

@@ -1,0 +1,44 @@
+{
+  "debounce_milliseconds": 900,
+  "reconciliation_seconds": 30,
+  "heartbeat_seconds": 10,
+  "synced_environment_file": ".env",
+  "synced_environment_key": "APP_VERSION",
+  "excluded_directories": [
+    ".git",
+    "vendor",
+    "node_modules",
+    ".venv",
+    "__pycache__",
+    "storage/cache",
+    "storage/logs",
+    "storage/uploads",
+    "storage/build"
+  ],
+  "excluded_paths": [
+    "app/config/build-manifest.json"
+  ],
+  "excluded_file_patterns": [
+    "*.tmp",
+    "*.temp",
+    "*.swp",
+    "*.swo",
+    "*.bak",
+    "*.backup",
+    "*.orig",
+    "*~"
+  ],
+  "excluded_extensions": [
+    ".sqlite",
+    ".sqlite3",
+    ".db",
+    ".log",
+    ".tmp",
+    ".temp",
+    ".swp",
+    ".swo",
+    ".bak",
+    ".backup",
+    ".orig"
+  ]
+}
