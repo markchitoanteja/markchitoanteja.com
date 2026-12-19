@@ -1,0 +1,555 @@
+/* =====================================================
+   MARKOS AI — CHAT LAYOUT
+===================================================== */
+
+#aiPlaygroundMessages {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+}
+
+.ai-message,
+.ai-message-content,
+.ai-message-formatted {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ai-message {
+  contain: layout style;
+}
+
+/* =====================================================
+   MARKOS AI — RESPONSE TYPOGRAPHY
+===================================================== */
+
+.ai-response-content {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  color: var(--ai-text, #dce5f2);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ai-response-content>*:first-child {
+  margin-top: 0;
+}
+
+.ai-response-content>*:last-child {
+  margin-bottom: 0;
+}
+
+/* =====================================================
+   HEADINGS
+===================================================== */
+
+.ai-response-heading {
+  color: #f1f5f9;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 25px 0 12px;
+  letter-spacing: -0.025em;
+}
+
+.ai-heading-h1 {
+  font-size: 1.65rem;
+}
+
+.ai-heading-h2 {
+  font-size: 1.4rem;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.17);
+}
+
+.ai-heading-h3 {
+  font-size: 1.15rem;
+}
+
+.ai-heading-h4,
+.ai-heading-h5,
+.ai-heading-h6 {
+  font-size: 1rem;
+}
+
+/* =====================================================
+   PARAGRAPHS
+===================================================== */
+
+.ai-response-paragraph {
+  margin: 0 0 15px;
+  line-height: 1.85;
+}
+
+/* =====================================================
+   BOLD AND ITALIC
+===================================================== */
+
+.ai-response-content strong {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.ai-response-content em {
+  color: #cbd5e1;
+}
+
+/* =====================================================
+   INLINE CODE
+===================================================== */
+
+.ai-response-content .ai-inline-code {
+  display: inline;
+
+  background: rgba(56, 189, 248, 0.10);
+  color: #7dd3fc;
+
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  border-radius: 5px;
+
+  padding: 2px 6px;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+}
+
+/* =====================================================
+   LISTS
+===================================================== */
+
+.ai-response-list {
+  padding-left: 25px;
+  margin: 12px 0 20px;
+}
+
+.ai-response-list li {
+  padding-left: 5px;
+  margin-bottom: 7px;
+}
+
+.ai-response-list li::marker {
+  color: #38bdf8;
+}
+
+.ai-response-list ul,
+.ai-response-list ol {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+/* =====================================================
+   BLOCKQUOTES
+===================================================== */
+
+.ai-response-quote {
+  box-sizing: border-box;
+
+  margin: 18px 0;
+  padding: 13px 17px;
+
+  border-left: 3px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.055);
+  border-radius: 0 8px 8px 0;
+
+  color: #b8c7d9;
+}
+
+.ai-response-quote p:last-child {
+  margin-bottom: 0;
+}
+
+/* =====================================================
+   LINKS
+===================================================== */
+
+.ai-response-link {
+  color: #38bdf8;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.ai-response-link:hover {
+  color: #7dd3fc;
+  border-color: #7dd3fc;
+}
+
+/* =====================================================
+   DIVIDERS
+===================================================== */
+
+.ai-response-divider {
+  border: 0;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.2);
+  margin: 24px 0;
+}
+
+/* =====================================================
+   MARKOS AI — CODE BLOCKS
+===================================================== */
+
+.ai-code-wrapper {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  margin: 18px 0 22px;
+  overflow: hidden;
+
+  border: 1px solid rgba(148, 163, 184, 0.19);
+  border-radius: 10px;
+  background: #0b1220;
+}
+
+.ai-code-header {
+  min-height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  padding: 7px 12px;
+
+  background: #111c2e;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+}
+
+.ai-code-language {
+  color: #7dd3fc;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ai-code-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  flex-shrink: 0;
+
+  padding: 5px 9px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 5px;
+
+  background: transparent;
+  color: #94a3b8;
+
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.ai-code-copy:hover,
+.ai-code-copy.copied {
+  color: #7dd3fc;
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.ai-code-wrapper pre {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 17px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  box-sizing: border-box;
+  background: transparent;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.ai-code-wrapper pre code {
+  display: block;
+
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+  color: #dbeafe;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.75;
+
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* =====================================================
+   MARKOS AI — TABLES
+===================================================== */
+
+.ai-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+  margin: 18px 0 22px;
+
+  border: 1px solid rgba(148, 163, 184, 0.17);
+  border-radius: 9px;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.ai-response-table {
+  width: 100%;
+  min-width: 400px;
+
+  margin: 0;
+  border-collapse: collapse;
+
+  font-size: 12.5px;
+}
+
+.ai-response-table th {
+  background: #172338;
+  color: #7dd3fc;
+  font-weight: 700;
+  text-align: left;
+}
+
+.ai-response-table th,
+.ai-response-table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+
+  text-align: left;
+  vertical-align: top;
+}
+
+.ai-response-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.ai-response-table tbody tr:nth-child(even) {
+  background: rgba(148, 163, 184, 0.035);
+}
+
+/* =====================================================
+   IMAGES
+===================================================== */
+
+.ai-response-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* =====================================================
+   EMPTY RESPONSE
+===================================================== */
+
+.ai-empty-response {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* =====================================================
+   MARKOS AI — MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .ai-response-content {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .ai-heading-h1 {
+    font-size: 1.4rem;
+  }
+
+  .ai-heading-h2 {
+    font-size: 1.2rem;
+  }
+
+  .ai-response-list {
+    padding-left: 20px;
+  }
+
+  .ai-code-wrapper pre {
+    padding: 12px;
+  }
+
+  .ai-code-wrapper pre code {
+    font-size: 11.5px;
+  }
+
+  .ai-response-table {
+    font-size: 11.5px;
+  }
+
+  .ai-response-table th,
+  .ai-response-table td {
+    padding: 9px 10px;
+  }
+}
+
+/* Refined MARKOS AI response formatting */
+.ai-message-assistant .ai-message-bubble.ai-message-formatted {
+  white-space: normal;
+  padding: 16px 18px;
+  background: linear-gradient(155deg, rgba(13, 25, 44, 0.96), rgba(6, 13, 26, 0.98));
+  border-color: rgba(56, 189, 248, 0.2);
+}
+
+.ai-response-content {
+  color: #e2e8f0;
+  font-size: 13.5px;
+  line-height: 1.72;
+}
+
+.ai-response-heading {
+  color: #f8fafc;
+  margin: 20px 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.ai-heading-h2 {
+  border-bottom-color: rgba(56, 189, 248, 0.18);
+  padding-bottom: 6px;
+}
+
+.ai-response-paragraph {
+  margin: 0 0 12px;
+  color: #cbd5e1;
+}
+
+.ai-response-list {
+  margin: 8px 0 14px;
+  padding-left: 20px;
+}
+
+.ai-response-list li {
+  margin-bottom: 6px;
+}
+
+.ai-response-content .ai-inline-code {
+  padding: 1px 5px;
+  line-height: 1.4;
+  background: rgba(14, 165, 233, 0.14);
+  border-color: rgba(56, 189, 248, 0.24);
+}
+
+.ai-code-wrapper {
+  margin: 14px 0;
+  border-color: rgba(56, 189, 248, 0.22);
+  background: #070d19;
+}
+
+.ai-code-wrapper pre {
+  padding: 14px 16px;
+}
+
+.ai-code-wrapper pre code {
+  font-family: var(--mono, Consolas, monospace);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ai-table-wrapper {
+  margin: 14px 0;
+  background: rgba(7, 13, 25, 0.85);
+}
+
+.ai-response-table th {
+  position: sticky;
+  top: 0;
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* Refined MARKOS AI user chat bubble */
+.ai-message-user {
+  max-width: min(76%, 620px);
+}
+
+.ai-message-user .ai-message-avatar {
+  color: #bae6fd;
+  border-color: rgba(125, 211, 252, 0.28);
+  background: linear-gradient(145deg, rgba(30, 58, 95, 0.85), rgba(15, 23, 42, 0.95));
+}
+
+.ai-message-user .ai-message-label {
+  gap: 8px;
+  color: #cbd5e1;
+  letter-spacing: 0.12em;
+}
+
+.ai-message-user .ai-message-label span {
+  color: #64748b;
+  font-family: var(--mono, monospace);
+  font-size: 9px;
+}
+
+.ai-message-user .ai-message-bubble {
+  padding: 13px 16px;
+  color: #f1f5f9;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  border-radius: 14px 4px 14px 14px;
+  border: 1px solid rgba(99, 102, 241, 0.34);
+  background: linear-gradient(145deg, rgba(37, 63, 112, 0.72), rgba(19, 31, 58, 0.92));
+  box-shadow:
+    0 8px 24px rgba(2, 6, 23, 0.35),
+    inset 0 1px rgba(226, 232, 240, 0.08);
+}
+
+@media (max-width: 700px) {
+  .ai-message-user {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-message-user {
+    max-width: 100%;
+  }
+
+  .ai-message-user .ai-message-bubble {
+    font-size: 12.5px;
+    padding: 11px 14px;
+  }
+}
+
+.ai-prompt-list button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(0.5);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+

@@ -1,0 +1,1351 @@
+/* =========================================================
+   MARKOS — CONTACT & COLLABORATION
+========================================================= */
+
+.contact-page {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================================
+   01. CONTACT HERO
+========================================================= */
+
+.contact-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+  align-items: center;
+  gap: 45px;
+  min-height: 350px;
+  padding: 48px;
+  overflow: hidden;
+
+  border: 1px solid rgba(56, 189, 248, 0.17);
+
+  background:
+    radial-gradient(circle at 85% 45%,
+      rgba(14, 165, 233, 0.12),
+      transparent 32%),
+    linear-gradient(135deg,
+      rgba(10, 25, 43, 0.96),
+      rgba(3, 9, 20, 0.98));
+}
+
+.contact-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  min-width: 0;
+}
+
+.contact-hero-copy h1 {
+  max-width: 650px;
+  margin: 20px 0;
+
+  color: #f1f5f9;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.contact-hero-copy p {
+  max-width: 610px;
+  margin-bottom: 0;
+
+  color: #94a3b8;
+  font-size: 0.98rem;
+  line-height: 1.9;
+}
+
+.contact-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 28px;
+}
+
+
+
+.contact-hero-symbol {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 250px;
+}
+
+.contact-symbol-orbit {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 180px;
+  height: 180px;
+
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 50%;
+
+  box-shadow: 0 0 50px rgba(14, 165, 233, 0.06);
+}
+
+.contact-symbol-orbit::before,
+.contact-symbol-orbit::after {
+  content: "";
+  position: absolute;
+
+  border: 1px dashed rgba(56, 189, 248, 0.22);
+  border-radius: 50%;
+}
+
+.contact-symbol-orbit::before {
+  inset: 17px;
+}
+
+.contact-symbol-orbit::after {
+  inset: -14px;
+  border-style: solid;
+  opacity: 0.35;
+}
+
+.contact-symbol-core {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100px;
+  height: 100px;
+
+  color: #38bdf8;
+  font-size: 2.8rem;
+
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 50%;
+
+  background: rgba(14, 165, 233, 0.08);
+
+  box-shadow: 0 0 35px rgba(14, 165, 233, 0.12);
+}
+
+.contact-symbol-label {
+  margin-top: 30px;
+
+  color: #38bdf8;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.contact-symbol-code {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.contact-symbol-code span {
+  color: #64748b;
+  font-size: 0.58rem;
+  letter-spacing: 1.5px;
+}
+
+.contact-symbol-code strong {
+  color: #cbd5e1;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+.contact-hero-index {
+  position: absolute;
+  right: 20px;
+  bottom: -65px;
+
+  color: rgba(56, 189, 248, 0.035);
+  font-size: 17rem;
+  font-weight: 800;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   02. CONTACT DIRECTORY
+========================================================= */
+
+.contact-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.contact-directory-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  min-height: 255px;
+  padding: 23px;
+  overflow: hidden;
+
+  border: 1px solid rgba(56, 189, 248, 0.13);
+
+  background: rgba(8, 20, 35, 0.7);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.contact-directory-card:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(56, 189, 248, 0.38);
+
+  background: rgba(10, 27, 45, 0.85);
+}
+
+.contact-directory-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  gap: 10px;
+}
+
+.contact-directory-action {
+  color: #38bdf8;
+  font-size: 0.6rem;
+  letter-spacing: 1.3px;
+}
+
+.contact-directory-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  margin: 25px 0 18px;
+
+  color: #38bdf8;
+  font-size: 1.3rem;
+
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 11px;
+
+  background: rgba(14, 165, 233, 0.08);
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.contact-directory-card:hover .contact-directory-icon {
+  transform: translateY(-2px);
+  background: rgba(14, 165, 233, 0.15);
+}
+
+.contact-directory-label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #64748b;
+  font-size: 0.64rem;
+  letter-spacing: 1.4px;
+}
+
+.contact-directory-card h3 {
+  width: 100%;
+  min-height: 27px;
+  margin: 0;
+
+  color: #e2e8f0;
+  font-size: clamp(0.85rem, 1.3vw, 1rem);
+  font-weight: 650;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.contact-directory-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: auto;
+  padding-top: 18px;
+
+  color: #38bdf8;
+  font-size: 0.75rem;
+  text-decoration: none;
+
+  transition:
+    gap 0.25s ease,
+    color 0.25s ease;
+}
+
+.contact-directory-link:hover {
+  gap: 14px;
+  color: #7dd3fc;
+}
+
+
+/* =========================================================
+   03. CONTACT INFORMATION
+========================================================= */
+
+.contact-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-information-card {
+  position: relative;
+
+  min-width: 0;
+  min-height: 320px;
+  padding: 28px;
+  overflow: hidden;
+
+  border: 1px solid rgba(56, 189, 248, 0.12);
+
+  background: rgba(8, 20, 35, 0.72);
+
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.contact-information-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.contact-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-card-status,
+.contact-location-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #94a3b8;
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+}
+
+.contact-card-status .status-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.contact-information-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 55px;
+  height: 55px;
+  margin: 28px 0 20px;
+
+  color: #38bdf8;
+  font-size: 1.5rem;
+
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+
+  background: rgba(14, 165, 233, 0.08);
+}
+
+.contact-information-card h3 {
+  margin-bottom: 10px;
+
+  color: #e2e8f0;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.contact-information-card p {
+  max-width: 520px;
+  margin-bottom: 0;
+
+  color: #94a3b8;
+  font-size: 0.86rem;
+  line-height: 1.8;
+}
+
+.contact-email-address,
+.contact-location-name {
+  margin-top: 18px;
+
+  color: #38bdf8;
+  font-size: 1rem;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.contact-information-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.contact-copy-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 43px;
+  height: 43px;
+
+  color: #94a3b8;
+
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 9px;
+
+  background: rgba(14, 165, 233, 0.06);
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.contact-copy-button:hover {
+  color: #38bdf8;
+
+  border-color: rgba(56, 189, 248, 0.5);
+
+  background: rgba(14, 165, 233, 0.12);
+}
+
+.contact-location-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 30px;
+  padding-top: 16px;
+
+  color: #64748b;
+  font-size: 0.63rem;
+  letter-spacing: 1.5px;
+
+  border-top: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.contact-location-footer i {
+  color: #38bdf8;
+  font-size: 1rem;
+}
+
+
+/* =========================================================
+   04. COLLABORATION AREAS
+========================================================= */
+
+.contact-collaboration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.collaboration-card {
+  position: relative;
+
+  min-width: 0;
+  padding: 27px;
+  overflow: hidden;
+
+  border: 1px solid rgba(56, 189, 248, 0.12);
+
+  background: rgba(8, 20, 35, 0.68);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.collaboration-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.collaboration-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.collaboration-number {
+  color: #64748b;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+}
+
+.collaboration-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  color: #38bdf8;
+  font-size: 1.3rem;
+
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 11px;
+
+  background: rgba(14, 165, 233, 0.08);
+}
+
+.collaboration-card h3 {
+  margin-bottom: 12px;
+
+  color: #e2e8f0;
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+
+.collaboration-card p {
+  min-height: 75px;
+  margin-bottom: 22px;
+
+  color: #94a3b8;
+  font-size: 0.86rem;
+  line-height: 1.8;
+}
+
+.collaboration-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.collaboration-tags span {
+  padding: 6px 10px;
+
+  color: #7dd3fc;
+  font-size: 0.67rem;
+
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  border-radius: 5px;
+
+  background: rgba(14, 165, 233, 0.06);
+}
+
+.collaboration-card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 25px;
+  padding-top: 13px;
+
+  color: #64748b;
+  font-size: 0.59rem;
+  letter-spacing: 1.3px;
+
+  border-top: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+
+/* =========================================================
+   05. INQUIRY PROCESS
+========================================================= */
+
+.contact-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.contact-process-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+
+  min-width: 0;
+  min-height: 150px;
+  padding: 23px;
+
+  border: 1px solid rgba(56, 189, 248, 0.12);
+
+  background: rgba(8, 20, 35, 0.65);
+}
+
+.contact-process-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  color: #38bdf8;
+  font-size: 0.75rem;
+
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 9px;
+
+  background: rgba(14, 165, 233, 0.08);
+}
+
+.contact-process-card h3 {
+  margin: 3px 0 9px;
+
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.contact-process-card p {
+  margin: 0;
+
+  color: #94a3b8;
+  font-size: 0.79rem;
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   06. CONTACT FORM LAYOUT
+========================================================= */
+
+.contact-form-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.5fr);
+  align-items: stretch;
+  gap: 16px;
+}
+
+.contact-form-information,
+.contact-form-card {
+  min-width: 0;
+  padding: 28px;
+
+  border: 1px solid rgba(56, 189, 248, 0.13);
+
+  background: rgba(8, 20, 35, 0.72);
+}
+
+
+/* =========================================================
+   07. CONTACT FORM INFORMATION
+========================================================= */
+
+.contact-form-information-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+  margin: 35px 0 22px;
+
+  color: #38bdf8;
+  font-size: 1.8rem;
+
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 13px;
+
+  background: rgba(14, 165, 233, 0.08);
+}
+
+.contact-form-information h3 {
+  margin-bottom: 12px;
+
+  color: #e2e8f0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.contact-form-information>p {
+  color: #94a3b8;
+  font-size: 0.86rem;
+  line-height: 1.85;
+}
+
+.contact-form-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  margin-top: 26px;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.contact-form-note>i {
+  flex-shrink: 0;
+  margin-top: 3px;
+
+  color: #38bdf8;
+  font-size: 1rem;
+}
+
+.contact-form-note>div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.contact-form-note strong {
+  color: #cbd5e1;
+  font-size: 0.79rem;
+  font-weight: 650;
+}
+
+.contact-form-note span {
+  color: #64748b;
+  font-size: 0.74rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   08. FORM HEADER
+========================================================= */
+
+.contact-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.contact-form-heading h3 {
+  margin: 9px 0 0;
+
+  color: #e2e8f0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.contact-form-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #94a3b8;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.contact-form-status .status-dot {
+  width: 7px;
+  height: 7px;
+}
+
+
+/* =========================================================
+   09. FORM FIELDS
+========================================================= */
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.contact-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+  margin-bottom: 20px;
+}
+
+.contact-form-field label {
+  color: #94a3b8;
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 1.3px;
+}
+
+.contact-form-field label span {
+  color: #38bdf8;
+}
+
+.contact-form-field input,
+.contact-form-field textarea {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  padding: 13px 15px;
+
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.86rem;
+
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 8px;
+
+  outline: none;
+
+  background: rgba(2, 6, 23, 0.55);
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.contact-form-field input {
+  min-height: 47px;
+}
+
+.contact-form-field textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.contact-form-field input::placeholder,
+.contact-form-field textarea::placeholder {
+  color: #475569;
+}
+
+.contact-form-field input:focus,
+.contact-form-field textarea:focus {
+  border-color: rgba(56, 189, 248, 0.65);
+
+  box-shadow:
+    0 0 0 3px rgba(14, 165, 233, 0.08);
+}
+
+.contact-form-field input:focus-visible,
+.contact-form-field textarea:focus-visible {
+  outline: none;
+}
+
+
+/* =========================================================
+   10. MESSAGE CHARACTER COUNTER
+========================================================= */
+
+.contact-message-counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: #64748b;
+  font-size: 0.6rem;
+  letter-spacing: 0.8px;
+}
+
+
+/* =========================================================
+   11. HONEYPOT
+========================================================= */
+
+.contact-honeypot {
+  position: absolute !important;
+
+  left: -10000px !important;
+
+  width: 1px !important;
+  height: 1px !important;
+
+  overflow: hidden !important;
+}
+
+
+/* =========================================================
+   12. FORM FEEDBACK
+========================================================= */
+
+.contact-form-feedback {
+  margin: 5px 0 20px;
+  padding: 13px 15px;
+
+  font-size: 0.82rem;
+  line-height: 1.6;
+
+  border-radius: 7px;
+}
+
+.contact-form-feedback.success {
+  color: #86efac;
+
+  border: 1px solid rgba(34, 197, 94, 0.25);
+
+  background: rgba(34, 197, 94, 0.07);
+}
+
+.contact-form-feedback.error {
+  color: #fca5a5;
+
+  border: 1px solid rgba(239, 68, 68, 0.25);
+
+  background: rgba(239, 68, 68, 0.07);
+}
+
+
+/* =========================================================
+   13. FORM SUBMISSION
+========================================================= */
+
+.contact-form-submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-top: 10px;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.contact-form-submit>span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #64748b;
+  font-size: 0.61rem;
+  letter-spacing: 1px;
+}
+
+.contact-form-submit>span i {
+  color: #38bdf8;
+}
+
+.contact-form-submit button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   14. CLOSING CTA
+========================================================= */
+
+.contact-closing {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+
+  min-height: 280px;
+  margin-top: 55px;
+  padding: 40px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(56, 189, 248, 0.2);
+
+  background:
+    radial-gradient(circle at 85% 50%,
+      rgba(14, 165, 233, 0.13),
+      transparent 32%),
+    linear-gradient(120deg,
+      rgba(10, 25, 43, 0.96),
+      rgba(3, 9, 20, 0.98));
+}
+
+.contact-closing-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.contact-closing h2 {
+  margin: 18px 0 12px;
+
+  color: #e2e8f0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.contact-closing p {
+  max-width: 570px;
+  margin-bottom: 24px;
+
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.contact-closing-decoration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  flex-shrink: 0;
+
+  color: #38bdf8;
+}
+
+.contact-closing-decoration>i {
+  font-size: 4rem;
+  opacity: 0.65;
+}
+
+.contact-closing-decoration>span {
+  color: #64748b;
+  font-size: 0.6rem;
+  letter-spacing: 1.5px;
+}
+
+.contact-closing-line {
+  width: 100px;
+  height: 1px;
+
+  background: linear-gradient(90deg,
+      transparent,
+      #38bdf8,
+      transparent);
+}
+
+
+/* =========================================================
+   15. TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 991px) {
+
+  .contact-hero {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 20px;
+    padding: 35px;
+  }
+
+  .contact-symbol-orbit {
+    width: 145px;
+    height: 145px;
+  }
+
+  .contact-symbol-core {
+    width: 82px;
+    height: 82px;
+    font-size: 2.3rem;
+  }
+
+  .contact-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-information-icon {
+    margin-top: 25px;
+  }
+
+  .contact-process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-process-card {
+    min-height: auto;
+  }
+}
+
+
+/* =========================================================
+   16. MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 767px) {
+
+  .contact-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 23px;
+  }
+
+  .contact-hero-copy h1 {
+    font-size: 2.3rem;
+  }
+
+  .contact-hero-copy p {
+    font-size: 0.87rem;
+  }
+
+  .contact-hero-symbol {
+    min-height: 200px;
+    margin-top: 10px;
+  }
+
+  .contact-symbol-orbit {
+    width: 125px;
+    height: 125px;
+  }
+
+  .contact-symbol-core {
+    width: 72px;
+    height: 72px;
+    font-size: 2rem;
+  }
+
+  .contact-hero-index {
+    right: 5px;
+    bottom: 30px;
+    font-size: 10rem;
+  }
+
+  .contact-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .contact-directory-card {
+    min-height: 245px;
+    padding: 18px;
+  }
+
+  .contact-directory-card h3 {
+    font-size: 0.83rem;
+  }
+
+  .contact-information-grid,
+  .contact-collaboration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-information-card {
+    min-height: auto;
+  }
+
+  .collaboration-card p {
+    min-height: auto;
+  }
+
+  .contact-form-information,
+  .contact-form-card {
+    padding: 22px;
+  }
+
+  .contact-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .contact-closing {
+    align-items: flex-start;
+    padding: 28px 23px;
+  }
+
+  .contact-closing-decoration {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   17. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .contact-hero-copy h1 {
+    font-size: 1.95rem;
+    letter-spacing: -1px;
+  }
+
+  .contact-directory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-directory-card {
+    min-height: 225px;
+    padding: 21px;
+  }
+
+  .contact-directory-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .contact-card-topline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contact-email-address {
+    font-size: 0.9rem;
+  }
+
+  .contact-form-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contact-form-submit {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contact-form-submit button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-message-counter {
+    font-size: 0.55rem;
+  }
+
+  .contact-closing h2 {
+    font-size: 1.8rem;
+  }
+
+  .contact-process-card {
+    padding: 18px;
+  }
+
+  .contact-information-actions {
+    align-items: stretch;
+  }
+}
+
+
+/* =========================================================
+   18. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-page *,
+  .contact-page *::before,
+  .contact-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+}
+
+
+/* =========================================================
+   CONTACT FORM — SUBMISSION LOADING STATE
+========================================================= */
+
+.contact-form-submit {
+  position: relative;
+  transition:
+    opacity .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.contact-form-submit.is-loading {
+  cursor: wait;
+  opacity: .75;
+  transform: scale(.98);
+  pointer-events: none;
+}
+
+.contact-form-submit:disabled {
+  cursor: not-allowed;
+}
+
+.contact-form-submit.is-loading i {
+  animation: contactSubmitSpin 1s linear infinite;
+}
+
+#contactMessageForm input:disabled,
+#contactMessageForm textarea:disabled,
+#contactMessageForm select:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transition: opacity .2s ease;
+}
+
+@keyframes contactSubmitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   CONTACT FORM — CHARACTER COUNTER
+========================================================= */
+
+#contactMessageCount {
+  transition: color .2s ease;
+}
+
+#contactMessageCount.limit-reached {
+  color: #ff6464 !important;
+}
+
+
+/* =========================================================
+   CONTACT — COPY BUTTON FEEDBACK
+========================================================= */
+
+.contact-copy-button {
+  transition:
+    color .25s ease,
+    background .25s ease,
+    transform .25s ease;
+}
+
+.contact-copy-button.copied {
+  color: #55e6a5 !important;
+  background: rgba(85, 230, 165, .12);
+  transform: scale(1.08);
+}
+
+.contact-copy-button i {
+  transition: transform .25s ease;
+}
+

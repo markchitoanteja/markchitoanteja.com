@@ -245,9 +245,53 @@ portfolioSectionTitle(
             $validProjectUrl = validExternalUrl($projectUrl);
             $validGithubUrl = validExternalUrl($githubUrl);
 
-            $imageUrl = projectImageUrl(
-                $project['image_url'] ?? ''
-            );
+            $storedImagePath = trim((string) ($project['image_url'] ?? ''));
+            $imageUrl = projectImageUrl($storedImagePath);
+            $fullscreenImageUrl = $imageUrl;
+            $webpSrcSet = '';
+            $imageWidth = null;
+            $imageHeight = null;
+
+            if ($imageUrl !== '' && !validExternalUrl($storedImagePath)) {
+                $imageFile = dirname(__DIR__) . DIRECTORY_SEPARATOR
+                    . str_replace('/', DIRECTORY_SEPARATOR, $storedImagePath);
+
+                if (is_file($imageFile)) {
+                    $imageUrl .= '?v=' . filemtime($imageFile);
+                    $dimensions = getimagesize($imageFile);
+
+                    if ($dimensions !== false) {
+                        $imageWidth = $dimensions[0];
+                        $imageHeight = $dimensions[1];
+                    }
+
+                    $webpCandidates = [];
+
+                    foreach ([640, 1400] as $width) {
+                        $webpPath = preg_replace(
+                            '/\.[^.]+$/',
+                            '-' . $width . '.webp',
+                            $storedImagePath
+                        );
+                        $webpFile = dirname(__DIR__) . DIRECTORY_SEPARATOR
+                            . str_replace('/', DIRECTORY_SEPARATOR, $webpPath);
+
+                        if (!is_file($webpFile)) {
+                            continue;
+                        }
+
+                        $webpUrl = rtrim(BASE_URL, '/') . '/' . $webpPath
+                            . '?v=' . filemtime($webpFile);
+                        $webpCandidates[$width] = $webpUrl . ' ' . $width . 'w';
+
+                        if ($width === 1400) {
+                            $fullscreenImageUrl = $webpUrl;
+                        }
+                    }
+
+                    $webpSrcSet = implode(', ', $webpCandidates);
+                }
+            }
 
             $details = $projectDetails[$project['title']] ?? [
                 'summary' => $project['description'],
@@ -306,7 +350,28 @@ portfolioSectionTitle(
 
                             <?php if ($imageUrl !== ''): ?>
 
-                                <img src="<?= e($imageUrl) ?>" alt="<?= e($project['title']) ?> project preview" class="project-preview-image" loading="lazy" decoding="async" data-fullscreen-src="<?= e($imageUrl) ?>" data-image-title="<?= e($project['title']) ?>" role="button" tabindex="0" aria-label="View <?= e($project['title']) ?> image in fullscreen">
+                                <picture class="project-preview-picture">
+                                    <?php if ($webpSrcSet !== ''): ?>
+                                        <source
+                                            type="image/webp"
+                                            srcset="<?= e($webpSrcSet) ?>"
+                                            sizes="(max-width: 700px) 100vw, 40vw"
+                                        >
+                                    <?php endif; ?>
+                                    <img
+                                        src="<?= e($imageUrl) ?>"
+                                        alt="<?= e($project['title']) ?> project preview"
+                                        class="project-preview-image"
+                                        <?= $imageWidth !== null ? 'width="' . e((string) $imageWidth) . '" height="' . e((string) $imageHeight) . '"' : '' ?>
+                                        loading="lazy"
+                                        decoding="async"
+                                        data-fullscreen-src="<?= e($fullscreenImageUrl) ?>"
+                                        data-image-title="<?= e($project['title']) ?>"
+                                        role="button"
+                                        tabindex="0"
+                                        aria-label="View <?= e($project['title']) ?> image in fullscreen"
+                                    >
+                                </picture>
 
                             <?php else: ?>
 

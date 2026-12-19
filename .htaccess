@@ -1,3 +1,22 @@
 <Files ".env">
     Require all denied
 </Files>
+
+<FilesMatch "\.css$">
+    Header set Cache-Control "no-cache, must-revalidate" env=!MARKOS_VERSIONED_ASSET
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{QUERY_STRING} (^|&)v=[^&]+(&|$)
+    RewriteRule \.(css|js|jpe?g|png|webp|avif|gif|svg|ico|mp3|ogg|woff2|pdf)$ - [NC,E=MARKOS_VERSIONED_ASSET:1]
+    RewriteRule ^assets/css/style\.css$ assets/css/style-bundle.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable" env=MARKOS_VERSIONED_ASSET
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>

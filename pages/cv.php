@@ -16,7 +16,7 @@ portfolioHeader(
 
         <a
             class="btn-glow cv-download-button"
-            href="assets/docs/Mark_Chito_Anteja_CV.pdf"
+            href="assets/docs/Mark_Chito_Anteja_CV.pdf?v=<?= filemtime(__DIR__ . '/../assets/docs/Mark_Chito_Anteja_CV.pdf') ?>"
             download="Mark_Chito_Anteja_CV.pdf"
         >
             <i class="fa-solid fa-download" aria-hidden="true"></i>
@@ -25,13 +25,20 @@ portfolioHeader(
     </div>
 
     <div class="cv-document-frame">
-        <img
-            src="assets/docs/Mark_Chito_Anteja_CV-preview.png"
-            alt="Preview of Mark Chito Anteja's curriculum vitae"
-            width="816"
-            height="1037"
-            loading="eager"
-            decoding="async"
-        >
+        <picture class="cv-preview-picture">
+            <source
+                type="image/webp"
+                srcset="assets/docs/Mark_Chito_Anteja_CV-preview.webp?v=<?= filemtime(__DIR__ . '/../assets/docs/Mark_Chito_Anteja_CV-preview.webp') ?>"
+            >
+            <img
+                src="assets/docs/Mark_Chito_Anteja_CV-preview.png?v=<?= filemtime(__DIR__ . '/../assets/docs/Mark_Chito_Anteja_CV-preview.png') ?>"
+                alt="Preview of Mark Chito Anteja's curriculum vitae"
+                width="816"
+                height="1037"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+            >
+        </picture>
     </div>
 </section>

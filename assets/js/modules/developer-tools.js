@@ -1,0 +1,1020 @@
+(function (window, document) {
+    "use strict";
+
+    window.MarkOSModules = window.MarkOSModules || {};
+    window.MarkOSModules.developerTools = function (app) {
+        const CONFIG = app.CONFIG;
+        const sound = app.audio.sound;
+        const stopAllAudio = app.audio.stopAllAudio;
+        const syncSoundButtonUI = app.audio.syncSoundButtonUI;
+
+        function initializeCommandPalette() {
+            const palette = document.getElementById("markosCommandPalette");
+            const input = document.getElementById("markosCommandInput");
+            const suggestions = document.getElementById("markosCommandSuggestions");
+            const output = document.getElementById("markosCommandOutput");
+            const developerStatus = document.getElementById("markosDeveloperStatus");
+            const developerBadge = document.getElementById("markosDeveloperBadge");
+            const debugPanel = document.getElementById("markosDebugPanel");
+            const inspectOverlay = document.getElementById("markosInspectOverlay");
+            const inspectFrame = document.getElementById("markosInspectFrame");
+            const inspectLabel = document.getElementById("markosInspectLabel");
+
+            if (
+                !palette ||
+                !input ||
+                !suggestions ||
+                !output ||
+                palette.dataset.initialized === "true"
+            ) {
+                return;
+            }
+
+            palette.dataset.initialized = "true";
+
+            const preferenceKeys = {
+                developer: "markos_developer_mode",
+                animations: "markos_ui_animations",
+                theme: "markos_ui_theme"
+            };
+
+            function readPreference(key, fallback) {
+                try {
+                    return localStorage.getItem(key) || fallback;
+                } catch (error) {
+                    console.warn("MARKOS: Unable to read a UI preference.", error);
+                    return fallback;
+                }
+            }
+
+            function savePreference(key, value) {
+                try {
+                    localStorage.setItem(key, value);
+                } catch (error) {
+                    console.warn("MARKOS: Unable to save a UI preference.", error);
+                }
+            }
+
+            const paletteState = {
+                developer: readPreference(preferenceKeys.developer, "off") === "on",
+                debug: false,
+                inspect: false,
+                animations: readPreference(preferenceKeys.animations, "on") !== "off",
+                theme: readPreference(preferenceKeys.theme, "dark") === "light"
+                    ? "light"
+                    : "dark",
+                history: [],
+                historyIndex: 0,
+                visibleSuggestions: [],
+                selectedSuggestion: -1,
+                previousFocus: null,
+                closeTimer: null
+            };
+
+            const usageByNamespace = {
+                dev: "dev <enable|disable|status>",
+                developer: "dev <enable|disable|status>",
+                debug: "debug <enable|disable|status>",
+                diagnostics: "debug <enable|disable|status>",
+                inspect: "inspect <enable|disable|status>",
+                inspection: "inspect <enable|disable|status>",
+                ui: "ui <animations|sounds|theme> <on|off|dark|light>",
+                interface: "ui <animations|sounds|theme> <on|off|dark|light>",
+                system: "system <info|status|help|clear>",
+                sys: "system <info|status|help|clear>"
+            };
+
+            function currentPage() {
+                const outputPath = document.getElementById("outputPath");
+                const page = outputPath ? outputPath.textContent.trim() : "";
+
+                return page || window.location.pathname || "/";
+            }
+
+            function updateDebugPanel() {
+                const pageNode = document.getElementById("markosDebugPage");
+                const viewportNode = document.getElementById("markosDebugViewport");
+                const networkNode = document.getElementById("markosDebugNetwork");
+                const themeNode = document.getElementById("markosDebugTheme");
+                const soundNode = document.getElementById("markosDebugSound");
+
+                if (pageNode) pageNode.textContent = currentPage();
+
+                if (viewportNode) {
+                    viewportNode.textContent =
+                        window.innerWidth + " × " + window.innerHeight;
+                }
+
+                if (networkNode) {
+                    networkNode.textContent = navigator.onLine ? "ONLINE" : "OFFLINE";
+                }
+
+                if (themeNode) {
+                    themeNode.textContent =
+                        paletteState.theme.toUpperCase() +
+                        " / " +
+                        (paletteState.animations ? "MOTION ON" : "MOTION OFF");
+                }
+
+                if (soundNode) {
+                    soundNode.textContent = sound.enabled ? "ON" : "OFF";
+                }
+            }
+
+            function updateDeveloperStatus() {
+                if (developerStatus) {
+                    developerStatus.classList.toggle(
+                        "is-enabled",
+                        paletteState.developer
+                    );
+                    developerStatus.innerHTML =
+                        '<i class="fa-solid fa-circle" aria-hidden="true"></i> ' +
+                        (paletteState.developer ? "DEV MODE ON" : "DEV MODE OFF");
+                }
+
+                if (developerBadge) {
+                    developerBadge.hidden = !paletteState.developer;
+                }
+            }
+
+            function setDeveloperMode(enabled) {
+                paletteState.developer = enabled;
+                savePreference(
+                    preferenceKeys.developer,
+                    enabled ? "on" : "off"
+                );
+
+                if (!enabled) {
+                    setInspectionMode(false);
+                    setDebugMode(false);
+                }
+
+                document.body.classList.toggle("markos-dev-mode", enabled);
+                updateDeveloperStatus();
+            }
+
+            function setDebugMode(enabled) {
+                paletteState.debug = enabled;
+
+                if (debugPanel) {
+                    debugPanel.hidden = !enabled;
+                }
+
+                document.body.classList.toggle("markos-debug-enabled", enabled);
+                updateDebugPanel();
+            }
+
+            function inspectableElement(target) {
+                if (!(target instanceof Element)) return null;
+                if (target === document.body || target === document.documentElement) {
+                    return null;
+                }
+
+                const ignored = target.closest(
+                    "#markosCommandPalette, #markosDebugPanel, " +
+                    "#markosInspectOverlay, #markosDeveloperBadge"
+                );
+
+                return ignored ? null : target;
+            }
+
+            function describeElement(element) {
+                const tagName = element.tagName.toLowerCase();
+                const classNames = Array.from(element.classList).slice(0, 3);
+                const selector = "<" + tagName +
+                    (element.id ? "#" + element.id : "") +
+                    (classNames.length ? "." + classNames.join(".") : "") +
+                    ">";
+                const bounds = element.getBoundingClientRect();
+
+                return selector + " · " +
+                    Math.round(bounds.width) + " × " +
+                    Math.round(bounds.height) + " px";
+            }
+
+            function moveInspectionFrame(event) {
+                const element = inspectableElement(event.target);
+
+                if (!element || !inspectFrame || !inspectLabel) return;
+
+                const bounds = element.getBoundingClientRect();
+                const labelWidth = Math.min(420, window.innerWidth - 24);
+                const left = Math.max(
+                    12,
+                    Math.min(bounds.left, window.innerWidth - labelWidth - 12)
+                );
+                const top = Math.max(12, bounds.top - 34);
+
+                inspectFrame.style.left = bounds.left + "px";
+                inspectFrame.style.top = bounds.top + "px";
+                inspectFrame.style.width = bounds.width + "px";
+                inspectFrame.style.height = bounds.height + "px";
+                inspectLabel.style.left = left + "px";
+                inspectLabel.style.top = top + "px";
+                inspectLabel.textContent = describeElement(element);
+            }
+
+            function selectInspectedElement(event) {
+                const element = inspectableElement(event.target);
+
+                if (!element || !inspectLabel) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+
+                inspectLabel.textContent = "SELECTED · " + describeElement(element);
+            }
+
+            function setInspectionMode(enabled) {
+                if (paletteState.inspect === enabled) return;
+
+                paletteState.inspect = enabled;
+
+                if (inspectOverlay) {
+                    inspectOverlay.hidden = !enabled;
+                    inspectOverlay.setAttribute(
+                        "aria-hidden",
+                        enabled ? "false" : "true"
+                    );
+                }
+
+                if (enabled) {
+                    document.addEventListener(
+                        "pointermove",
+                        moveInspectionFrame,
+                        true
+                    );
+                    document.addEventListener(
+                        "click",
+                        selectInspectedElement,
+                        true
+                    );
+                } else {
+                    document.removeEventListener(
+                        "pointermove",
+                        moveInspectionFrame,
+                        true
+                    );
+                    document.removeEventListener(
+                        "click",
+                        selectInspectedElement,
+                        true
+                    );
+
+                    if (inspectFrame) {
+                        inspectFrame.removeAttribute("style");
+                    }
+
+                    if (inspectLabel) {
+                        inspectLabel.textContent = "";
+                        inspectLabel.removeAttribute("style");
+                    }
+                }
+
+                updateDebugPanel();
+            }
+
+            function setAnimations(enabled) {
+                paletteState.animations = enabled;
+                document.body.classList.toggle(
+                    "markos-no-animations",
+                    !enabled
+                );
+                savePreference(
+                    preferenceKeys.animations,
+                    enabled ? "on" : "off"
+                );
+                updateDebugPanel();
+            }
+
+            function setSounds(enabled) {
+                sound.enabled = enabled;
+
+                try {
+                    localStorage.setItem(
+                        CONFIG.storageMuteKey,
+                        enabled ? "false" : "true"
+                    );
+                } catch (error) {
+                    console.warn("MARKOS: Unable to save the sound preference.", error);
+                }
+
+                if (!enabled) {
+                    stopAllAudio();
+                }
+
+                syncSoundButtonUI();
+                updateDebugPanel();
+            }
+
+            function setTheme(theme) {
+                paletteState.theme = theme;
+                document.body.classList.toggle(
+                    "markos-theme-light",
+                    theme === "light"
+                );
+                savePreference(preferenceKeys.theme, theme);
+                updateDebugPanel();
+            }
+
+            function success(message) {
+                return { level: "SUCCESS", message: message };
+            }
+
+            function information(message) {
+                return { level: "INFO", message: message };
+            }
+
+            const commands = [
+                {
+                    syntax: "dev enable",
+                    aliases: ["developer enable", "dev on", "developer on"],
+                    description: "Enable MARKOS developer mode.",
+                    run: function () {
+                        if (paletteState.developer) {
+                            return information("Developer mode is already enabled.");
+                        }
+
+                        setDeveloperMode(true);
+                        return success(
+                            "Developer mode enabled. Website context-menu and supported shortcut restrictions are disabled; inspection and debugging tools are available."
+                        );
+                    }
+                },
+                {
+                    syntax: "dev disable",
+                    aliases: ["developer disable", "dev off", "developer off"],
+                    description: "Disable MARKOS developer mode.",
+                    run: function () {
+                        if (!paletteState.developer) {
+                            return information("Developer mode is already disabled.");
+                        }
+
+                        setDeveloperMode(false);
+                        return success(
+                            "Developer mode disabled. Website context-menu and supported shortcut restrictions are active."
+                        );
+                    }
+                },
+                {
+                    syntax: "dev status",
+                    aliases: ["developer status", "dev state"],
+                    description: "Show developer-mode status.",
+                    run: function () {
+                        return information(
+                            "Developer mode: " +
+                            (paletteState.developer ? "ENABLED" : "DISABLED") +
+                            ". Website restrictions: " +
+                            (paletteState.developer ? "INACTIVE" : "ACTIVE") +
+                            ". Browser controls may remain accessible."
+                        );
+                    }
+                },
+                {
+                    syntax: "debug enable",
+                    aliases: ["diagnostics enable", "debug on", "diagnostics on"],
+                    description: "Show the website diagnostics panel.",
+                    run: function () {
+                        if (!paletteState.developer) {
+                            return {
+                                level: "ERROR",
+                                message: "Developer mode is disabled. Run 'dev enable' first."
+                            };
+                        }
+
+                        setDebugMode(true);
+                        return success("Website debugging interface enabled.");
+                    }
+                },
+                {
+                    syntax: "debug disable",
+                    aliases: ["diagnostics disable", "debug off", "diagnostics off"],
+                    description: "Hide the website diagnostics panel.",
+                    run: function () {
+                        setDebugMode(false);
+                        return success("Website debugging interface disabled.");
+                    }
+                },
+                {
+                    syntax: "debug status",
+                    aliases: ["diagnostics status", "debug state"],
+                    description: "Show website debugging status.",
+                    run: function () {
+                        return information(
+                            "Website debugging: " +
+                            (paletteState.debug ? "ENABLED" : "DISABLED") +
+                            ". Browser Developer Tools are not controlled."
+                        );
+                    }
+                },
+                {
+                    syntax: "inspect enable",
+                    aliases: ["inspection enable", "inspect on", "inspection on"],
+                    description: "Enable the in-page element inspection overlay.",
+                    run: function () {
+                        if (!paletteState.developer) {
+                            return {
+                                level: "ERROR",
+                                message: "Developer mode is disabled. Run 'dev enable' before enabling inspection."
+                            };
+                        }
+
+                        setInspectionMode(true);
+                        return success(
+                            "Website inspection overlay activated. Click an element to inspect its tag, classes, and dimensions."
+                        );
+                    }
+                },
+                {
+                    syntax: "inspect disable",
+                    aliases: ["inspection disable", "inspect off", "inspection off"],
+                    description: "Disable the in-page element inspection overlay.",
+                    run: function () {
+                        setInspectionMode(false);
+                        return success("Website inspection overlay deactivated.");
+                    }
+                },
+                {
+                    syntax: "inspect status",
+                    aliases: ["inspection status", "inspect state"],
+                    description: "Show inspection-overlay status.",
+                    run: function () {
+                        return information(
+                            "Website inspection: " +
+                            (paletteState.inspect ? "ENABLED" : "DISABLED") +
+                            ". It does not expose form values or browser tools."
+                        );
+                    }
+                },
+                {
+                    syntax: "ui animations on",
+                    aliases: ["ui animation on", "ui motion on", "ui animations enable"],
+                    description: "Enable website animations.",
+                    run: function () {
+                        setAnimations(true);
+                        return success("Website animations enabled.");
+                    }
+                },
+                {
+                    syntax: "ui animations off",
+                    aliases: ["ui animation off", "ui motion off", "ui animations disable"],
+                    description: "Disable website animations.",
+                    run: function () {
+                        setAnimations(false);
+                        return success("Website animations disabled.");
+                    }
+                },
+                {
+                    syntax: "ui sounds on",
+                    aliases: ["ui sound on", "ui audio on"],
+                    description: "Enable MARKOS sound effects.",
+                    run: function () {
+                        setSounds(true);
+                        return success("MARKOS sound effects enabled.");
+                    }
+                },
+                {
+                    syntax: "ui sounds off",
+                    aliases: ["ui sound off", "ui audio off"],
+                    description: "Disable MARKOS sound effects.",
+                    run: function () {
+                        setSounds(false);
+                        return success("MARKOS sound effects disabled.");
+                    }
+                },
+                {
+                    syntax: "ui theme dark",
+                    aliases: ["theme dark", "ui dark"],
+                    description: "Switch the MARKOS workspace to dark theme.",
+                    run: function () {
+                        setTheme("dark");
+                        return success("Dark workspace theme applied.");
+                    }
+                },
+                {
+                    syntax: "ui theme light",
+                    aliases: ["theme light", "ui light"],
+                    description: "Switch the MARKOS workspace to light theme.",
+                    run: function () {
+                        setTheme("light");
+                        return success("Light workspace theme applied.");
+                    }
+                },
+                {
+                    syntax: "system info",
+                    aliases: ["sys info", "info"],
+                    description: "Show safe browser and page information.",
+                    run: function () {
+                        const userAgent = navigator.userAgent || "";
+                        let browserName = "Other browser";
+
+                        if (/Edg\//.test(userAgent)) {
+                            browserName = "Microsoft Edge";
+                        } else if (/Firefox\//.test(userAgent)) {
+                            browserName = "Mozilla Firefox";
+                        } else if (/Chrome\//.test(userAgent)) {
+                            browserName = "Google Chrome";
+                        } else if (/Safari\//.test(userAgent)) {
+                            browserName = "Safari";
+                        }
+
+                        return information([
+                            "Browser: " + browserName,
+                            "Page: " + currentPage(),
+                            "Origin: " + window.location.origin,
+                            "Viewport: " + window.innerWidth + " × " + window.innerHeight,
+                            "Language: " + (navigator.language || "N/A"),
+                            "Connection: " + (navigator.onLine ? "online" : "offline")
+                        ].join("\n"));
+                    }
+                },
+                {
+                    syntax: "system status",
+                    aliases: ["sys status", "status"],
+                    description: "Show MARKOS developer and UI states.",
+                    run: function () {
+                        return information([
+                            "Developer mode: " + (paletteState.developer ? "ON" : "OFF"),
+                            "Debug interface: " + (paletteState.debug ? "ON" : "OFF"),
+                            "Inspection overlay: " + (paletteState.inspect ? "ON" : "OFF"),
+                            "Animations: " + (paletteState.animations ? "ON" : "OFF"),
+                            "Sounds: " + (sound.enabled ? "ON" : "OFF"),
+                            "Theme: " + paletteState.theme.toUpperCase()
+                        ].join("\n"));
+                    }
+                },
+                {
+                    syntax: "system help",
+                    aliases: ["sys help", "help"],
+                    description: "List available palette commands.",
+                    run: function () {
+                        return information(
+                            "AVAILABLE WEBSITE COMMANDS\n" +
+                            commands.map(function (command) {
+                                return command.syntax.padEnd(22) + command.description;
+                            }).join("\n")
+                        );
+                    }
+                },
+                {
+                    syntax: "system clear",
+                    aliases: ["sys clear", "clear"],
+                    description: "Clear command-palette output.",
+                    run: function () {
+                        output.replaceChildren();
+                        return success("Command-palette output cleared.");
+                    }
+                }
+            ];
+
+            const commandByName = new Map();
+
+            commands.forEach(function (command) {
+                commandByName.set(command.syntax, command);
+                command.aliases.forEach(function (alias) {
+                    commandByName.set(alias, command);
+                });
+            });
+
+            function clearOutputHint() {
+                const hint = output.querySelector(".markos-command-output-hint");
+
+                if (hint) {
+                    hint.remove();
+                }
+            }
+
+            function appendFeedback(commandText, result) {
+                clearOutputHint();
+
+                const entry = document.createElement("div");
+                entry.className = "markos-command-entry";
+
+                const commandLine = document.createElement("div");
+                commandLine.className = "markos-command-echo";
+                commandLine.textContent = "> " + commandText;
+
+                const response = document.createElement("pre");
+                response.className =
+                    "markos-command-result is-" + result.level.toLowerCase();
+                response.textContent = "[" + result.level + "] " + result.message;
+
+                entry.append(commandLine, response);
+                output.appendChild(entry);
+
+                while (output.children.length > 24) {
+                    output.firstElementChild.remove();
+                }
+
+                output.scrollTop = output.scrollHeight;
+            }
+
+            function renderSuggestions() {
+                const query = input.value.trim().toLowerCase();
+                const quickCommands = [
+                    "system help",
+                    "dev status",
+                    "debug status",
+                    "inspect status",
+                    "ui animations off",
+                    "ui sounds off",
+                    "ui theme dark",
+                    "system info"
+                ];
+
+                let matches = commands.filter(function (command) {
+                    const candidates = [command.syntax].concat(command.aliases);
+
+                    return !query || candidates.some(function (candidate) {
+                        return candidate.startsWith(query);
+                    });
+                });
+
+                if (!query) {
+                    matches = quickCommands.map(function (syntax) {
+                        return commandByName.get(syntax);
+                    }).filter(Boolean);
+                }
+
+                paletteState.visibleSuggestions = matches.slice(0, 8);
+
+                if (
+                    paletteState.selectedSuggestion >=
+                    paletteState.visibleSuggestions.length
+                ) {
+                    paletteState.selectedSuggestion = -1;
+                }
+
+                suggestions.replaceChildren();
+
+                paletteState.visibleSuggestions.forEach(function (command, index) {
+                    const option = document.createElement("button");
+                    option.type = "button";
+                    option.id = "markosCommandSuggestion" + index;
+                    option.className = "markos-command-suggestion";
+                    option.dataset.paletteCommand = command.syntax;
+                    option.setAttribute("role", "option");
+                    option.setAttribute(
+                        "aria-selected",
+                        index === paletteState.selectedSuggestion ? "true" : "false"
+                    );
+
+                    const syntax = document.createElement("code");
+                    syntax.textContent = command.syntax;
+
+                    const description = document.createElement("span");
+                    description.textContent = command.description;
+
+                    const arrow = document.createElement("i");
+                    arrow.className = "fa-solid fa-arrow-turn-down";
+                    arrow.setAttribute("aria-hidden", "true");
+
+                    option.append(syntax, description, arrow);
+                    suggestions.appendChild(option);
+                });
+
+                if (paletteState.selectedSuggestion >= 0) {
+                    input.setAttribute(
+                        "aria-activedescendant",
+                        "markosCommandSuggestion" +
+                        paletteState.selectedSuggestion
+                    );
+                } else {
+                    input.removeAttribute("aria-activedescendant");
+                }
+            }
+
+            function executePaletteCommand(rawCommand) {
+                const commandText = String(rawCommand || "").trim();
+
+                if (!commandText) {
+                    appendFeedback("", {
+                        level: "ERROR",
+                        message: "Enter a command. Type 'system help' for available commands."
+                    });
+                    return;
+                }
+
+                const normalized = commandText
+                    .toLowerCase()
+                    .replace(/\s+/g, " ");
+                const command = commandByName.get(normalized);
+                let result;
+
+                paletteState.history.push(commandText);
+                paletteState.historyIndex = paletteState.history.length;
+
+                if (command) {
+                    result = command.run();
+                    updateDebugPanel();
+                } else {
+                    const namespace = normalized.split(" ")[0];
+                    const usage = usageByNamespace[namespace];
+
+                    result = {
+                        level: "ERROR",
+                        message: usage
+                            ? "Unknown command '" + commandText + "'. Usage: " +
+                                usage + ". Type 'system help' for available commands."
+                            : "Unknown command. Type 'system help' for available commands."
+                    };
+                }
+
+                appendFeedback(commandText, result);
+                input.value = "";
+                paletteState.selectedSuggestion = -1;
+                renderSuggestions();
+                input.focus();
+
+                if (command && command.syntax === "inspect enable") {
+                    window.setTimeout(closePalette, 450);
+                }
+            }
+
+            function openPalette() {
+                if (!palette.hidden) {
+                    window.clearTimeout(paletteState.closeTimer);
+                    palette.classList.add("is-open");
+                    input.focus();
+                    return;
+                }
+
+                paletteState.previousFocus = document.activeElement;
+                palette.hidden = false;
+                palette.setAttribute("aria-hidden", "false");
+                renderSuggestions();
+
+                window.requestAnimationFrame(function () {
+                    palette.classList.add("is-open");
+                    input.focus();
+                });
+            }
+
+            function closePalette() {
+                if (palette.hidden) return;
+
+                window.clearTimeout(paletteState.closeTimer);
+                palette.classList.remove("is-open");
+                palette.setAttribute("aria-hidden", "true");
+
+                paletteState.closeTimer = window.setTimeout(function () {
+                    if (palette.classList.contains("is-open")) return;
+
+                    palette.hidden = true;
+
+                    const previousFocus = paletteState.previousFocus;
+                    if (
+                        previousFocus &&
+                        previousFocus !== document.body &&
+                        previousFocus.isConnected &&
+                        typeof previousFocus.focus === "function"
+                    ) {
+                        previousFocus.focus();
+                    }
+                }, 220);
+            }
+
+            function isEditableTarget(target) {
+                if (!(target instanceof Element)) return false;
+
+                return Boolean(target.closest(
+                    "input, textarea, select, [contenteditable=''], " +
+                    "[contenteditable='true'], [role='textbox']"
+                ));
+            }
+
+            function moveHistory(direction) {
+                if (!paletteState.history.length) return false;
+
+                if (direction < 0) {
+                    paletteState.historyIndex = Math.max(
+                        0,
+                        paletteState.historyIndex - 1
+                    );
+                } else {
+                    paletteState.historyIndex = Math.min(
+                        paletteState.history.length,
+                        paletteState.historyIndex + 1
+                    );
+                }
+
+                input.value = paletteState.historyIndex === paletteState.history.length
+                    ? ""
+                    : paletteState.history[paletteState.historyIndex];
+                paletteState.selectedSuggestion = -1;
+                renderSuggestions();
+                input.setSelectionRange(input.value.length, input.value.length);
+                return true;
+            }
+
+            function handlePaletteKeydown(event) {
+                const paletteIsVisible = !palette.hidden;
+
+                if (paletteIsVisible) {
+                    if (event.key === "Escape") {
+                        event.preventDefault();
+                        closePalette();
+
+                        if (paletteState.inspect) {
+                            setInspectionMode(false);
+                        }
+
+                        return;
+                    }
+
+                    if (event.target !== input) return;
+
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+
+                        const selected = paletteState.visibleSuggestions[
+                            paletteState.selectedSuggestion
+                        ];
+
+                        executePaletteCommand(
+                            selected ? selected.syntax : input.value
+                        );
+                        return;
+                    }
+
+                    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                        event.preventDefault();
+
+                        const direction = event.key === "ArrowDown" ? 1 : -1;
+                        const queryIsEmpty = input.value.trim() === "";
+                        const historyActive =
+                            paletteState.historyIndex <
+                            paletteState.history.length;
+
+                        if (
+                            (event.key === "ArrowUp" &&
+                                (queryIsEmpty || historyActive)) ||
+                            (event.key === "ArrowDown" && historyActive)
+                        ) {
+                            moveHistory(direction);
+                            return;
+                        }
+
+                        if (paletteState.visibleSuggestions.length) {
+                            const count = paletteState.visibleSuggestions.length;
+                            const current = paletteState.selectedSuggestion;
+
+                            paletteState.selectedSuggestion = current < 0
+                                ? (direction > 0 ? 0 : count - 1)
+                                : (current + direction + count) % count;
+
+                            renderSuggestions();
+                        }
+                    }
+
+                    return;
+                }
+
+                if (
+                    event.key === "Escape" &&
+                    paletteState.inspect
+                ) {
+                    event.preventDefault();
+                    setInspectionMode(false);
+                    return;
+                }
+
+                if (
+                    event.key.toLowerCase() === "k" &&
+                    event.ctrlKey &&
+                    event.altKey &&
+                    !event.shiftKey &&
+                    !event.metaKey &&
+                    !isEditableTarget(event.target)
+                ) {
+                    event.preventDefault();
+                    openPalette();
+                }
+            }
+
+            function isDeveloperToolsShortcut(event) {
+                const key = event.key.toLowerCase();
+
+                return key === "f12" ||
+                    (
+                        event.ctrlKey &&
+                        event.shiftKey &&
+                        (key === "i" || key === "j" || key === "c")
+                    );
+            }
+
+            function handleRestrictedKeydown(event) {
+                if (paletteState.developer) return;
+
+                if (
+                    event.ctrlKey &&
+                    event.altKey &&
+                    !event.shiftKey &&
+                    !event.metaKey &&
+                    event.key.toLowerCase() === "k"
+                ) {
+                    return;
+                }
+
+                if (!isDeveloperToolsShortcut(event)) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+            }
+
+            function handleRestrictedContextMenu(event) {
+                if (!paletteState.developer) {
+                    event.preventDefault();
+                }
+            }
+
+            document.body.classList.toggle(
+                "markos-no-animations",
+                !paletteState.animations
+            );
+            document.body.classList.toggle(
+                "markos-theme-light",
+                paletteState.theme === "light"
+            );
+            setDeveloperMode(paletteState.developer);
+            updateDeveloperStatus();
+            updateDebugPanel();
+            renderSuggestions();
+
+            document
+                .getElementById("openCommandPalette")
+                ?.addEventListener("click", openPalette);
+
+            document
+                .getElementById("closeCommandPalette")
+                ?.addEventListener("click", closePalette);
+
+            document
+                .getElementById("closeMarkosDebugPanel")
+                ?.addEventListener("click", function () {
+                    setDebugMode(false);
+                });
+
+            palette.addEventListener("click", function (event) {
+                if (
+                    event.target === palette ||
+                    (event.target instanceof Element &&
+                        event.target.closest("[data-palette-close]"))
+                ) {
+                    closePalette();
+                }
+            });
+
+            input.addEventListener("input", function () {
+                paletteState.historyIndex = paletteState.history.length;
+                paletteState.selectedSuggestion = -1;
+                renderSuggestions();
+            });
+
+            suggestions.addEventListener("click", function (event) {
+                if (!(event.target instanceof Element)) return;
+
+                const option = event.target.closest("[data-palette-command]");
+                if (!option) return;
+
+                executePaletteCommand(option.dataset.paletteCommand);
+            });
+
+            window.addEventListener(
+                "keydown",
+                handlePaletteKeydown,
+                true
+            );
+            window.addEventListener(
+                "keydown",
+                handleRestrictedKeydown,
+                true
+            );
+            window.addEventListener(
+                "contextmenu",
+                handleRestrictedContextMenu,
+                true
+            );
+
+            window.addEventListener("resize", updateDebugPanel);
+            window.addEventListener("online", updateDebugPanel);
+            window.addEventListener("offline", updateDebugPanel);
+
+            const outputPath = document.getElementById("outputPath");
+            if (outputPath && "MutationObserver" in window) {
+                const pageObserver = new MutationObserver(updateDebugPanel);
+                pageObserver.observe(outputPath, {
+                    childList: true,
+                    characterData: true,
+                    subtree: true
+                });
+            }
+        }
+
+        // =========================================================
+
+        return { initialize: initializeCommandPalette };
+    };
+})(window, document);

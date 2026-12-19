@@ -7,6 +7,7 @@
 
     const MINIMUM_SCREEN_WIDTH = 992;
     const MINIMUM_LOADER_DURATION = 3000;
+    const RESOURCE_LOAD_TIMEOUT = 25000;
 
     const root = document.getElementById("root");
 
@@ -21,13 +22,68 @@
         ? "?v=" + encodeURIComponent(appVersion)
         : "";
 
+    function versionedScriptUrl(path) {
+        const query = "path=" + encodeURIComponent(path);
+
+        return "system/script.php?" + query + (
+            appVersion
+                ? "&v=" + encodeURIComponent(appVersion)
+                : ""
+        );
+    }
+
     const screenQuery = window.matchMedia(
         "(max-width: " + (MINIMUM_SCREEN_WIDTH - 1) + "px)"
     );
 
+    function addPreconnect(origin, useCors) {
+        const existing = document.querySelector(
+            'link[rel="preconnect"][href="' + origin + '"]'
+        );
+
+        if (existing) return;
+
+        const link = document.createElement("link");
+        link.rel = "preconnect";
+        link.href = origin;
+
+        if (useCors) {
+            link.crossOrigin = "anonymous";
+        }
+
+        document.head.appendChild(link);
+    }
+
+    function prepareDesktopResources() {
+        if (screenQuery.matches) return;
+
+        addPreconnect("https://cdnjs.cloudflare.com", false);
+        addPreconnect("https://cdn.jsdelivr.net", false);
+        addPreconnect("https://fonts.googleapis.com", false);
+        addPreconnect("https://fonts.gstatic.com", true);
+
+        if (document.getElementById("markos-google-fonts")) return;
+
+        const fonts = document.createElement("link");
+        fonts.id = "markos-google-fonts";
+        fonts.rel = "stylesheet";
+        fonts.href = "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap";
+        fonts.media = "print";
+        fonts.onload = function () {
+            fonts.media = "all";
+        };
+        fonts.onerror = function () {
+            fonts.media = "all";
+            console.warn("MARKOS: Web fonts are unavailable; using system fonts.");
+        };
+
+        document.head.appendChild(fonts);
+    }
+
     let applicationLoaded = false;
     let applicationLoading = false;
     let applicationScript = null;
+    let aiDependenciesPromise = null;
 
     let mobileController = null;
     let mobileRequestId = 0;
@@ -581,6 +637,7 @@
         let script = document.getElementById(id);
 
         return new Promise(function (resolve, reject) {
+            let timeoutId;
 
             if (script && script.dataset.markosLoaded === "true") {
                 if (isAvailable()) {
@@ -598,6 +655,7 @@
             }
 
             function cleanup() {
+                window.clearTimeout(timeoutId);
                 script.removeEventListener("load", onLoad);
                 script.removeEventListener("error", onError);
             }
@@ -632,6 +690,12 @@
             script.addEventListener("load", onLoad, { once: true });
             script.addEventListener("error", onError, { once: true });
 
+            timeoutId = window.setTimeout(function () {
+                cleanup();
+                script.remove();
+                reject(new Error("Timed out loading dependency: " + src));
+            }, RESOURCE_LOAD_TIMEOUT);
+
             if (!script.isConnected) {
                 document.head.appendChild(script);
             }
@@ -644,51 +708,74 @@
 
         return loadDependency(
             "markos-jquery",
-            "https://code.jquery.com/jquery-3.7.1.min.js",
+            "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js",
             function () {
                 return typeof window.jQuery !== "undefined";
             }
-        )
-            .then(function () {
-
-                showLoader("Loading rendering engine");
-
-                return loadDependency(
-                    "markos-marked",
-                    "https://cdn.jsdelivr.net/npm/marked/marked.min.js",
-                    function () {
-                        return typeof window.marked !== "undefined";
-                    }
-                );
-            })
-            .then(function () {
-
-                showLoader("Loading security module");
-
-                return loadDependency(
-                    "markos-dompurify",
-                    "https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js",
-                    function () {
-                        return typeof window.DOMPurify !== "undefined";
-                    }
-                );
-            })
-            .then(function () {
-
-                showLoader("Loading code highlighting engine");
-
-                return loadDependency(
-                    "markos-highlightjs",
-                    "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js",
-                    function () {
-                        return (
-                            typeof window.hljs !== "undefined" &&
-                            typeof window.hljs.highlightElement === "function"
-                        );
-                    }
-                );
-            });
+        );
     }
+
+    function loadAiDependencies() {
+        if (
+            typeof window.marked !== "undefined" &&
+            typeof window.DOMPurify !== "undefined"
+        ) {
+            return Promise.resolve();
+        }
+
+        if (aiDependenciesPromise) {
+            return aiDependenciesPromise;
+        }
+
+        const requiredDependencies = Promise.all([
+            loadDependency(
+                "markos-marked",
+                "https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js",
+                function () {
+                    return typeof window.marked !== "undefined";
+                }
+            ),
+            loadDependency(
+                "markos-dompurify",
+                "https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js",
+                function () {
+                    return typeof window.DOMPurify !== "undefined";
+                }
+            )
+        ]);
+
+        const optionalHighlighter = Promise.all([
+            loadDependency(
+                "markos-highlightjs",
+                "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js",
+                function () {
+                    return (
+                        typeof window.hljs !== "undefined" &&
+                        typeof window.hljs.highlightElement === "function"
+                    );
+                }
+            ),
+            loadStylesheet(
+                "markos-highlightjs-theme",
+                "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css"
+            )
+        ]).catch(function (error) {
+            console.warn("MARKOS AI: Code highlighting is unavailable.", error);
+        });
+
+        aiDependenciesPromise = Promise.all([
+            requiredDependencies,
+            optionalHighlighter
+        ]).catch(function (error) {
+            aiDependenciesPromise = null;
+            throw error;
+        });
+
+        return aiDependenciesPromise;
+    }
+
+    window.MarkOSLoader = window.MarkOSLoader || {};
+    window.MarkOSLoader.loadAiDependencies = loadAiDependencies;
 
     // ==========================================
     // LOAD STYLESHEETS
@@ -697,6 +784,7 @@
     function loadStylesheet(id, href) {
 
         return new Promise(function (resolve, reject) {
+            let timeoutId;
 
             let link = document.getElementById(id);
 
@@ -714,6 +802,7 @@
             }
 
             function cleanup() {
+                window.clearTimeout(timeoutId);
                 link.removeEventListener("load", onLoad);
                 link.removeEventListener("error", onError);
             }
@@ -735,6 +824,12 @@
 
             link.addEventListener("load", onLoad, { once: true });
             link.addEventListener("error", onError, { once: true });
+
+            timeoutId = window.setTimeout(function () {
+                cleanup();
+                link.remove();
+                reject(new Error("Timed out loading stylesheet: " + href));
+            }, RESOURCE_LOAD_TIMEOUT);
 
             if (!link.isConnected) {
                 document.head.appendChild(link);
@@ -759,11 +854,6 @@
             ),
 
             loadStylesheet(
-                "markos-highlightjs-theme",
-                "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css"
-            ),
-
-            loadStylesheet(
                 "markos-main-styles",
                 "assets/css/style.css" + version
             )
@@ -772,31 +862,188 @@
     }
 
     // ==========================================
+    // LOAD APPLICATION MODULES
+    // ==========================================
+
+    function loadApplicationModule(id, path, isAvailable) {
+
+        if (isAvailable()) {
+            return Promise.resolve();
+        }
+
+        let script = document.getElementById(id);
+
+        return new Promise(function (resolve, reject) {
+            let timeoutId;
+
+            if (script && script.dataset.markosLoaded === "true") {
+                if (isAvailable()) {
+                    resolve();
+                    return;
+                }
+
+                script.remove();
+
+                reject(
+                    new Error("Application module API unavailable: " + path)
+                );
+
+                return;
+            }
+
+            if (!script) {
+                script = document.createElement("script");
+                script.id = id;
+                script.src = versionedScriptUrl(path);
+                script.async = true;
+            }
+
+            function cleanup() {
+                window.clearTimeout(timeoutId);
+                script.removeEventListener("load", onLoad);
+                script.removeEventListener("error", onError);
+            }
+
+            function onLoad() {
+                cleanup();
+
+                if (!isAvailable()) {
+                    script.remove();
+
+                    reject(
+                        new Error("Application module API unavailable: " + path)
+                    );
+
+                    return;
+                }
+
+                script.dataset.markosLoaded = "true";
+                resolve();
+            }
+
+            function onError() {
+                cleanup();
+                script.remove();
+
+                reject(
+                    new Error("Unable to load application module: " + path)
+                );
+            }
+
+            script.addEventListener("load", onLoad, { once: true });
+            script.addEventListener("error", onError, { once: true });
+
+            timeoutId = window.setTimeout(function () {
+                cleanup();
+                script.remove();
+                reject(new Error("Timed out loading application module: " + path));
+            }, RESOURCE_LOAD_TIMEOUT);
+
+            if (!script.isConnected) {
+                document.head.appendChild(script);
+            }
+        });
+    }
+
+    function loadApplicationModules() {
+
+        showLoader("Loading application modules");
+
+        const modules = [
+            {
+                id: "markos-contact-module",
+                path: "assets/js/modules/contact.js",
+                name: "contact"
+            },
+            {
+                id: "markos-audio-module",
+                path: "assets/js/modules/audio.js",
+                name: "audio"
+            },
+            {
+                id: "markos-developer-tools-module",
+                path: "assets/js/modules/developer-tools.js",
+                name: "developerTools"
+            },
+            {
+                id: "markos-terminal-module",
+                path: "assets/js/modules/terminal.js",
+                name: "terminal"
+            },
+            {
+                id: "markos-matrix-module",
+                path: "assets/js/modules/matrix.js",
+                name: "matrix"
+            },
+            {
+                id: "markos-ai-chat-module",
+                path: "assets/js/modules/ai-chat.js",
+                name: "aiChat"
+            }
+        ];
+
+        return Promise.all(modules.map(function (module) {
+            return loadApplicationModule(
+                module.id,
+                module.path,
+                function () {
+                    return Boolean(
+                        window.MarkOSModules &&
+                        typeof window.MarkOSModules[module.name] === "function"
+                    );
+                }
+            );
+        }));
+    }
+
+    // ==========================================
     // LOAD MAIN APPLICATION
     // ==========================================
 
     function loadMainScript() {
 
-        if (applicationScript) {
-            applicationScript.remove();
+        if (applicationScript && applicationScript.dataset.markosLoaded === "true") {
+            return Promise.resolve();
+        }
+
+        if (applicationScript && !applicationScript.isConnected) {
             applicationScript = null;
         }
 
         return new Promise(function (resolve, reject) {
+            let timeoutId;
 
-            const script = document.createElement("script");
+            let script = document.getElementById("markos-main-script");
 
-            script.id = "markos-main-script";
-            script.src = "assets/js/main.js" + version;
-            script.async = true;
+            if (script && script.dataset.markosLoaded === "true") {
+                applicationScript = script;
+                resolve();
+                return;
+            }
+
+            if (!script) {
+                script = document.createElement("script");
+                script.id = "markos-main-script";
+                script.src = versionedScriptUrl("assets/js/main.js");
+                script.async = true;
+            }
 
             applicationScript = script;
 
-            script.onload = function () {
-                resolve();
-            };
+            function cleanup() {
+                window.clearTimeout(timeoutId);
+                script.removeEventListener("load", onLoad);
+                script.removeEventListener("error", onError);
+            }
 
-            script.onerror = function () {
+            function onLoad() {
+                cleanup();
+                script.dataset.markosLoaded = "true";
+                resolve();
+            }
+
+            function onError() {
+                cleanup();
                 script.remove();
 
                 if (applicationScript === script) {
@@ -806,9 +1053,25 @@
                 reject(
                     new Error("Unable to load main application script.")
                 );
-            };
+            }
 
-            document.body.appendChild(script);
+            script.addEventListener("load", onLoad, { once: true });
+            script.addEventListener("error", onError, { once: true });
+
+            timeoutId = window.setTimeout(function () {
+                cleanup();
+                script.remove();
+
+                if (applicationScript === script) {
+                    applicationScript = null;
+                }
+
+                reject(new Error("Timed out loading the main application script."));
+            }, RESOURCE_LOAD_TIMEOUT);
+
+            if (!script.isConnected) {
+                document.body.appendChild(script);
+            }
         });
     }
 
@@ -915,6 +1178,10 @@
             })
 
             .then(function () {
+                return loadApplicationModules();
+            })
+
+            .then(function () {
                 showLoader("Starting MARKOS interface");
 
                 return loadMainScript();
@@ -1000,24 +1267,45 @@
         }
 
         const controller = new AbortController();
+        let mobileTimeoutId;
+        let mobileRequestTimedOut = false;
 
         mobileController = controller;
 
         showLoader("Checking device compatibility");
+        addPreconnect("https://cdnjs.cloudflare.com", false);
+
+        mobileTimeoutId = window.setTimeout(function () {
+            mobileRequestTimedOut = true;
+            controller.abort();
+        }, RESOURCE_LOAD_TIMEOUT);
+
+        loadStylesheet(
+            "markos-fontawesome",
+            "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        ).catch(function (error) {
+            console.warn("MARKOS: Device notice icons are unavailable.", error);
+        });
 
         try {
 
-            const response = await fetch(
-                "root.php?view=mobile",
-                {
-                    method: "GET",
-                    cache: "no-store",
-                    signal: controller.signal,
-                    headers: {
-                        "X-Requested-With": "XMLHttpRequest"
+            const [response] = await Promise.all([
+                fetch(
+                    "root.php?view=mobile",
+                    {
+                        method: "GET",
+                        cache: "no-store",
+                        signal: controller.signal,
+                        headers: {
+                            "X-Requested-With": "XMLHttpRequest"
+                        }
                     }
-                }
-            );
+                ),
+                loadStylesheet(
+                    "markos-device-notice-styles",
+                    "assets/css/modules/device-notice.css" + version
+                )
+            ]);
 
             if (!response.ok) {
                 throw new Error("HTTP " + response.status);
@@ -1043,7 +1331,7 @@
 
         } catch (error) {
 
-            if (error.name === "AbortError") return;
+            if (error.name === "AbortError" && !mobileRequestTimedOut) return;
 
             console.error(
                 "MARKOS: Unable to load mobile notice.",
@@ -1073,6 +1361,7 @@
             }
 
         } finally {
+            window.clearTimeout(mobileTimeoutId);
 
             if (mobileController === controller) {
                 mobileController = null;
@@ -1109,6 +1398,7 @@
         deviceNotice.hidden = true;
 
         cancelMobileRequest();
+        prepareDesktopResources();
 
         loadApplication();
     }

@@ -1,4 +1,7 @@
 <?php
+if (function_exists('ob_gzhandler') && !ini_get('zlib.output_compression')) {
+    ob_start('ob_gzhandler');
+}
 
 if (($_GET['view'] ?? '') === 'mobile') {
     ?>

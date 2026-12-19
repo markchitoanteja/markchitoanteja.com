@@ -83,7 +83,22 @@ $projects = db()->query(
                 <div class="orbit-ring orbit-ring-three"></div>
 
                 <div class="profile-photo">
-                    <img src="assets/img/me.jpeg" alt="Mark Chito Anteja" loading="eager" referrerpolicy="no-referrer">
+                    <picture class="profile-photo-picture">
+                        <source
+                            type="image/webp"
+                            srcset="assets/img/me-640.webp?v=<?= filemtime(__DIR__ . '/../assets/img/me-640.webp') ?>"
+                        >
+                        <img
+                            src="assets/img/me.jpeg?v=<?= filemtime(__DIR__ . '/../assets/img/me.jpeg') ?>"
+                            alt="Mark Chito Anteja"
+                            width="992"
+                            height="1001"
+                            loading="eager"
+                            decoding="async"
+                            fetchpriority="high"
+                            referrerpolicy="no-referrer"
+                        >
+                    </picture>
                 </div>
 
                 <div class="orbit-node node-top">

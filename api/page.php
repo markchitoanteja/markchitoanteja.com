@@ -1,4 +1,8 @@
 <?php
+if (function_exists('ob_gzhandler') && !ini_get('zlib.output_compression')) {
+    ob_start('ob_gzhandler');
+}
+
 require dirname(__DIR__) . '/config.php';
 header('Content-Type: text/html; charset=utf-8');
 
