@@ -979,6 +979,11 @@
                 id: "markos-ai-chat-module",
                 path: "assets/js/modules/ai-chat.js",
                 name: "aiChat"
+            },
+            {
+                id: "markos-project-gallery-module",
+                path: "assets/js/modules/project-gallery.js",
+                name: "projectGallery"
             }
         ];
 

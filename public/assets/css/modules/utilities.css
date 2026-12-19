@@ -76,12 +76,6 @@ html::-webkit-scrollbar-corner,
   transition: transform 0.85s cubic-bezier(.2, .75, .25, 1);
 }
 
-/* Flip on hover */
-
-.project-flip-container:hover .project-flip-card {
-  transform: rotateY(180deg);
-}
-
 /* Both sides */
 
 .project-flip-front,
@@ -204,12 +198,6 @@ html::-webkit-scrollbar-corner,
 
 .project-image-unavailable i {
   font-size: 35px;
-}
-
-/* KEYBOARD ACCESSIBILITY */
-
-.project-flip-container:focus-within .project-flip-card {
-  transform: rotateY(180deg);
 }
 
 /* MOBILE */

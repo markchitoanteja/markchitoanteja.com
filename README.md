@@ -108,7 +108,7 @@ The selected developer-mode state, along with theme, animation, and sound prefer
 - **Home**: profile overview and primary calls to action
 - **About**: biography, education, qualifications, and professional perspective
 - **Skills**: categorized technical capabilities
-- **Projects**: database-backed project archive and GitHub showcase
+- **Projects**: database-backed project archive, fitted previews, and an accessible full-screen image gallery
 - **Journey**: education, entrepreneurship, and continuous-learning timeline
 - **Contact**: contact directory and validated submission form
 - **AI**: interactive personal assistant
@@ -417,11 +417,14 @@ The database configuration automatically creates these tables:
 - `admins`
 - `settings`
 - `projects`
+- `project_images`
 - `skills`
 - `journey`
 - `contact_messages`
 
-On the first load, default settings and sample portfolio content are inserted. The database also includes migration logic for older project records.
+On the first load, default settings and sample portfolio content are inserted. The bootstrap creates `project_images` and transactionally copies each existing project preview into its main-image slot without changing project IDs or legacy image paths. Additional gallery images can be stored in this table with a sort order; a project can have only one main image.
+
+Project previews preserve their full image in consistent card frames. Open a preview to browse its gallery with the on-screen controls, arrow keys, Escape, backdrop click, or a touch swipe.
 
 For deployments, back up `storage/database/portfolio.sqlite` regularly. Root access rules and `storage/.htaccess` prevent direct web access to runtime data.
 
@@ -595,7 +598,7 @@ Common customization points:
 | AI knowledge text | [resources/knowledge/reference.txt](resources/knowledge/reference.txt) |
 | Portfolio styles | [public/assets/css/style.css](public/assets/css/style.css) |
 | AI styles | [public/assets/css/modules/ai-chat.css](public/assets/css/modules/ai-chat.css) |
-| Project image records | `projects` table |
+| Project image records | `projects` and `project_images` tables |
 
 ## License
 

@@ -1,8 +1,24 @@
 <?php
 
-$projects = db()->query(
+$pdo = db();
+$projects = $pdo->query(
     'SELECT * FROM projects WHERE is_published = 1 ORDER BY sort_order, id'
 )->fetchAll(PDO::FETCH_ASSOC);
+$projectImagesById = [];
+$projectImageRows = $pdo->query("
+    SELECT project_id, image_path, is_main, sort_order
+    FROM project_images
+    ORDER BY project_id, is_main DESC, sort_order, id
+")->fetchAll(PDO::FETCH_ASSOC);
+
+foreach ($projectImageRows as $projectImageRow) {
+    $projectImagesById[(int) $projectImageRow['project_id']][] = $projectImageRow;
+}
+
+$placeholderFile = PUBLIC_PATH . DIRECTORY_SEPARATOR
+    . str_replace('/', DIRECTORY_SEPARATOR, PROJECT_IMAGE_PLACEHOLDER);
+$placeholderImageUrl = rtrim(BASE_URL, '/') . '/' . PROJECT_IMAGE_PLACEHOLDER
+    . '?v=' . filemtime($placeholderFile);
 
 $githubProfile = 'https://github.com/markchitoanteja';
 
@@ -49,16 +65,37 @@ function projectImageUrl(?string $image): string
     // Only allow images from the portfolio image directory.
     if (
         !preg_match(
-            '/^assets\/(?:img|images)\/[a-zA-Z0-9._-]+\.(png|jpe?g|webp|gif)$/i',
+            '/^assets\/(?:img|images)\/[a-zA-Z0-9._-]+\.(png|jpe?g|webp|gif|svg)$/i',
             $image
         )
     ) {
         return '';
     }
 
-    $image = preg_replace('#\Aassets/img/#', 'assets/images/', $image);
+    $image = preg_replace('#\Aassets/img/#i', 'assets/images/', $image);
 
     return rtrim(BASE_URL, '/') . '/' . $image;
+}
+
+function projectImageLocalFile(?string $image): ?string
+{
+    $image = trim((string) $image);
+
+    if (
+        $image === ''
+        || validExternalUrl($image)
+        || !preg_match(
+            '/^assets\/(?:img|images)\/[a-zA-Z0-9._-]+\.(png|jpe?g|webp|gif|svg)$/i',
+            $image
+        )
+    ) {
+        return null;
+    }
+
+    $image = preg_replace('#\Aassets/img/#i', 'assets/images/', $image);
+
+    return PUBLIC_PATH . DIRECTORY_SEPARATOR
+        . str_replace('/', DIRECTORY_SEPARATOR, $image);
 }
 
 /*
@@ -247,53 +284,103 @@ portfolioSectionTitle(
             $validProjectUrl = validExternalUrl($projectUrl);
             $validGithubUrl = validExternalUrl($githubUrl);
 
-            $storedImagePath = trim((string) ($project['image_url'] ?? ''));
-            $imageUrl = projectImageUrl($storedImagePath);
-            $fullscreenImageUrl = $imageUrl;
+            $galleryRows = $projectImagesById[(int) $project['id']] ?? [];
+            $galleryImages = [];
+            $imageUrl = '';
             $webpSrcSet = '';
             $imageWidth = null;
             $imageHeight = null;
 
-            if ($imageUrl !== '' && !validExternalUrl($storedImagePath)) {
-                $assetPath = preg_replace('#\Aassets/img/#', 'assets/images/', $storedImagePath);
-                $imageFile = PUBLIC_PATH . DIRECTORY_SEPARATOR
-                    . str_replace('/', DIRECTORY_SEPARATOR, $assetPath);
+            foreach ($galleryRows as $galleryIndex => $galleryRow) {
+                $storedImagePath = trim((string) $galleryRow['image_path']);
+                $resolvedImageUrl = projectImageUrl($storedImagePath);
+                $imageFile = projectImageLocalFile($storedImagePath);
+                $isFallback = $resolvedImageUrl === ''
+                    || $imageFile !== null && !is_file($imageFile);
 
-                if (is_file($imageFile)) {
-                    $imageUrl .= '?v=' . filemtime($imageFile);
+                if ($isFallback) {
+                    $resolvedImageUrl = $placeholderImageUrl;
+                    $imageFile = $placeholderFile;
+                }
+
+                $cachedImageUrl = $resolvedImageUrl;
+                $imageFullUrl = $resolvedImageUrl;
+                $imageSrcSet = '';
+                $width = null;
+                $height = null;
+
+                if ($imageFile !== null && is_file($imageFile)) {
+                    if (!$isFallback) {
+                        $cachedImageUrl .= '?v=' . filemtime($imageFile);
+                        $imageFullUrl = $cachedImageUrl;
+
+                        $assetPath = substr(
+                            str_replace(DIRECTORY_SEPARATOR, '/', $imageFile),
+                            strlen(str_replace(DIRECTORY_SEPARATOR, '/', PUBLIC_PATH)) + 1
+                        );
+                        $webpCandidates = [];
+
+                        foreach ([640, 1400] as $widthCandidate) {
+                            $webpPath = preg_replace(
+                                '/\.[^.]+$/',
+                                '-' . $widthCandidate . '.webp',
+                                $assetPath
+                            );
+                            $webpFile = PUBLIC_PATH . DIRECTORY_SEPARATOR
+                                . str_replace('/', DIRECTORY_SEPARATOR, $webpPath);
+
+                            if (!is_file($webpFile)) {
+                                continue;
+                            }
+
+                            $webpUrl = rtrim(BASE_URL, '/') . '/' . $webpPath
+                                . '?v=' . filemtime($webpFile);
+                            $webpCandidates[$widthCandidate] =
+                                $webpUrl . ' ' . $widthCandidate . 'w';
+
+                            if ($widthCandidate === 1400) {
+                                $imageFullUrl = $webpUrl;
+                            }
+                        }
+
+                        $imageSrcSet = implode(', ', $webpCandidates);
+                    }
+
                     $dimensions = getimagesize($imageFile);
 
                     if ($dimensions !== false) {
-                        $imageWidth = $dimensions[0];
-                        $imageHeight = $dimensions[1];
+                        $width = $dimensions[0];
+                        $height = $dimensions[1];
                     }
-
-                    $webpCandidates = [];
-
-                    foreach ([640, 1400] as $width) {
-                        $webpPath = preg_replace(
-                            '/\.[^.]+$/',
-                            '-' . $width . '.webp',
-                            $assetPath
-                        );
-                        $webpFile = PUBLIC_PATH . DIRECTORY_SEPARATOR
-                            . str_replace('/', DIRECTORY_SEPARATOR, $webpPath);
-
-                        if (!is_file($webpFile)) {
-                            continue;
-                        }
-
-                        $webpUrl = rtrim(BASE_URL, '/') . '/' . $webpPath
-                            . '?v=' . filemtime($webpFile);
-                        $webpCandidates[$width] = $webpUrl . ' ' . $width . 'w';
-
-                        if ($width === 1400) {
-                            $fullscreenImageUrl = $webpUrl;
-                        }
-                    }
-
-                    $webpSrcSet = implode(', ', $webpCandidates);
                 }
+
+                $galleryImages[] = [
+                    'src' => $imageFullUrl,
+                    'alt' => $project['title'] . ' project image '
+                        . $galleryIndex + 1
+                ];
+
+                if ($imageUrl === '' || (int) $galleryRow['is_main'] === 1) {
+                    $imageUrl = $cachedImageUrl;
+                    $webpSrcSet = $imageSrcSet;
+                    $imageWidth = $width;
+                    $imageHeight = $height;
+                }
+            }
+
+            $galleryJson = json_encode(
+                $galleryImages,
+                JSON_UNESCAPED_SLASHES
+                    | JSON_UNESCAPED_UNICODE
+                    | JSON_HEX_TAG
+                    | JSON_HEX_APOS
+                    | JSON_HEX_QUOT
+                    | JSON_HEX_AMP
+                    | JSON_INVALID_UTF8_SUBSTITUTE
+            );
+
+            if ($galleryJson === false) {
+                throw new RuntimeException('Unable to encode project image gallery.');
             }
 
             $details = $projectDetails[$project['title']] ?? [
@@ -316,7 +403,12 @@ portfolioSectionTitle(
 
                 <!-- PROJECT IMAGE — HOVER FLIP -->
 
-                <div class="project-visual project-flip-container">
+                <div
+                    class="project-visual project-flip-container"
+                    data-project-title="<?= e($project['title']) ?>"
+                    data-project-gallery="<?= e($galleryJson) ?>"
+                    tabindex="-1"
+                >
 
                     <div class="project-flip-card">
 
@@ -353,28 +445,31 @@ portfolioSectionTitle(
 
                             <?php if ($imageUrl !== ''): ?>
 
-                                <picture class="project-preview-picture">
-                                    <?php if ($webpSrcSet !== ''): ?>
-                                        <source
-                                            type="image/webp"
-                                            srcset="<?= e($webpSrcSet) ?>"
-                                            sizes="(max-width: 700px) 100vw, 40vw"
+                                <button
+                                    type="button"
+                                    class="project-gallery-trigger"
+                                    aria-haspopup="dialog"
+                                    aria-label="Open full-screen project images for <?= e($project['title']) ?>"
+                                >
+                                    <picture class="project-preview-picture">
+                                        <?php if ($webpSrcSet !== ''): ?>
+                                            <source
+                                                type="image/webp"
+                                                srcset="<?= e($webpSrcSet) ?>"
+                                                sizes="(max-width: 700px) 100vw, 40vw"
+                                            >
+                                        <?php endif; ?>
+                                        <img
+                                            src="<?= e($imageUrl) ?>"
+                                            alt="<?= e($project['title']) ?> project preview"
+                                            class="project-preview-image"
+                                            <?= $imageWidth !== null ? 'width="' . e((string) $imageWidth) . '" height="' . e((string) $imageHeight) . '"' : '' ?>
+                                            loading="lazy"
+                                            decoding="async"
+                                            data-fallback-src="<?= e($placeholderImageUrl) ?>"
                                         >
-                                    <?php endif; ?>
-                                    <img
-                                        src="<?= e($imageUrl) ?>"
-                                        alt="<?= e($project['title']) ?> project preview"
-                                        class="project-preview-image"
-                                        <?= $imageWidth !== null ? 'width="' . e((string) $imageWidth) . '" height="' . e((string) $imageHeight) . '"' : '' ?>
-                                        loading="lazy"
-                                        decoding="async"
-                                        data-fullscreen-src="<?= e($fullscreenImageUrl) ?>"
-                                        data-image-title="<?= e($project['title']) ?>"
-                                        role="button"
-                                        tabindex="0"
-                                        aria-label="View <?= e($project['title']) ?> image in fullscreen"
-                                    >
-                                </picture>
+                                    </picture>
+                                </button>
 
                             <?php else: ?>
 

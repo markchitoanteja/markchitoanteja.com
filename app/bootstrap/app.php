@@ -6,6 +6,7 @@ define('APP_ROOT', dirname(__DIR__));
 define('PUBLIC_PATH', PROJECT_ROOT . '/public');
 define('STORAGE_PATH', PROJECT_ROOT . '/storage');
 define('ASSETS_PATH', PUBLIC_PATH . '/assets');
+define('PROJECT_IMAGE_PLACEHOLDER', 'assets/images/project-image-placeholder.svg');
 
 function loadAppVersion(): string
 {
@@ -506,8 +507,156 @@ function db(): PDO
     'Barangay Information System'
   ]);
 
+  migrateProjectImages($pdo);
 
   return $pdo;
+}
+
+function projectImageReferenceExists(string $imagePath): bool
+{
+  $imagePath = trim($imagePath);
+
+  if (filter_var($imagePath, FILTER_VALIDATE_URL) !== false) {
+    $scheme = strtolower((string) parse_url($imagePath, PHP_URL_SCHEME));
+
+    return in_array($scheme, ['http', 'https'], true);
+  }
+
+  if (!preg_match(
+    '#\Aassets/(?:img|images)/[a-zA-Z0-9._-]+\.(?:png|jpe?g|webp|gif|svg)\z#i',
+    $imagePath
+  )) {
+    return false;
+  }
+
+  $imagePath = preg_replace('#\Aassets/img/#i', 'assets/images/', $imagePath);
+  $filePath = PUBLIC_PATH . DIRECTORY_SEPARATOR
+    . str_replace('/', DIRECTORY_SEPARATOR, $imagePath);
+
+  return is_file($filePath);
+}
+
+function migrateProjectImages(PDO $pdo): void
+{
+  $ownsTransaction = !$pdo->inTransaction();
+
+  if ($ownsTransaction) {
+    $pdo->beginTransaction();
+  }
+
+  try {
+    $pdo->exec("
+      CREATE TABLE IF NOT EXISTS project_images (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        project_id INTEGER NOT NULL,
+        image_path TEXT NOT NULL,
+        is_main INTEGER NOT NULL DEFAULT 0 CHECK (is_main IN (0, 1)),
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+      )
+    ");
+
+    $pdo->exec("
+      CREATE INDEX IF NOT EXISTS idx_project_images_gallery
+      ON project_images (project_id, sort_order, id)
+    ");
+
+    $projects = $pdo->query(
+      'SELECT id, image_url FROM projects ORDER BY id'
+    )->fetchAll(PDO::FETCH_ASSOC);
+    $imagesStatement = $pdo->prepare("
+      SELECT id, image_path, is_main
+      FROM project_images
+      WHERE project_id = ?
+      ORDER BY sort_order, id
+    ");
+    $resetMainStatement = $pdo->prepare(
+      'UPDATE project_images SET is_main = 0 WHERE project_id = ?'
+    );
+    $setMainStatement = $pdo->prepare(
+      'UPDATE project_images SET is_main = 1 WHERE id = ?'
+    );
+    $insertStatement = $pdo->prepare("
+      INSERT INTO project_images (project_id, image_path, is_main, sort_order)
+      VALUES (?, ?, ?, ?)
+    ");
+
+    foreach ($projects as $project) {
+      $projectId = (int) $project['id'];
+      $imagesStatement->execute([$projectId]);
+      $images = $imagesStatement->fetchAll(PDO::FETCH_ASSOC);
+
+      if (!$images) {
+        $legacyPath = trim((string) ($project['image_url'] ?? ''));
+        $imagePath = projectImageReferenceExists($legacyPath)
+          ? $legacyPath
+          : PROJECT_IMAGE_PLACEHOLDER;
+
+        $insertStatement->execute([$projectId, $imagePath, 1, 0]);
+        continue;
+      }
+
+      $validImages = array_values(array_filter(
+        $images,
+        static function (array $image): bool {
+          return projectImageReferenceExists((string) $image['image_path']);
+        }
+      ));
+
+      $mainImage = null;
+
+      foreach ($validImages as $image) {
+        if ((int) $image['is_main'] === 1) {
+          $mainImage = $image;
+          break;
+        }
+      }
+
+      if ($mainImage === null && $validImages) {
+        $mainImage = $validImages[0];
+      }
+
+      if ($mainImage === null) {
+        $resetMainStatement->execute([$projectId]);
+        $insertStatement->execute([
+          $projectId,
+          PROJECT_IMAGE_PLACEHOLDER,
+          1,
+          0
+        ]);
+        continue;
+      }
+
+      $mainCount = count(array_filter(
+        $images,
+        static function (array $image): bool {
+          return (int) $image['is_main'] === 1;
+        }
+      ));
+
+      if ($mainCount !== 1 || (int) $mainImage['is_main'] !== 1) {
+        $resetMainStatement->execute([$projectId]);
+        $setMainStatement->execute([(int) $mainImage['id']]);
+      }
+    }
+
+    $pdo->exec("
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_project_images_single_main
+      ON project_images (project_id)
+      WHERE is_main = 1
+    ");
+
+    if ($ownsTransaction) {
+      $pdo->commit();
+    }
+  } catch (Throwable $exception) {
+    if ($ownsTransaction && $pdo->inTransaction()) {
+      $pdo->rollBack();
+    }
+
+    throw $exception;
+  }
 }
 
 

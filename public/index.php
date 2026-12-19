@@ -28,13 +28,15 @@ $assetVersion = implode('-', [
     (string) filemtime(ASSETS_PATH . '/css/modules/device-notice.css'),
     (string) filemtime(ASSETS_PATH . '/css/modules/ai-response.css'),
     (string) filemtime(ASSETS_PATH . '/css/modules/utilities.css'),
+    (string) filemtime(ASSETS_PATH . '/css/modules/project-gallery.css'),
     (string) filemtime(ASSETS_PATH . '/js/main.js'),
     (string) filemtime(ASSETS_PATH . '/js/modules/contact.js'),
     (string) filemtime(ASSETS_PATH . '/js/modules/audio.js'),
     (string) filemtime(ASSETS_PATH . '/js/modules/developer-tools.js'),
     (string) filemtime(ASSETS_PATH . '/js/modules/matrix.js'),
     (string) filemtime(ASSETS_PATH . '/js/modules/terminal.js'),
-    (string) filemtime(ASSETS_PATH . '/js/modules/ai-chat.js')
+    (string) filemtime(ASSETS_PATH . '/js/modules/ai-chat.js'),
+    (string) filemtime(ASSETS_PATH . '/js/modules/project-gallery.js')
 ]);
 $audioVersion = implode('-', array_map('filemtime', [
     ASSETS_PATH . '/audio/access-denied.mp3',

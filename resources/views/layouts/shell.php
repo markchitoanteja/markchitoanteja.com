@@ -366,6 +366,94 @@ if (($_GET['view'] ?? '') === 'mobile') {
 <div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
 
 <div
+    class="project-image-viewer"
+    id="projectImageViewer"
+    aria-hidden="true"
+    data-fallback-src="<?= e(rtrim(BASE_URL, '/') . '/' . PROJECT_IMAGE_PLACEHOLDER . '?v=' . filemtime(PUBLIC_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, PROJECT_IMAGE_PLACEHOLDER))) ?>"
+    hidden
+>
+    <button
+        type="button"
+        class="project-image-viewer-backdrop"
+        data-gallery-close
+        aria-label="Close project image viewer"
+        tabindex="-1"
+    ></button>
+
+    <section
+        class="project-image-viewer-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="projectImageViewerTitle"
+        tabindex="-1"
+    >
+        <header class="project-image-viewer-header">
+            <div class="project-image-viewer-heading">
+                <span class="section-index">PROJECT ARCHIVE / IMAGE VIEWER</span>
+                <h2 id="projectImageViewerTitle"></h2>
+            </div>
+
+            <div class="project-image-viewer-actions">
+                <span
+                    class="project-image-viewer-counter"
+                    id="projectImageViewerCounter"
+                    aria-live="polite"
+                ></span>
+                <button
+                    type="button"
+                    class="project-image-viewer-close"
+                    data-gallery-close
+                    aria-label="Close image viewer"
+                    title="Close image viewer (Escape)"
+                >
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="project-image-viewer-stage" id="projectImageViewerStage">
+            <button
+                type="button"
+                class="project-image-viewer-nav project-image-viewer-previous"
+                id="projectImageViewerPrevious"
+                aria-label="Previous project image"
+                title="Previous image (Left Arrow)"
+            >
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+
+            <img
+                class="project-image-viewer-image"
+                id="projectImageViewerImage"
+                alt=""
+                decoding="async"
+                data-fallback-src="<?= e(rtrim(BASE_URL, '/') . '/' . PROJECT_IMAGE_PLACEHOLDER . '?v=' . filemtime(PUBLIC_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, PROJECT_IMAGE_PLACEHOLDER))) ?>"
+            >
+
+            <p class="project-image-viewer-unavailable" id="projectImageViewerUnavailable" hidden>
+                This project image could not be displayed.
+            </p>
+
+            <button
+                type="button"
+                class="project-image-viewer-nav project-image-viewer-next"
+                id="projectImageViewerNext"
+                aria-label="Next project image"
+                title="Next image (Right Arrow)"
+            >
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <footer class="project-image-viewer-footer">
+            <span>ESC TO CLOSE</span>
+            <span>← / → TO BROWSE</span>
+            <span>SWIPE TO BROWSE</span>
+        </footer>
+    </section>
+</div>
+
+<div
     class="markos-command-palette"
     id="markosCommandPalette"
     role="presentation"
