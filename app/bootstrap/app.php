@@ -220,6 +220,39 @@ function seedAssistantFallbackAnswers(PDO $pdo): void
   }
 }
 
+function saveAssistantConversation(
+  PDO $pdo,
+  string $question,
+  string $answer,
+  string $responseStatus,
+  string $responseSource,
+  ?string $provider = null,
+  ?string $model = null,
+  ?string $fallbackReason = null
+): void {
+  $statement = $pdo->prepare("
+    INSERT INTO assistant_conversations (
+      question,
+      answer,
+      response_status,
+      response_source,
+      provider,
+      model,
+      fallback_reason
+    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+  ");
+
+  $statement->execute([
+    $question,
+    $answer,
+    $responseStatus,
+    $responseSource,
+    $provider,
+    $model,
+    $fallbackReason
+  ]);
+}
+
 function db(): PDO
 {
   static $pdo = null;
@@ -245,6 +278,24 @@ function db(): PDO
   );
 
   $pdo->exec('PRAGMA foreign_keys = ON');
+  $pdo->exec("
+    CREATE TABLE IF NOT EXISTS assistant_conversations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      question TEXT NOT NULL,
+      answer TEXT NOT NULL,
+      response_status TEXT NOT NULL,
+      response_source TEXT NOT NULL,
+      provider TEXT DEFAULT NULL,
+      model TEXT DEFAULT NULL,
+      fallback_reason TEXT DEFAULT NULL,
+      category TEXT DEFAULT NULL,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  ");
+  $pdo->exec("
+    CREATE INDEX IF NOT EXISTS idx_assistant_conversations_created_at
+    ON assistant_conversations (created_at)
+  ");
   seedAssistantFallbackAnswers($pdo);
 
   // =====================================================

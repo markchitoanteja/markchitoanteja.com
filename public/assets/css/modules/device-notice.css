@@ -27,6 +27,11 @@
   isolation: isolate;
 }
 
+#deviceNotice,
+#deviceNotice * {
+  box-sizing: border-box;
+}
+
 #deviceNotice[hidden] {
   display: none !important;
 }
@@ -93,6 +98,11 @@
 
 .device-brand {
   color: #cbd5e1;
+}
+
+.device-brand-name {
+  white-space: nowrap;
+  letter-spacing: .5px;
 }
 
 .device-brand i {
@@ -417,6 +427,113 @@
   .device-recommendation {
     padding: 13px;
     gap: 11px;
+  }
+}
+
+@media (max-height: 700px) {
+  #deviceNotice {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .device-notice-topline {
+    min-height: 42px;
+    padding: 0 15px;
+  }
+
+  .device-notice-content {
+    padding: 18px 18px 16px;
+  }
+
+  .device-notice-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+  }
+
+  .device-icon-core {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 21px;
+  }
+
+  .device-notice-label {
+    margin-bottom: 8px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .device-notice-content h1 {
+    font-size: clamp(20px, 6vw, 24px);
+    line-height: 1.18;
+  }
+
+  .device-notice-content h1 span {
+    font-size: .72em;
+    letter-spacing: .6px;
+    white-space: nowrap;
+  }
+
+  .device-notice-divider {
+    margin: 14px 0;
+  }
+
+  .device-notice-message {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .device-recommendation {
+    gap: 10px;
+    margin-top: 16px;
+    padding: 11px;
+  }
+
+  .recommendation-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .recommendation-content {
+    gap: 4px;
+  }
+
+  .recommendation-content strong {
+    font-size: 8px;
+    letter-spacing: .7px;
+  }
+
+  .recommendation-content span {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .device-notice-bottomline {
+    min-height: 40px;
+    padding: 0 15px;
+    letter-spacing: .7px;
+  }
+}
+
+@media (max-height: 520px) {
+  .device-notice-icon {
+    display: none;
+  }
+
+  .device-notice-content {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .device-notice-divider {
+    margin: 10px 0;
+  }
+
+  .device-recommendation {
+    margin-top: 12px;
   }
 }
 

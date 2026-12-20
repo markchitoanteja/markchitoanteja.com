@@ -6,71 +6,65 @@ if (function_exists('ob_gzhandler') && !ini_get('zlib.output_compression')) {
 if (($_GET['view'] ?? '') === 'mobile') {
     ?>
     <!-- Mobile / Unsupported Screen Notice -->
-    <div id="deviceNotice">
-        <div class="device-notice-card">
+    <div class="device-notice-card">
+        <div class="device-notice-topline">
+            <span class="device-brand">
+                <i class="fa-solid fa-microchip"></i>
+                <span class="device-brand-name">MARKOS SYSTEM</span>
+            </span>
 
-            <div class="device-notice-topline">
-                <span class="device-brand">
-                    <i class="fa-solid fa-microchip"></i>
-                    MARKOS SYSTEM
-                </span>
+            <span class="device-status">
+                <span class="device-status-dot"></span>
+                DISPLAY RESTRICTION
+            </span>
+        </div>
 
-                <span class="device-status">
-                    <span class="device-status-dot"></span>
-                    DISPLAY RESTRICTION
-                </span>
+        <div class="device-notice-content">
+            <div class="device-notice-icon">
+                <div class="device-icon-ring ring-primary"></div>
+                <div class="device-icon-ring ring-secondary"></div>
+
+                <div class="device-icon-core">
+                    <i class="fa-solid fa-desktop"></i>
+                </div>
             </div>
 
-            <div class="device-notice-content">
+            <span class="device-notice-label">
+                SYSTEM REQUIREMENTS <span>/ 001</span>
+            </span>
 
-                <div class="device-notice-icon">
-                    <div class="device-icon-ring ring-primary"></div>
-                    <div class="device-icon-ring ring-secondary"></div>
+            <h1>
+                MOBILE VIEW
+                <span>NOT YET SUPPORTED</span>
+            </h1>
 
-                    <div class="device-icon-core">
-                        <i class="fa-solid fa-desktop"></i>
-                    </div>
-                </div>
-
-                <span class="device-notice-label">
-                    SYSTEM REQUIREMENTS <span>/ 001</span>
-                </span>
-
-                <h1>
-                    MOBILE VIEW
-                    <span>NOT YET SUPPORTED</span>
-                </h1>
-
-                <div class="device-notice-divider">
-                    <span></span>
-                </div>
-
-                <p class="device-notice-message">
-                    This portfolio is optimized for desktop and larger screens.
-                    Mobile viewing is not currently supported.
-                </p>
-
-                <div class="device-recommendation">
-                    <div class="recommendation-icon">
-                        <i class="fa-solid fa-laptop"></i>
-                    </div>
-
-                    <div class="recommendation-content">
-                        <strong>RECOMMENDED EXPERIENCE</strong>
-                        <span>
-                            Please access this portfolio using a desktop or laptop
-                            for the best viewing experience.
-                        </span>
-                    </div>
-                </div>
-
+            <div class="device-notice-divider">
+                <span></span>
             </div>
 
-            <div class="device-notice-bottomline">
-                <span>MARKOS / PERSONAL PORTFOLIO</span>
-                <span class="device-build"><?= e('BUILD.' . str_pad((string) BUILD_NUMBER, 4, '0', STR_PAD_LEFT)) ?></span>
-            </div>
+            <p class="device-notice-message">
+                This portfolio is optimized for desktop and larger screens.
+                Mobile viewing is not currently supported.
+            </p>
 
+            <div class="device-recommendation">
+                <div class="recommendation-icon">
+                    <i class="fa-solid fa-laptop"></i>
+                </div>
+
+                <div class="recommendation-content">
+                    <strong>RECOMMENDED EXPERIENCE</strong>
+                    <span>
+                        Please access this portfolio using a desktop or laptop
+                        for the best viewing experience.
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="device-notice-bottomline">
+            <span>MARKOS / PERSONAL PORTFOLIO</span>
+            <span class="device-build"><?= e('BUILD.' . str_pad((string) BUILD_NUMBER, 4, '0', STR_PAD_LEFT)) ?></span>
         </div>
     </div>
     <?php
@@ -82,7 +76,7 @@ if (($_GET['view'] ?? '') === 'mobile') {
     <div class="access-grid" aria-hidden="true"></div>
 
     <div class="access-topline">
-        <span><i class="fa-solid fa-microchip"></i> MARKOS / PERSONAL COMPUTING ENVIRONMENT</span>
+        <span data-no-markos-branding><i class="fa-solid fa-microchip"></i> MARKOS / PERSONAL COMPUTING ENVIRONMENT</span>
         <span><?= e(buildVersionLabel()) ?> <b class="access-live-dot"></b> STANDBY</span>
     </div>
 
@@ -126,7 +120,7 @@ if (($_GET['view'] ?? '') === 'mobile') {
     </div>
 
     <div class="access-bottomline">
-        <span>MARKOS KERNEL INTERFACE</span>
+        <span data-no-markos-branding>MARKOS KERNEL INTERFACE</span>
         <span>INTERACTIVE DIGITAL PROFILE</span>
         <span id="accessClock">--:--:--</span>
     </div>

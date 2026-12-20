@@ -5,6 +5,7 @@
     window.MarkOSModules.aiChat = function (app) {
         const $ = app.$;
         const escapeHTML = app.terminal.escapeHTML;
+        const playKeyTick = app.audio.playKeyTick;
 
         function setAIPromptButtonsDisabled(disabled) {
             $(".ai-prompt-list button")

@@ -504,6 +504,16 @@ function sendFallback(
 ): void {
 
     $answer = localFallbackAnswer($message, $reference);
+    saveAssistantConversation(
+        db(),
+        $message,
+        $answer,
+        'fallback',
+        'local_fallback',
+        $provider !== '' ? $provider : null,
+        null,
+        $reason
+    );
 
     logFallback(
         $reason,
@@ -990,6 +1000,17 @@ if ($provider === 'ollama') {
 
     if ($requestJson === false) {
 
+        saveAssistantConversation(
+            db(),
+            $message,
+            'Unable to encode the Ollama request.',
+            'failed',
+            'ollama',
+            'ollama',
+            $model,
+            'Unable to encode the Ollama request.'
+        );
+
         $sendStreamEvent('error', [
             'message' => 'Unable to encode the Ollama request.'
         ]);
@@ -1006,6 +1027,17 @@ if ($provider === 'ollama') {
     $curl = curl_init($endpoint);
 
     if ($curl === false) {
+
+        saveAssistantConversation(
+            db(),
+            $message,
+            'Unable to initialize Ollama connection.',
+            'failed',
+            'ollama',
+            'ollama',
+            $model,
+            'Unable to initialize Ollama connection.'
+        );
 
         $sendStreamEvent('error', [
             'message' => 'Unable to initialize Ollama connection.'
@@ -1024,6 +1056,7 @@ if ($provider === 'ollama') {
     $receivedContent = false;
     $ollamaError = '';
     $sentGeneratingStatus = false;
+    $ollamaReply = '';
 
     $processOllamaLine = static function (string $line) use (
         &$receivedContent,
@@ -1031,6 +1064,7 @@ if ($provider === 'ollama') {
         &$ollamaDone,
         &$finalTelemetry,
         &$sentGeneratingStatus,
+        &$ollamaReply,
         $sendStreamEvent,
         $model,
         $temperature,
@@ -1106,6 +1140,7 @@ if ($provider === 'ollama') {
         $content = $data['message']['content'] ?? '';
 
         if (is_string($content) && $content !== '') {
+            $ollamaReply .= $content;
 
             if (!$sentGeneratingStatus) {
                 $sendStreamEvent('telemetry', [
@@ -1202,9 +1237,21 @@ if ($provider === 'ollama') {
 
     if ($curlResult === false) {
 
+        $failureMessage = 'Ollama connection failed: ' .
+            $curlErrorNumber . ' - ' . $curlError;
+        saveAssistantConversation(
+            db(),
+            $message,
+            $ollamaReply !== '' ? $ollamaReply : $failureMessage,
+            'failed',
+            'ollama',
+            'ollama',
+            $model,
+            $failureMessage
+        );
+
         $sendStreamEvent('error', [
-            'message' => 'Ollama connection failed: ' .
-                $curlErrorNumber . ' - ' . $curlError
+            'message' => $failureMessage
         ]);
 
         exit;
@@ -1212,14 +1259,37 @@ if ($provider === 'ollama') {
 
     if ($httpStatus < 200 || $httpStatus >= 300) {
 
+        $failureMessage = 'Ollama returned HTTP ' . $httpStatus . '.';
+        saveAssistantConversation(
+            db(),
+            $message,
+            $ollamaReply !== '' ? $ollamaReply : $failureMessage,
+            'failed',
+            'ollama',
+            'ollama',
+            $model,
+            $failureMessage
+        );
+
         $sendStreamEvent('error', [
-            'message' => 'Ollama returned HTTP ' . $httpStatus . '.'
+            'message' => $failureMessage
         ]);
 
         exit;
     }
 
     if ($ollamaError !== '') {
+
+        saveAssistantConversation(
+            db(),
+            $message,
+            $ollamaReply !== '' ? $ollamaReply : $ollamaError,
+            'failed',
+            'ollama',
+            'ollama',
+            $model,
+            $ollamaError
+        );
 
         $sendStreamEvent('telemetry', [
             'telemetry' => ['status' => 'FAILED']
@@ -1234,12 +1304,24 @@ if ($provider === 'ollama') {
 
     if (!$receivedContent) {
 
+        $failureMessage = 'Ollama returned an empty response.';
+        saveAssistantConversation(
+            db(),
+            $message,
+            $failureMessage,
+            'failed',
+            'ollama',
+            'ollama',
+            $model,
+            $failureMessage
+        );
+
         $sendStreamEvent('telemetry', [
             'telemetry' => ['status' => 'FAILED']
         ]);
 
         $sendStreamEvent('error', [
-            'message' => 'Ollama returned an empty response.'
+            'message' => $failureMessage
         ]);
 
         exit;
@@ -1247,12 +1329,24 @@ if ($provider === 'ollama') {
 
     if (!$ollamaDone) {
 
+        $failureMessage = 'Ollama stream ended before completion.';
+        saveAssistantConversation(
+            db(),
+            $message,
+            $ollamaReply !== '' ? $ollamaReply : $failureMessage,
+            'incomplete',
+            'ollama',
+            'ollama',
+            $model,
+            $failureMessage
+        );
+
         $sendStreamEvent('telemetry', [
             'telemetry' => ['status' => 'FAILED']
         ]);
 
         $sendStreamEvent('error', [
-            'message' => 'Ollama stream ended before completion.'
+            'message' => $failureMessage
         ]);
 
         exit;
@@ -1263,6 +1357,16 @@ if ($provider === 'ollama') {
     | STREAM COMPLETED
     |--------------------------------------------------------------------------
     */
+
+    saveAssistantConversation(
+        db(),
+        $message,
+        $ollamaReply,
+        'answered',
+        'ollama',
+        'ollama',
+        $finalTelemetry['model'] ?? $model
+    );
 
     $sendStreamEvent('telemetry', [
         'telemetry' => $finalTelemetry
@@ -1628,6 +1732,19 @@ if ($finishReason === 'length') {
         'groq'
     );
 }
+
+saveAssistantConversation(
+    db(),
+    $message,
+    $reply,
+    $finishReason === 'length' ? 'incomplete' : 'answered',
+    'groq',
+    'groq',
+    $telemetry['model'] ?? $model,
+    $finishReason === 'length'
+        ? 'Groq response reached its output-token limit.'
+        : null
+);
 
 /*
 |--------------------------------------------------------------------------

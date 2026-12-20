@@ -3,7 +3,7 @@
 // This file is loaded as an AJAX page fragment.
 ?>
 
-<section class="ai-page">
+<section class="ai-page" data-no-markos-branding>
 
     <!-- TOP HEADER -->
     <header class="ai-topbar">

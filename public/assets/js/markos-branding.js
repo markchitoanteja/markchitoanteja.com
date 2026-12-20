@@ -30,7 +30,9 @@
                     acceptNode: function (textNode) {
                         return textNode.nodeValue.includes("MARKOS") &&
                             textNode.parentElement &&
-                            !textNode.parentElement.closest(".markos-os")
+                            !textNode.parentElement.closest(
+                                ".markos-os, [data-no-markos-branding]"
+                            )
                             ? NodeFilter.FILTER_ACCEPT
                             : NodeFilter.FILTER_REJECT;
                     }
