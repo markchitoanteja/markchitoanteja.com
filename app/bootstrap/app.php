@@ -107,6 +107,118 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 define('DB_PATH', STORAGE_PATH . '/database/portfolio.sqlite');
 
+function seedAssistantFallbackAnswers(PDO $pdo): void
+{
+  $pdo->exec("
+    CREATE TABLE IF NOT EXISTS assistant_fallback_answers (
+      answer_key TEXT PRIMARY KEY,
+      keywords_json TEXT NOT NULL,
+      answer TEXT NOT NULL,
+      sort_order INTEGER NOT NULL
+    )
+  ");
+
+  $configPath = APP_ROOT . '/config/assistant-fallback.php';
+  if (!is_file($configPath) || !is_readable($configPath)) {
+    throw new RuntimeException('Assistant fallback seed configuration is missing or unreadable.');
+  }
+
+  $seed = require $configPath;
+  if (!is_array($seed) || !$seed) {
+    throw new RuntimeException('Assistant fallback seed configuration is invalid.');
+  }
+
+  $rows = [];
+  foreach ($seed as $key => $item) {
+    $sortOrder = count($rows);
+    if (
+      !is_string($key) ||
+      !preg_match('/^[a-z0-9-]+$/', $key) ||
+      !is_array($item) ||
+      !isset($item['keywords'], $item['answer']) ||
+      !is_array($item['keywords']) ||
+      !$item['keywords'] ||
+      !is_string($item['answer']) ||
+      trim($item['answer']) === ''
+    ) {
+      throw new RuntimeException('Assistant fallback seed entry is invalid.');
+    }
+
+    foreach ($item['keywords'] as $keyword) {
+      if (!is_string($keyword) || trim($keyword) === '') {
+        throw new RuntimeException('Assistant fallback seed keyword is invalid.');
+      }
+    }
+
+    $rows[$key] = [
+      'keywords_json' => json_encode(
+        $item['keywords'],
+        JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
+      ),
+      'answer' => $item['answer'],
+      'sort_order' => count($rows)
+    ];
+  }
+
+  $existing = [];
+  foreach ($pdo->query("
+    SELECT answer_key, keywords_json, answer, sort_order
+    FROM assistant_fallback_answers
+    ORDER BY sort_order ASC, answer_key ASC
+  ") as $row) {
+    $existing[$row['answer_key']] = [
+      'keywords_json' => $row['keywords_json'],
+      'answer' => $row['answer'],
+      'sort_order' => (int) $row['sort_order']
+    ];
+  }
+
+  $matchesSeed = count($existing) === count($rows);
+  foreach ($rows as $key => $row) {
+    if (
+      !array_key_exists($key, $existing) ||
+      $existing[$key]['keywords_json'] !== $row['keywords_json'] ||
+      $existing[$key]['answer'] !== $row['answer'] ||
+      $existing[$key]['sort_order'] !== $row['sort_order']
+    ) {
+      $matchesSeed = false;
+      break;
+    }
+  }
+
+  if ($matchesSeed) {
+    return;
+  }
+
+  $pdo->beginTransaction();
+  try {
+    $pdo->exec('DELETE FROM assistant_fallback_answers');
+    $insert = $pdo->prepare("
+      INSERT INTO assistant_fallback_answers (
+        answer_key,
+        keywords_json,
+        answer,
+        sort_order
+      ) VALUES (?, ?, ?, ?)
+    ");
+
+    foreach ($rows as $key => $row) {
+      $insert->execute([
+        $key,
+        $row['keywords_json'],
+        $row['answer'],
+        $row['sort_order']
+      ]);
+    }
+
+    $pdo->commit();
+  } catch (Throwable $exception) {
+    if ($pdo->inTransaction()) {
+      $pdo->rollBack();
+    }
+    throw $exception;
+  }
+}
 
 function db(): PDO
 {
@@ -133,6 +245,7 @@ function db(): PDO
   );
 
   $pdo->exec('PRAGMA foreign_keys = ON');
+  seedAssistantFallbackAnswers($pdo);
 
   // =====================================================
   // 3. CREATE DATABASE TABLES

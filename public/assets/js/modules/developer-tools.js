@@ -1101,8 +1101,7 @@
                     event.ctrlKey &&
                     event.shiftKey &&
                     !event.altKey &&
-                    !event.metaKey &&
-                    !isEditableTarget(event.target)
+                    !event.metaKey
                 ) {
                     event.preventDefault();
                     openPalette();
