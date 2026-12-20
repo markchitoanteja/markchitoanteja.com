@@ -88,8 +88,38 @@ function markosBuilderWriteProduction(array $values): string
     if (file_put_contents($path, $contents, LOCK_EX) === false) {
         throw new RuntimeException('Unable to generate production configuration.');
     }
-    require $path;
+
+    $production = require $path;
+    markosBuilderAssertProductionMatchesEnv($values, $production);
+
     return $path;
+}
+
+function markosBuilderAssertProductionMatchesEnv(array $env, $production): void
+{
+    $missing = [];
+
+    if (!is_array($production)) {
+        throw new RuntimeException('Generated production configuration is invalid.');
+    }
+
+    foreach ($env as $key => $value) {
+        if (
+            !array_key_exists($key, $production) ||
+            !is_string($production[$key]) ||
+            $production[$key] !== (string) $value
+        ) {
+            $missing[] = (string) $key;
+        }
+    }
+
+    if ($missing) {
+        throw new RuntimeException(
+            'Generated production configuration does not match .env for: '
+            . implode(', ', $missing)
+            . '.'
+        );
+    }
 }
 
 function markosBuilderRun(): array
@@ -114,7 +144,7 @@ function markosBuilderRun(): array
         throw new RuntimeException('Invalid required configuration: EMAIL_ADDRESS');
     }
 
-    markosBuilderWriteProduction($env);
+    $productionPath = markosBuilderWriteProduction($env);
 
     $email = require PROJECT_ROOT . '/app/config/email.php';
     $ai = require PROJECT_ROOT . '/app/config/ai.php';
@@ -199,7 +229,14 @@ function markosBuilderRun(): array
     if ($zipCheck->open($zipPath) !== true) {
         throw new RuntimeException('Unable to verify ZIP package.');
     }
-    if ($zipCheck->locateName('.env') !== false || $zipCheck->locateName('app/config/production.php') === false) {
+    $productionContents = file_get_contents($productionPath);
+    $packagedProduction = $zipCheck->getFromName('app/config/production.php');
+    if (
+        $zipCheck->locateName('.env') !== false ||
+        $productionContents === false ||
+        $packagedProduction === false ||
+        $packagedProduction !== $productionContents
+    ) {
         $zipCheck->close();
         throw new RuntimeException('ZIP validation failed: environment or production configuration check.');
     }

@@ -82,16 +82,12 @@ function markosEnvironmentValue(string $key, ?string $default = null): ?string
         return (string) $production[$key];
     }
 
-    static $productionLoaded;
-    $productionLoaded = isset($productionLoaded) ? $productionLoaded : is_file(APP_ROOT . '/config/production.php');
-    if (!$productionLoaded) {
-        static $local;
-        if ($local === null) {
-            $local = markosParseEnvironmentFile(PROJECT_ROOT . '/.env');
-        }
-        if (array_key_exists($key, $local)) {
-            return (string) $local[$key];
-        }
+    static $local;
+    if ($local === null) {
+        $local = markosParseEnvironmentFile(PROJECT_ROOT . '/.env');
+    }
+    if (array_key_exists($key, $local)) {
+        return (string) $local[$key];
     }
 
     return $default;
