@@ -527,6 +527,11 @@ body.os-authenticated .terminal-main {
   transition: opacity .2s ease;
 }
 
+.access-footnote .markos-os {
+  color: inherit;
+  text-shadow: none;
+}
+
 .access-footnote.is-dimmed {
   opacity: .3;
 }

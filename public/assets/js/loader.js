@@ -17,6 +17,7 @@
     }
 
     const buildId = root.dataset.buildId || "";
+    const buildNumber = root.dataset.buildNumber || "";
     let assetVersions = {};
 
     try {
@@ -29,7 +30,10 @@
         const normalizedPath = String(path).replace(/^\/+/, "");
         const version = assetVersions[normalizedPath] || buildId;
 
-        return version ? "?v=" + encodeURIComponent(version) : "";
+        return version
+            ? "?v=" + encodeURIComponent(version) +
+                (buildNumber ? "&b=" + encodeURIComponent(buildNumber) : "")
+            : "";
     }
 
     function versionedScriptUrl(path) {

@@ -194,6 +194,10 @@
 
                     const href = link.getAttribute("href") || "";
 
+                    if (href.startsWith("#ask:")) {
+                        link.classList.add("ai-fallback-topic");
+                    }
+
                     // Only allow safe URL protocols.
                     const safeURL = /^(https?:|mailto:|\/|#)/i.test(href);
 
@@ -211,6 +215,12 @@
 
                     link.classList.add("ai-response-link");
 
+                });
+
+                fragment.querySelectorAll("ul").forEach(function (list) {
+                    if (list.querySelector(".ai-fallback-topic")) {
+                        list.classList.add("ai-fallback-topic-list");
+                    }
                 });
 
                 // -------------------------------------------------
@@ -379,6 +389,29 @@
                 }
             );
 
+            // Clickable topics in the offline fallback answer.
+            $(document).on(
+                "click",
+                "#pageContent #aiPlaygroundMessages a.ai-fallback-topic",
+                function (event) {
+                    event.preventDefault();
+
+                    const href = $(this).attr("href") || "";
+                    const encodedPrompt = href.slice("#ask:".length);
+                    const prompt = new URLSearchParams(
+                        "prompt=" + encodedPrompt
+                    ).get("prompt");
+
+                    if (!prompt) return;
+
+                    $("#aiPlaygroundInput")
+                        .val(prompt)
+                        .trigger("focus");
+
+                    $("#aiPlaygroundForm").trigger("submit");
+                }
+            );
+
 
 
             // =========================================================
@@ -507,6 +540,111 @@
                     // SCROLL MANAGEMENT
                     // -----------------------------------------------------
 
+                    let shouldFollowOutput = true;
+                    let previousTouchY = null;
+                    let previousPointerScrollTop = messageContainer.scrollTop;
+                    let pointerIsDown = false;
+
+                    function isNearBottom() {
+                        return (
+                            messageContainer.scrollHeight -
+                            messageContainer.scrollTop -
+                            messageContainer.clientHeight
+                        ) <= 16;
+                    }
+
+                    function resumeOutputFollowAtBottom() {
+                        requestAnimationFrame(function () {
+                            if (isNearBottom()) {
+                                shouldFollowOutput = true;
+                            }
+                        });
+                    }
+
+                    function handleUserWheel(event) {
+                        if (event.deltaY < 0) {
+                            shouldFollowOutput = false;
+                        } else if (event.deltaY > 0) {
+                            resumeOutputFollowAtBottom();
+                        }
+                    }
+
+                    function handleTouchStart(event) {
+                        previousTouchY = event.touches.length
+                            ? event.touches[0].clientY
+                            : null;
+                    }
+
+                    function handleTouchMove(event) {
+                        if (!event.touches.length || previousTouchY === null) return;
+
+                        const currentTouchY = event.touches[0].clientY;
+                        if (currentTouchY > previousTouchY) {
+                            shouldFollowOutput = false;
+                        } else if (currentTouchY < previousTouchY) {
+                            resumeOutputFollowAtBottom();
+                        }
+
+                        previousTouchY = currentTouchY;
+                    }
+
+                    function handleTouchEnd() {
+                        previousTouchY = null;
+                    }
+
+                    function handlePointerDown() {
+                        pointerIsDown = true;
+                        previousPointerScrollTop = messageContainer.scrollTop;
+                    }
+
+                    function handlePointerUp() {
+                        pointerIsDown = false;
+                    }
+
+                    function handlePointerScroll() {
+                        if (!pointerIsDown) return;
+
+                        const currentScrollTop = messageContainer.scrollTop;
+                        if (currentScrollTop < previousPointerScrollTop) {
+                            shouldFollowOutput = false;
+                        } else if (isNearBottom()) {
+                            shouldFollowOutput = true;
+                        }
+
+                        previousPointerScrollTop = currentScrollTop;
+                    }
+
+                    messageContainer.addEventListener(
+                        "wheel",
+                        handleUserWheel,
+                        { passive: true }
+                    );
+                    messageContainer.addEventListener(
+                        "touchstart",
+                        handleTouchStart,
+                        { passive: true }
+                    );
+                    messageContainer.addEventListener(
+                        "touchmove",
+                        handleTouchMove,
+                        { passive: true }
+                    );
+                    messageContainer.addEventListener(
+                        "touchend",
+                        handleTouchEnd,
+                        { passive: true }
+                    );
+                    messageContainer.addEventListener(
+                        "pointerdown",
+                        handlePointerDown
+                    );
+                    messageContainer.addEventListener(
+                        "scroll",
+                        handlePointerScroll,
+                        { passive: true }
+                    );
+                    window.addEventListener("pointerup", handlePointerUp);
+
                     function scrollToBottom(smooth = false) {
 
                         if (!messageContainer) return;
@@ -517,7 +655,9 @@
                         });
                     }
 
-                    function scrollAfterLayout(smooth = false) {
+                    function scrollAfterLayout(smooth = false, shouldFollow = true) {
+
+                        if (!shouldFollow) return;
 
                         requestAnimationFrame(function () {
                             scrollToBottom(smooth);
@@ -640,6 +780,8 @@
 
                     let finalText = "";
                     let responseSource = "ollama";
+                    const defaultOfflineFallbackPrefix =
+                        "I’m currently operating in offline fallback mode.";
 
                     let streamCompleted = false;
                     let streamError = false;
@@ -847,6 +989,9 @@
 
                         if (assistantMessage) return;
 
+                        const shouldFollow =
+                            shouldFollowOutput && isNearBottom();
+
                         assistantMessage = $(`
                             <div class="ai-message ai-message-assistant">
                                 <div class="ai-message-avatar">
@@ -868,7 +1013,7 @@
 
                         messages.append(assistantMessage);
 
-                        scrollAfterLayout(false);
+                        scrollAfterLayout(false, shouldFollow);
                     }
 
                     // -----------------------------------------------------
@@ -932,6 +1077,8 @@
 
                         if (!assistantMessage || !finalText) return;
 
+                        const shouldFollow =
+                            shouldFollowOutput && isNearBottom();
                         const bubble = assistantMessage.find(
                             ".ai-message-bubble"
                         );
@@ -948,7 +1095,9 @@
                         }
                         brandMarkosText(bubble);
 
-                        scrollToBottom(false);
+                        if (shouldFollow) {
+                            scrollToBottom(false);
+                        }
                     }
 
                     function scheduleRender() {
@@ -1007,7 +1156,7 @@
                     // -----------------------------------------------------
 
 
-                    function finishFinalMessage(source) {
+                    function finishFinalMessage(source, responseAlreadyRendered = false) {
 
                         if (!finalText || !assistantMessage) return;
 
@@ -1016,9 +1165,13 @@
                             status: source === "local_fallback" ? "FALLBACK" : "COMPLETED"
                         });
 
-                        // Flush the remaining streamed content.
-                        flushPendingRender();
+                        if (!responseAlreadyRendered) {
+                            // Flush the remaining streamed content.
+                            flushPendingRender();
+                        }
 
+                        const shouldFollow =
+                            shouldFollowOutput && isNearBottom();
                         const isFallback = source === "local_fallback";
 
                         const timestampElement = assistantMessage.find(
@@ -1044,7 +1197,10 @@
                         }
 
                         // Final formatting pass.
-                        if (typeof formatAIResponse === "function") {
+                        if (
+                            !responseAlreadyRendered &&
+                            typeof formatAIResponse === "function"
+                        ) {
 
                             const finalBubble = assistantMessage.find(
                                 ".ai-message-bubble"
@@ -1058,7 +1214,7 @@
                             assistantMessage.addClass("ai-local-response");
                         }
 
-                        scrollAfterLayout(false);
+                        scrollAfterLayout(false, shouldFollow);
 
                         // Re-enable controls ONLY after final rendering.
                         input.prop("disabled", false);
@@ -1101,9 +1257,11 @@
                             .find(".ai-message-bubble")
                             .text(errorMessage);
 
+                        const shouldFollow =
+                            shouldFollowOutput && isNearBottom();
                         messages.append(errorElement);
 
-                        scrollAfterLayout(false);
+                        scrollAfterLayout(false, shouldFollow);
                     }
 
                     // -----------------------------------------------------
@@ -1111,7 +1269,7 @@
                     // Groq + local fallback
                     // -----------------------------------------------------
 
-                    function handleJsonResponse(response) {
+                    async function handleJsonResponse(response) {
 
                         if (
                             !response ||
@@ -1150,10 +1308,39 @@
                             });
                         }
 
-                        finalText = String(response.reply);
+                        const responseText = String(response.reply);
+                        const isDefaultOfflineFallback =
+                            response.default_fallback === true ||
+                            responseText.startsWith(defaultOfflineFallbackPrefix);
 
-                        removeTypingIndicator();
-                        createFinalMessage();
+                        if (isDefaultOfflineFallback) {
+                            finalText = responseText;
+                            removeTypingIndicator();
+                            createFinalMessage();
+                            renderAssistantText();
+                            finishFinalMessage(responseSource, true);
+                            return;
+                        }
+
+                        const words = responseText.match(/\S+\s*/g) || [];
+
+                        if (!words.length) {
+                            finalText = responseText;
+                            removeTypingIndicator();
+                            createFinalMessage();
+                            finishFinalMessage(responseSource);
+                            return;
+                        }
+
+                        for (let index = 0; index < words.length; index++) {
+                            appendFinalContent(words[index]);
+
+                            if (index < words.length - 1) {
+                                await new Promise(function (resolve) {
+                                    window.setTimeout(resolve, 55);
+                                });
+                            }
+                        }
 
                         finishFinalMessage(responseSource);
                     }
@@ -1290,7 +1477,7 @@
 
                             const json = await response.json();
 
-                            handleJsonResponse(json);
+                            await handleJsonResponse(json);
 
                         } else {
 
@@ -1381,8 +1568,31 @@
 
                         button.prop("disabled", false);
                         setAIPromptButtonsDisabled(false);
-
-                        scrollAfterLayout(false);
+                        messageContainer.removeEventListener(
+                            "wheel",
+                            handleUserWheel
+                        );
+                        messageContainer.removeEventListener(
+                            "touchstart",
+                            handleTouchStart
+                        );
+                        messageContainer.removeEventListener(
+                            "touchmove",
+                            handleTouchMove
+                        );
+                        messageContainer.removeEventListener(
+                            "touchend",
+                            handleTouchEnd
+                        );
+                        messageContainer.removeEventListener(
+                            "pointerdown",
+                            handlePointerDown
+                        );
+                        messageContainer.removeEventListener(
+                            "scroll",
+                            handlePointerScroll
+                        );
+                        window.removeEventListener("pointerup", handlePointerUp);
                     }
                 }
             );

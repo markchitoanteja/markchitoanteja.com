@@ -45,7 +45,7 @@ $pageUrl = $baseUrl;
             const stylesheetPreload = document.createElement("link");
             stylesheetPreload.rel = "preload";
             stylesheetPreload.as = "style";
-            stylesheetPreload.href = "<?= e($baseUrl) ?>assets/css/style-bundle.php?v=<?= e($assetVersions['assets/css/style.css']) ?>";
+            stylesheetPreload.href = "<?= e($baseUrl) ?>assets/css/style-bundle.php?v=<?= e($assetVersions['assets/css/style.css']) ?>&b=<?= e((string) BUILD_NUMBER) ?>";
             document.head.appendChild(stylesheetPreload);
         }
     </script>
@@ -107,14 +107,15 @@ $pageUrl = $baseUrl;
     <div
         id="root"
         data-app-version="<?= e(APP_VERSION) ?>"
+        data-build-number="<?= e((string) BUILD_NUMBER) ?>"
         data-build-id="<?= e(BUILD_ID) ?>"
         data-deployment-builder-url="<?= e(rtrim(BASE_URL, '/') . '/deployment-builder') ?>"
         data-asset-versions="<?= e($assetVersionsJson) ?>"
         data-audio-version="<?= e($audioVersion) ?>"
     ></div>
 
-    <script src="<?= e($baseUrl) ?>assets/js/markos-branding.js" defer></script>
-    <script src="<?= e($baseUrl) ?>assets/js/serve.php?path=assets%2Fjs%2Floader.js&amp;v=<?= e($assetVersions['assets/js/loader.js']) ?>" fetchpriority="high" defer></script>
+    <script src="<?= e($baseUrl) ?>assets/js/markos-branding.js?v=<?= e($assetVersions['assets/js/markos-branding.js']) ?>&amp;b=<?= e((string) BUILD_NUMBER) ?>" defer></script>
+    <script src="<?= e($baseUrl) ?>assets/js/serve.php?path=assets%2Fjs%2Floader.js&amp;v=<?= e($assetVersions['assets/js/loader.js']) ?>&amp;b=<?= e((string) BUILD_NUMBER) ?>" fetchpriority="high" defer></script>
 </body>
 
 </html>

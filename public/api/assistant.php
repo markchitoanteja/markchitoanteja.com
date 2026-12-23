@@ -315,13 +315,15 @@ function logFallback(
 
 function localFallbackAnswer(
     string $message,
-    string $reference = ''
+    string $reference = '',
+    bool &$isDefaultFallback = false
 ): string {
 
+    $isDefaultFallback = false;
     $question = normalizeText($message);
 
     $faqStatement = db()->query("
-        SELECT keywords_json, answer
+        SELECT answer_key, keywords_json, answer
         FROM assistant_fallback_answers
         ORDER BY sort_order ASC, answer_key ASC
     ");
@@ -340,6 +342,7 @@ function localFallbackAnswer(
         }
 
         $faq[] = [
+            'key' => (string) $row['answer_key'],
             'keywords' => $keywords,
             'answer' => (string) $row['answer']
         ];
@@ -486,7 +489,48 @@ function localFallbackAnswer(
         }
     }
 
-    return 'I’m currently operating in offline fallback mode, so I cannot generate a full AI response. I can still answer questions about Mark’s background, technical skills, projects, GitHub portfolio, and Kuya Mark Wi-Fi services. Please try asking about one of those topics.';
+    $topicPrompts = [
+        'Profile and background' => ['profile', 'Who is Mark Chito Anteja?'],
+        'Location' => ['location', 'Where is Mark located?'],
+        'Education and qualifications' => ['education', 'What did Mark study?'],
+        'Awards and civil service' => ['awards', 'What awards did Mark receive?'],
+        'Civil service eligibility' => ['civil-service', 'What is Mark’s civil service eligibility?'],
+        'Skills and technologies' => ['technical-skills', 'What technologies does Mark know?'],
+        'Professional experience' => ['professional-experience', 'What is Mark’s professional experience?'],
+        'Freelance experience' => ['freelance-experience', 'What freelance work has Mark done?'],
+        'Projects overview' => ['project-catalog', 'What projects has Mark worked on?'],
+        'MARKOS portfolio' => ['markos-ai', 'What is MARKOS?'],
+        'Smart Study and Smart Reviewer' => ['smart-reviewer', 'Is Smart Reviewer the same as Smart Study?'],
+        'Barangay Cansangaya system' => ['barangay-cansangaya', 'What is BCHIS?'],
+        'MarkLM and AI projects' => ['marklm', 'What is MarkLM?'],
+        'Databases and programming' => ['databases', 'What databases has Mark used?'],
+        'Networking and IT infrastructure' => ['networking', 'What networking experience does Mark have?'],
+        'GitHub and public links' => ['github', 'Where can I find Mark’s GitHub?'],
+        'Project status' => ['project-status', 'What is the project status?'],
+        'Kuya Mark Wi-Fi services' => ['business-services', 'What services does Kuya Mark Wi-Fi offer?'],
+        'Internet installation and coverage' => ['internet-installation', 'Can you install internet in Oras?'],
+        'Plans, pricing, and billing' => ['plans-pricing', 'What internet plans and prices are listed?'],
+        'Internet billing terms' => ['installation-billing', 'How does internet billing work?'],
+        'Support hours' => ['support-hours', 'What are Kuya Mark Wi-Fi’s support hours?'],
+        'Contact details' => ['business-contact', 'How do I contact Kuya Mark Wi-Fi?'],
+        'Business terms and policies' => ['business-policies', 'What are the terms and conditions?']
+    ];
+    $availableTopics = [];
+    foreach ($faq as $item) {
+        $availableTopics[$item['key']] = true;
+    }
+
+    $suggestions = [];
+    foreach ($topicPrompts as $label => [$answerKey, $prompt]) {
+        if (isset($availableTopics[$answerKey])) {
+            $suggestions[] = '- [' . $label . '](#ask:' . rawurlencode($prompt) . ')';
+        }
+    }
+
+    $isDefaultFallback = true;
+
+    return 'I’m currently operating in offline fallback mode, so I cannot generate a full AI response. I can still answer questions using my local knowledge. Choose a topic or sample question below, or type your own question.' .
+        "\n\n" . implode("\n", $suggestions);
 }
 
 /*
@@ -503,7 +547,9 @@ function sendFallback(
     string $provider = ''
 ): void {
 
-    $answer = localFallbackAnswer($message, $reference);
+    $isDefaultFallback = false;
+    $answer = localFallbackAnswer($message, $reference, $isDefaultFallback);
+
     saveAssistantConversation(
         db(),
         $message,
@@ -527,6 +573,7 @@ function sendFallback(
         'success' => true,
         'reply' => $answer,
         'source' => 'local_fallback',
+        'default_fallback' => $isDefaultFallback,
         'telemetry' => [
             'provider' => 'LOCAL KNOWLEDGE',
             'model' => 'No model inference',

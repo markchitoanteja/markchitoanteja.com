@@ -371,7 +371,10 @@
   max-height: 480px;
   padding: 28px;
   overflow-y: auto;
-  scroll-behavior: smooth;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   background:
     radial-gradient(ellipse at 50% 0%,
       rgba(14, 165, 233, .035),
@@ -554,6 +557,40 @@
   text-decoration: underline;
 }
 
+.ai-message-formatted ul.ai-fallback-topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-message-formatted ul.ai-fallback-topic-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.ai-message-formatted .ai-fallback-topic {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid rgba(56, 189, 248, .28);
+  border-radius: 999px;
+  color: #bae6fd;
+  background: rgba(14, 165, 233, .08);
+  font-size: .92em;
+  text-decoration: none;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+
+.ai-message-formatted .ai-fallback-topic:hover,
+.ai-message-formatted .ai-fallback-topic:focus-visible {
+  border-color: rgba(56, 189, 248, .65);
+  color: #f0f9ff;
+  background: rgba(14, 165, 233, .18);
+}
+
 .ai-message-formatted hr {
   margin: 18px 0;
   border: 0;
@@ -678,12 +715,18 @@
 }
 
 .ai-prompt-list {
+  min-width: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 0 10px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .ai-prompt-list button {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -694,6 +737,7 @@
   background: rgba(14, 165, 233, .035);
   font-family: inherit;
   font-size: 10px;
+  white-space: nowrap;
   cursor: pointer;
   transition: .2s ease;
 }
@@ -1035,9 +1079,6 @@
     padding: 18px 14px;
   }
 
-  .ai-prompt-list button {
-    flex: 1 1 auto;
-  }
 }
 
 /* =========================================================
@@ -1136,7 +1177,6 @@
   }
 
   .ai-prompt-list button {
-    flex: 1 1 calc(50% - 8px);
     justify-content: center;
     font-size: 9px;
   }

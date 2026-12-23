@@ -182,24 +182,54 @@
 
                 <div class="ai-prompt-list">
 
-                    <button type="button" data-ai-prompt="Tell me about Mark.">
+                    <button type="button" data-ai-prompt="Tell me about Mark Chito Anteja.">
                         <i class="fa-solid fa-user"></i>
                         About Mark
                     </button>
 
-                    <button type="button" data-ai-prompt="What are his technical skills?">
-                        <i class="fa-solid fa-code"></i>
-                        Technical Skills
-                    </button>
-
-                    <button type="button" data-ai-prompt="What projects has he developed?">
-                        <i class="fa-solid fa-folder-open"></i>
-                        Projects
-                    </button>
-
-                    <button type="button" data-ai-prompt="What is his educational background?">
+                    <button type="button" data-ai-prompt="What did Mark study and what qualifications are documented?">
                         <i class="fa-solid fa-graduation-cap"></i>
-                        Education
+                        Education & Qualifications
+                    </button>
+
+                    <button type="button" data-ai-prompt="What technical skills and tools does Mark use?">
+                        <i class="fa-solid fa-code"></i>
+                        Skills & Tools
+                    </button>
+
+                    <button type="button" data-ai-prompt="What is Mark’s professional experience?">
+                        <i class="fa-solid fa-briefcase"></i>
+                        Professional Experience
+                    </button>
+
+                    <button type="button" data-ai-prompt="What projects has Mark worked on?">
+                        <i class="fa-solid fa-folder-open"></i>
+                        Software Projects
+                    </button>
+
+                    <button type="button" data-ai-prompt="What AI projects has Mark worked on?">
+                        <i class="fa-solid fa-brain"></i>
+                        AI Projects
+                    </button>
+
+                    <button type="button" data-ai-prompt="What services does Kuya Mark Wifi offer?">
+                        <i class="fa-solid fa-wifi"></i>
+                        Kuya Mark Wi-Fi Services
+                    </button>
+
+                    <button type="button" data-ai-prompt="Can you install internet in Oras?">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Coverage & Installation
+                    </button>
+
+                    <button type="button" data-ai-prompt="What internet plans and prices are listed?">
+                        <i class="fa-solid fa-tags"></i>
+                        Plans & Pricing
+                    </button>
+
+                    <button type="button" data-ai-prompt="How do I contact Kuya Mark Wifi?">
+                        <i class="fa-solid fa-envelope"></i>
+                        Contact
                     </button>
 
                 </div>
