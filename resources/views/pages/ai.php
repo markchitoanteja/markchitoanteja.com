@@ -21,7 +21,7 @@
 
         <div class="ai-system-status">
             <span class="ai-status-light"></span>
-            <span>DEMO ENVIRONMENT</span>
+            <span>PORTFOLIO ASSISTANT</span>
         </div>
     </header>
 
@@ -40,8 +40,9 @@
                 <span class="ai-profile-label">AI PERSONALITY</span>
                 <h2>MARK<span class="ai-brand-os">OS</span> AI</h2>
                 <p>
-                    A portfolio assistant designed to answer questions
-                    about Mark's background, skills, and projects.
+                    An assistant integrated into Mark's portfolio that
+                    answers questions using documented profile, skill,
+                    and project information.
                 </p>
 
                 <div class="ai-profile-divider"></div>
@@ -150,9 +151,10 @@
                     <h2>How can I help you today?</h2>
 
                     <p>
-                        I'm <strong>MARKOS AI</strong>, your personal portfolio
-                        assistant. Explore my knowledge about Mark's background,
-                        technical expertise, education, and development projects.
+                        I'm <strong>MARKOS AI</strong>, the assistant integrated
+                        into Mark's portfolio. Ask about documented background,
+                        education, technical work, and projects. I will identify
+                        details that require verification instead of guessing.
                     </p>
 
                     <div class="ai-welcome-divider">
@@ -259,7 +261,7 @@
                     MARKOS PERSONAL ASSISTANT
                 </span>
 
-                <span>POWERED BY LOCAL DEMO KNOWLEDGE</span>
+                <span>DOCUMENTED PROFILE KNOWLEDGE</span>
             </footer>
 
         </main>

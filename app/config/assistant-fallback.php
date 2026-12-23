@@ -26,7 +26,7 @@ return [
             'who are you',
             'about you'
         ],
-        'answer' => 'Mark Chito Anteja (also recorded as Mark Chito R. Anteja) is an IT professional and developer interested in web development, software engineering, database systems, artificial intelligence, networking, and practical technology solutions. His documented activities include personal software projects, business applications, freelance development, and IT services. His public location is Dao, Oras, Eastern Samar, Philippines.'
+        'answer' => 'Mark Chito Anteja is an IT professional and developer interested in web development, software engineering, database systems, artificial intelligence, networking, and practical technology solutions. His documented work includes personal software projects and IT services. His public location is Dao, Oras, Eastern Samar, Philippines.'
     ],
     'location' => [
         'keywords' => [
@@ -87,7 +87,7 @@ return [
             'mark certifications',
             'professional certifications'
         ],
-        'answer' => 'The reference lists Programmer of the Year, Best OJT Employee of the Year, Best Website Designer, and Best System Developer as documented awards. The awards are marked for certificate verification; confirm the official records before formal publication. No specific professional certification is documented.'
+        'answer' => 'Awards and professional certifications are not listed in the public profile.'
     ],
     'civil-service' => [
         'keywords' => [
@@ -106,7 +106,7 @@ return [
             '82.30',
             'august 2023 exam'
         ],
-        'answer' => 'The reference records that Mark passed the Civil Service Commission Career Service Examination (CSE-PPT), Professional Level, in August 2023, with an 82.30% rating. It is marked for verification against the official result or certificate before formal publication.'
+        'answer' => 'Civil Service Examination results are not listed in the public profile. Refer to the official Civil Service Commission record for verified details.'
     ],
     'technical-skills' => [
         'keywords' => [
@@ -156,7 +156,7 @@ return [
             'mark strengths',
             'professional strengths'
         ],
-        'answer' => 'The reference describes Mark’s skill levels as qualitative estimates based on available project history, not formal test results. It identifies strong working proficiency in PHP, frontend web technologies, and relational database integration; intermediate working proficiency in Python, Flask, APIs, and application workflows; and developing-to-intermediate experience in local LLM and retrieval-based AI. Do not treat these estimates as certifications, years of experience, or proof of expert or senior-level status.'
+        'answer' => 'Specific proficiency ratings are not published. The public profile lists technologies and areas of hands-on work without assigning measured skill levels.'
     ],
     'web-development' => [
         'keywords' => [
@@ -261,7 +261,7 @@ return [
             'robotics projects',
             'work in cavite'
         ],
-        'answer' => 'The reference records project-based Full-Stack Developer work with ERovoutika Electronics Robotics Automation in Cavite from late 2021 to 2022. Responsibilities included frontend and backend web development, robotics-related projects, websites, student capstone projects, testing, debugging, and troubleshooting. Employment dates, arrangement, and individual contributions should be checked against records; not every organizational project should be described as solely developed by Mark.'
+        'answer' => 'Detailed employment history is not listed in the public profile.'
     ],
     'freelance-experience' => [
         'keywords' => [
@@ -280,7 +280,7 @@ return [
             'freelance payment',
             'client work'
         ],
-        'answer' => 'The reference describes freelance and project-based development for students, academic groups, and individual clients, including websites, web applications, information systems, and educational software. Payment arrangements, dates, client disclosure permission, and Mark’s specific contributions are not confirmed for every engagement. Academic, collaborative, personal, and paid freelance work should be distinguished.'
+        'answer' => 'Specific freelance engagements are not listed in the public profile.'
     ],
     'working-style' => [
         'keywords' => [
@@ -319,7 +319,7 @@ return [
             'markchitoanteja.com',
             'markos source code'
         ],
-        'answer' => 'MARKOS is Mark’s terminal-inspired personal portfolio website. Documented features include terminal-style navigation, custom commands, a virtual filesystem, dynamic/AJAX page loading, visual effects, portfolio sections, and an integrated AI assistant. The project uses PHP, JavaScript, jQuery, HTML, CSS, Bootstrap, AJAX, and SQLite. Repository: https://github.com/markchitoanteja/markchitoanteja.com. Its current production features and status should be verified before making stronger claims.'
+        'answer' => 'MARKOS is Mark’s terminal-inspired personal portfolio website. It includes terminal-style navigation, custom commands, dynamic/AJAX page loading, portfolio sections, and an integrated AI assistant. The project uses PHP, JavaScript, jQuery, HTML, CSS, Bootstrap, AJAX, and SQLite. Repository: https://github.com/markchitoanteja/markchitoanteja.com.'
     ],
     'smart-study' => [
         'keywords' => [
@@ -356,7 +356,7 @@ return [
             'relationship smart reviewer smart study',
             'review application project'
         ],
-        'answer' => 'Smart Reviewer is documented as a student-commissioned educational/review application associated with Grade 11 students at Dolores National High School. Its exact features, dates, payment arrangement, and Mark’s contribution require verification. The reference explicitly says its relationship to the later Smart Study App is not established, so they should be treated as separate projects unless confirmed.'
+        'answer' => 'Smart Reviewer is not listed in the public portfolio. The public profile does not state whether it is related to the Smart Study App.'
     ],
     'barangay-cansangaya' => [
         'keywords' => [
@@ -376,7 +376,7 @@ return [
             'barangay project repository',
             'what is bchis'
         ],
-        'answer' => 'The Barangay Cansangaya Household Information System (BCHIS) is a web-based household and resident information-management project associated with Barangay Cansangaya, Can-Avid, Eastern Samar. Documented functions include household/resident records, dashboard statistics, search/filtering, login, and database storage. Technologies described include PHP, MySQL/MariaDB, JavaScript, jQuery, Bootstrap, AJAX, XAMPP, and PDO. Completion, deployment, personal contribution, and client arrangement require verification.'
+        'answer' => 'The Barangay Cansangaya Household Information System is not listed in the current public portfolio.'
     ],
     'marklm' => [
         'keywords' => [
@@ -413,7 +413,7 @@ return [
             'dental project repository',
             'what is the can-avid dental project'
         ],
-        'answer' => 'The Can-Avid Dental Center project is documented as a student-commissioned Dental Center Management System. README-described functionality includes a public website, client portal, appointment management, administration dashboard, billing, and QR-enabled receipts. The README-described stack includes PHP 8.2, CodeIgniter 4, MySQL/MariaDB, AdminLTE, Bootstrap, jQuery, DataTables, and Composer. Payment arrangement, personal contribution, and permission to disclose client/student details require confirmation. Repository: https://github.com/markchitoanteja/Can-Avid-Dental-Center.'
+        'answer' => 'The Can-Avid Dental Center project is not listed in the current public portfolio.'
     ],
     'coffee-shop-system' => [
         'keywords' => [
@@ -429,7 +429,7 @@ return [
             'coffee shop repository',
             'what is the coffee shop system'
         ],
-        'answer' => 'The Coffee Shop System is documented as a student-commissioned management application. README-described functionality includes customer registration and login, a shopping cart, order placement, and administrator order approval/rejection. PHP and MariaDB/MySQL are described as its stack, but the exact implementation should be checked. Payment arrangement, Mark’s individual contribution, and disclosure permission require confirmation. Repository: https://github.com/markchitoanteja/Coffee-Shop-System.'
+        'answer' => 'The Coffee Shop System is not listed in the current public portfolio.'
     ],
     'samar-online-radio' => [
         'keywords' => [
@@ -441,7 +441,7 @@ return [
             'radio streaming project',
             'what is samar online radio'
         ],
-        'answer' => 'Samar Online Radio is documented as a client-commissioned online radio/website project associated with an unnamed client from Can-Avid, Eastern Samar. Its streaming, administration, and website features, payment arrangement, and Mark’s specific contribution require verification. Obtain client approval before revealing identity or confidential project details. Repository: https://github.com/markchitoanteja/Samar-Online-Radio.'
+        'answer' => 'Samar Online Radio is not listed in the current public portfolio.'
     ],
     'github' => [
         'keywords' => [
@@ -483,7 +483,7 @@ return [
             'what systems did mark develop',
             'mark project list'
         ],
-        'answer' => 'Documented examples include MARKOS (personal portfolio and AI assistant), Smart Study App, Smart Reviewer, Barangay Cansangaya Household Information System, MarkLM, Can-Avid Dental Center, Coffee Shop System, and Samar Online Radio. Other repository candidates include Programmers Hub, Jian Pharmacy Management System, MyPHP Framework, and Grade Monitoring System. Some may be academic, collaborative, experimental, or client-commissioned; confirm Mark’s contribution, project relationship, features, and current status before treating them as completed or solely authored work.'
+        'answer' => 'The public portfolio currently features MARKOS, MarkLM, and the Smart Study App. MARKOS is a personal portfolio and assistant; MarkLM is an experimental customer-support assistant; the Smart Study App is an educational application under development.'
     ],
     'project-status' => [
         'keywords' => [
@@ -503,7 +503,7 @@ return [
             'production ready',
             'is this project deployed'
         ],
-        'answer' => 'The reference records MARKOS as in active development, the Smart Study App as under development/experimentation, and MarkLM as experimental and evolving. BCHIS is documented as a software project, but its completion, deployment, and contribution require verification. Current status can change; do not assume a project is complete, deployed, or production-ready without checking its repository or demo.'
+        'answer' => 'The public portfolio identifies MarkLM as experimental and the Smart Study App as under development. MARKOS is the personal portfolio website.'
     ],
     'portfolio-priorities' => [
         'keywords' => [
@@ -518,7 +518,7 @@ return [
             'portfolio selection',
             'projects to showcase'
         ],
-        'answer' => 'The reference’s suggested portfolio order is MARKOS, MarkLM, Barangay Cansangaya Household Information System, Can-Avid Dental Center, and Smart Study App. This is a recommendation based on technical breadth, not a measured ranking of software quality. Verify project status, ownership, contributions, technologies, and permission before publication.'
+        'answer' => 'The public portfolio features MARKOS, MarkLM, and the Smart Study App. These entries are presented as projects and experiments, not as a ranking of software quality.'
     ],
     'kuya-mark-wifi' => [
         'keywords' => [
@@ -605,7 +605,7 @@ return [
             'installation fee price',
             'internet subscription fee'
         ],
-        'answer' => 'The reference records website-listed plans of up to 25 Mbps for ₱799/month and up to 50 Mbps for ₱1,199/month, with a recorded one-time installation fee of ₱1,500. The website price check is dated 2026-12-23, but direct owner reconfirmation is pending. Treat these as unconfirmed recorded prices, not a binding current quote; verify current plans, coverage, and fees with Kuya Mark Wi-Fi before ordering.'
+        'answer' => 'Current plans and prices are not listed in the public profile. Contact Kuya Mark Wi-Fi directly for current options and a quote.'
     ],
     'coverage' => [
         'keywords' => [
@@ -645,7 +645,7 @@ return [
             'installment fee',
             'official installation date'
         ],
-        'answer' => 'The reference records a ₱1,500 one-time installation fee for a new connection and one complimentary month of internet separate from that fee. Regular monthly billing is recorded as beginning one month after the official installation date, with the date and schedule provided after successful installation. These terms need current business confirmation before a customer relies on them.'
+        'answer' => 'Installation fees and billing terms are not listed in the public profile. Contact Kuya Mark Wi-Fi directly for current terms.'
     ],
     'included-plan-features' => [
         'keywords' => [
@@ -662,7 +662,7 @@ return [
             'wifi plan inclusions',
             'equipment included'
         ],
-        'answer' => 'The reviewed website is recorded as advertising a dual-band 2.4/5 GHz router, up to 3 hours of UPS backup, professional installation, and technical support with the internet plans. The current availability and exact inclusions should be reconfirmed with Kuya Mark Wi-Fi.'
+        'answer' => 'Plan inclusions are not listed in the public profile. Contact Kuya Mark Wi-Fi for current equipment and service details.'
     ],
     'support-hours' => [
         'keywords' => [
@@ -679,7 +679,7 @@ return [
             'field service appointment',
             'support availability'
         ],
-        'answer' => 'The reference records customer service and technical-support availability as 7:00 AM–10:00 PM, Monday to Sunday. Installation and field service are by appointment and subject to availability. Do not assume 24/7 support; confirm current hours and scheduling directly.'
+        'answer' => 'Support hours are not listed in the public profile. Contact Kuya Mark Wi-Fi to confirm current availability.'
     ],
     'business-contact' => [
         'keywords' => [
@@ -858,7 +858,7 @@ return [
             'internet service limitations',
             'customer agreement'
         ],
-        'answer' => 'The reference labels Kuya Mark Wi-Fi’s customer terms as a policy draft requiring owner confirmation and legal review. Warranty exclusions, late-payment consequences, cancellation charges, refunds, accepted payment methods, and a stated three-month minimum period should not be presented as final adopted terms. Ask the business for the current written terms before subscribing; applicable law takes precedence.'
+        'answer' => 'Customer terms are not listed in the public profile. Request the current written terms from Kuya Mark Wi-Fi before subscribing.'
     ],
     'business-network-operations' => [
         'keywords' => [
@@ -891,7 +891,7 @@ return [
             'software developer and it professional',
             'professional positioning'
         ],
-        'answer' => 'The reference recommends describing Mark as a practical, project-oriented Full-Stack Web Developer with PHP and Python experience, database systems, AI application integration, and IT/network solutions. This is recommended positioning, not a formal seniority, certification, or independently measured competency claim.'
+        'answer' => 'Mark’s public profile describes his interests and work in web development, database systems, AI application experiments, networking, and practical IT solutions. It does not publish seniority or proficiency ratings.'
     ],
     'assistant-identity' => [
         'keywords' => [

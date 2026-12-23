@@ -4,6 +4,8 @@ $pdo = db();
 $projects = $pdo->query(
     'SELECT * FROM projects WHERE is_published = 1 ORDER BY sort_order, id'
 )->fetchAll(PDO::FETCH_ASSOC);
+$publishedProjectCount = count($projects);
+
 $projectImagesById = [];
 $projectImageRows = $pdo->query("
     SELECT project_id, image_path, is_main, sort_order
@@ -98,83 +100,6 @@ function projectImageLocalFile(?string $image): ?string
         . str_replace('/', DIRECTORY_SEPARATOR, $image);
 }
 
-/*
-|--------------------------------------------------------------------------
-| PROJECT DETAILS
-|--------------------------------------------------------------------------
-*/
-
-$projectDetails = [
-
-    'Grade Monitoring System' => [
-        'summary' => 'A grade management platform developed for Can-Avid National High School, designed to organize and monitor students’ academic grade records.',
-        'features' => [
-            'Academic grade record management',
-            'Student grade monitoring',
-            'Organized academic information',
-            'School-oriented information management'
-        ],
-        'architecture' => 'A school-oriented grade management system. The technology stack is displayed in the project record.',
-        'status' => 'PORTFOLIO PROJECT'
-    ],
-
-    'MarkLM' => [
-        'summary' => 'An experimental company-specific AI customer support assistant designed to answer questions using Kuya Mark Wi-Fi business information.',
-        'features' => [
-            'Company-specific question answering',
-            'Knowledge-base retrieval',
-            'Context-aware response generation',
-            'Local language-model integration',
-            'Fallback handling for unsupported information'
-        ],
-        'architecture' => 'Python, Flask, retrieval components, knowledge-base processing, Ollama, and Qwen language models.',
-        'status' => 'EXPERIMENTAL'
-    ],
-
-    'Kuya Mark Wi-Fi' => [
-        'summary' => 'A Wi-Fi and IT services operation focused on providing connectivity solutions, networking installation, and technical support.',
-        'features' => [
-            'Home and business internet installation',
-            'Piso Wi-Fi installation and deployment',
-            'Router, network, and cable configuration',
-            'Computer and laptop repair and maintenance',
-            'Printer setup and troubleshooting',
-            'Technical support and consulting'
-        ],
-        'architecture' => 'Practical IT operations involving internet connectivity, networking equipment, router configuration, infrastructure maintenance, and customer technical support.',
-        'status' => 'ONGOING OPERATIONS'
-    ],
-
-    'Barangay Information System' => [
-        'summary' => 'A web-based household and resident information management system designed to organize community records and support administrative workflows.',
-        'features' => [
-            'Household and resident information management',
-            'Structured database records',
-            'Administrative dashboard',
-            'Search and filtering functionality',
-            'Role-based access structure'
-        ],
-        'architecture' => 'PHP, MySQL/MariaDB, PDO, JavaScript, jQuery, AJAX, and Bootstrap.',
-        'status' => 'UNDER DEVELOPMENT'
-    ],
-
-    'MARKOS' => [
-        'summary' => 'A terminal-inspired personal portfolio that combines a simulated command-line environment, interactive navigation, and an AI-powered assistant.',
-        'features' => [
-            'Interactive terminal interface',
-            'Custom command interpreter',
-            'Virtual filesystem simulation',
-            'AJAX-powered portfolio navigation',
-            'Animated initialization sequence',
-            'AI assistant integration',
-            'Dynamic content and database management'
-        ],
-        'architecture' => 'PHP, JavaScript, jQuery, Bootstrap, CSS, SQLite, AJAX, and external AI API integration.',
-        'status' => 'ACTIVE PROJECT'
-    ]
-
-];
-
 ?>
 
 <?php
@@ -194,29 +119,26 @@ portfolioHeader(
         <h2>Ideas translated into practical work.</h2>
 
         <p>
-            This archive showcases selected applications, independent
-            development projects, AI experiments, and practical IT work.
-            Each entry represents a problem or idea explored through
-            implementation, experimentation, and continuous improvement.
+            This archive presents selected software projects, experiments,
+            and practical technology work documented in the portfolio
+            reference. Entries can include personal, academic, collaborative,
+            and client-associated work.
         </p>
 
         <p>
-            Some projects are actively maintained, while others remain
-            experimental or under development. I use these projects to
-            strengthen my technical skills and explore practical applications
-            of software and information technology.
+            Each project highlights its objectives, development process, and current progress, from completed applications to ongoing experiments.
         </p>
 
         <div class="project-archive-meta">
 
             <span>
                 <i class="fa-solid fa-layer-group"></i>
-                <?= count($projects) ?> published entries
+                <?= $publishedProjectCount ?> published entries
             </span>
 
             <span>
                 <i class="fa-solid fa-code-branch"></i>
-                Development & practical work
+                Projects, experiments & documented work
             </span>
 
             <span>
@@ -383,12 +305,9 @@ portfolioSectionTitle(
                 throw new RuntimeException('Unable to encode project image gallery.');
             }
 
-            $details = $projectDetails[$project['title']] ?? [
-                'summary' => $project['description'],
-                'features' => [],
-                'architecture' => $project['technologies'],
-                'status' => 'PORTFOLIO ENTRY'
-            ];
+            $highlights = array_values(array_filter(
+                array_map('trim', explode('|', (string) ($project['highlights'] ?? '')))
+            ));
 
             $entryNumber = str_pad(
                 (string) ($index + 1),
@@ -509,7 +428,7 @@ portfolioSectionTitle(
 
                         <span class="project-status-indicator"></span>
 
-                        <?= e($details['status']) ?>
+                        <?= e($project['status'] ?? 'PORTFOLIO ENTRY') ?>
 
                     </div>
 
@@ -535,13 +454,13 @@ portfolioSectionTitle(
 
                         <span class="section-index">PROJECT OVERVIEW</span>
 
-                        <p><?= e($details['summary']) ?></p>
+                        <p><?= e($project['description']) ?></p>
 
                     </div>
 
                     <!-- PROJECT FEATURES -->
 
-                    <?php if (!empty($details['features'])): ?>
+                    <?php if ($highlights): ?>
 
                         <div class="project-detail-block">
 
@@ -551,7 +470,7 @@ portfolioSectionTitle(
 
                             <ul class="project-feature-list">
 
-                                <?php foreach ($details['features'] as $feature): ?>
+                                <?php foreach ($highlights as $feature): ?>
 
                                     <li>
                                         <i class="fa-solid fa-check"></i>
@@ -574,9 +493,23 @@ portfolioSectionTitle(
                             IMPLEMENTATION CONTEXT
                         </span>
 
-                        <p><?= e($details['architecture']) ?></p>
+                        <p><?= e($project['implementation'] ?? $project['technologies']) ?></p>
 
                     </div>
+
+                    <?php if (!empty($project['contribution'])): ?>
+
+                        <div class="project-detail-block">
+
+                            <span class="section-index">
+                                CONTRIBUTION & DISCLOSURE CONTEXT
+                            </span>
+
+                            <p><?= e($project['contribution']) ?></p>
+
+                        </div>
+
+                    <?php endif; ?>
 
                     <!-- PROJECT LINKS -->
 

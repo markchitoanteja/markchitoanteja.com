@@ -89,7 +89,7 @@ if (($_GET['view'] ?? '') === 'mobile') {
 
         <div class="access-kicker" id="accessKicker">PERSONAL COMPUTING ENVIRONMENT</div>
         <h1 class="access-wordmark">MARK<span>OS</span></h1>
-        <p class="access-description" id="accessDescription">A personal portfolio showcasing my projects, technical skills, and work in software development. Initialize the environment to explore.</p>
+        <p class="access-description" id="accessDescription">An interactive portfolio showcasing Mark Chito Anteja’s work in web development, databases, AI, and IT solutions. Initialize to explore.</p>
 
         <div class="access-state" id="accessState">
             <span class="state-indicator"></span>

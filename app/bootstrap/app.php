@@ -253,6 +253,463 @@ function saveAssistantConversation(
   ]);
 }
 
+function addSqliteColumnIfMissing(
+  PDO $pdo,
+  string $table,
+  string $column,
+  string $definition
+): void {
+  if (
+    !preg_match('/^[a-z_]+$/i', $table) ||
+    !preg_match('/^[a-z_]+$/i', $column)
+  ) {
+    throw new InvalidArgumentException('Invalid SQLite schema identifier.');
+  }
+
+  $columns = $pdo->query('PRAGMA table_info(' . $table . ')')
+    ->fetchAll(PDO::FETCH_ASSOC);
+
+  if (!in_array($column, array_column($columns, 'name'), true)) {
+    $pdo->exec(
+      'ALTER TABLE ' . $table . ' ADD COLUMN ' . $column . ' ' . $definition
+    );
+  }
+}
+
+function seedPortfolioContent(PDO $pdo): void
+{
+  $versionStatement = $pdo->prepare(
+    "SELECT value FROM settings WHERE key = 'portfolio_content_version'"
+  );
+  $versionStatement->execute();
+
+  if ((int) $versionStatement->fetchColumn() >= 5) {
+    return;
+  }
+
+  $pdo->beginTransaction();
+
+  try {
+    $settings = [
+      'name' => 'Mark Chito Anteja',
+      'role' => 'IT Professional / Web Developer / Database Systems / Practical IT Solutions',
+      'bio' => 'I build practical software and technology solutions through web development, database systems, AI application experiments, and hands-on IT operations.',
+      'email' => '00anteja23@gmail.com',
+      'phone' => '+63 951 181 6599',
+      'landline' => '055-857-3959',
+      'location' => 'Dao, Oras, Eastern Samar, Philippines',
+      'availability' => '',
+      'education' => 'Bachelor of Science in Information Technology — Colegio de Montalban (2017–2021)',
+      'qualification' => '',
+      'about_quote' => 'If you don’t find a way to make money while you sleep, you will work until you die.',
+      'github_url' => 'https://github.com/markchitoanteja',
+      'linkedin_url' => 'https://www.linkedin.com/in/markchitoanteja',
+      'facebook_url' => 'https://www.facebook.com/markchito',
+      'business_website' => 'https://kuyamarkwifi.com/'
+    ];
+
+    $legacySettings = [
+      'role' => [
+        'IT Professional / Web Developer / Technology Explorer',
+        $settings['role']
+      ],
+      'bio' => [
+        'I build practical digital tools, explore how systems work, and bring technology closer to everyday needs.',
+        $settings['bio']
+      ],
+      'email' => ['hello@example.com', $settings['email']],
+      'location' => ['Philippines', $settings['location']],
+      'availability' => ['Open to ideas & collaboration', $settings['availability']],
+      'education' => [
+        'Bachelor of Science in Information Technology',
+        $settings['education']
+      ],
+      'qualification' => [
+        'Civil Service Exam Passer',
+        $settings['qualification']
+      ],
+      'about_quote' => [
+        'Stay curious. Keep experimenting. Make technology useful.',
+        $settings['about_quote']
+      ]
+    ];
+
+    $updateLegacySetting = $pdo->prepare(
+      'UPDATE settings SET value = ? WHERE key = ? AND value = ?'
+    );
+
+    foreach ($legacySettings as $key => [$oldValue, $newValue]) {
+      $updateLegacySetting->execute([$newValue, $key, $oldValue]);
+    }
+    $updateLegacySetting->execute([
+      $settings['availability'],
+      'availability',
+      'Open to technical conversations and collaboration'
+    ]);
+    $updateLegacySetting->execute([
+      $settings['qualification'],
+      'qualification',
+      'Civil Service Examination, Professional Level — recorded as passed; official details require verification'
+    ]);
+
+    $insertSetting = $pdo->prepare(
+      'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)'
+    );
+
+    foreach ($settings as $key => $value) {
+      $insertSetting->execute([$key, $value]);
+    }
+
+    $projects = [
+      [
+        'markos',
+        'MARKOS',
+        'PERSONAL PORTFOLIO / AI ASSISTANT',
+        'A terminal-inspired personal portfolio and AI assistant featuring interactive navigation, dynamic page loading, portfolio sections, and knowledge-grounded assistant behavior.',
+        'PHP, JavaScript, jQuery, Bootstrap, AJAX, SQLite, AI integration',
+        'assets/images/markos-preview.jpg',
+        'https://markchitoanteja.com/',
+        'https://github.com/markchitoanteja/markchitoanteja.com',
+        0,
+        1,
+        'PERSONAL PORTFOLIO',
+        '',
+        'Terminal-style navigation|Custom commands|AJAX page loading|Portfolio content|MARKOS AI',
+        'The current portfolio uses PHP, JavaScript, Bootstrap, AJAX, and SQLite and includes the MARKOS AI assistant.'
+      ],
+      [
+        'marklm',
+        'MarkLM',
+        'AI / CUSTOMER SUPPORT EXPERIMENT',
+        'An experimental customer-support assistant for Kuya Mark Wi-Fi that uses business-specific information, retrieval methods, and a locally hosted language model to produce grounded responses.',
+        'Python, Flask, Ollama, Qwen, sentence embeddings, TF-IDF',
+        'assets/images/marklm.png',
+        '',
+        'https://github.com/markchitoanteja/MarkLM',
+        1,
+        1,
+        'EXPERIMENTAL',
+        '',
+        'Company-specific FAQ retrieval|Semantic and lexical retrieval|Locally hosted Qwen through Ollama|Grounded response generation',
+        'The project explores sentence embeddings, TF-IDF, and retrieval-augmented generation with locally hosted language models.'
+      ],
+      [
+        'smart-study-app',
+        'Smart Study App',
+        'EDUCATION / AI-ASSISTED LEARNING',
+        'A Flask-based educational application under development and experimentation, intended to support lesson uploads, text extraction, AI-assisted examination generation, and answer feedback.',
+        'Python, Flask, Bootstrap, jQuery, SQLite, Ollama, Qwen3, PyMuPDF',
+        PROJECT_IMAGE_PLACEHOLDER,
+        '',
+        '',
+        2,
+        1,
+        'UNDER DEVELOPMENT',
+        '',
+        'Student profiles|PDF lesson and syllabus uploads|Text extraction|AI-assisted questions|Answer feedback',
+        'Documented development stack includes Flask, SQLite, Ollama, Qwen3, and PyMuPDF. Assessments are not represented as scientifically validated tests.'
+      ],
+      [
+        'bchis',
+        'Barangay Cansangaya Household Information System (BCHIS)',
+        'COMMUNITY / HOUSEHOLD INFORMATION SYSTEM',
+        'A web-based information system for barangay officials to manage household and resident records, organize demographic information, search records, and review barangay statistics.',
+        'PHP, MySQL, Apache, XAMPP',
+        PROJECT_IMAGE_PLACEHOLDER,
+        '',
+        'https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System',
+        3,
+        1,
+        'DOCUMENTED PROJECT',
+        '',
+        'Household record management|Resident records management|Barangay statistics dashboard|Record search and filtering|Secure login|Local database storage',
+        'The repository README describes local operation with Apache, PHP, and MySQL through XAMPP.'
+      ],
+    ];
+
+    $findProjectBySlug = $pdo->prepare(
+      'SELECT id FROM projects WHERE slug = ? LIMIT 1'
+    );
+    $findProjectByGithub = $pdo->prepare(
+      'SELECT id FROM projects WHERE github_url = ? LIMIT 1'
+    );
+    $insertProject = $pdo->prepare("
+      INSERT INTO projects (
+        slug, title, category, description, technologies, image_url,
+        project_url, github_url, sort_order, is_published, status,
+        contribution, highlights, implementation
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ");
+    $updateProject = $pdo->prepare("
+      UPDATE projects
+      SET slug = ?, title = ?, category = ?, description = ?,
+          technologies = ?, image_url = ?, project_url = ?, github_url = ?,
+          sort_order = ?, is_published = ?, status = ?, contribution = ?,
+          highlights = ?, implementation = ?
+      WHERE id = ?
+    ");
+
+    foreach ($projects as $project) {
+      $findProjectBySlug->execute([$project[0]]);
+      $existingProjectId = $findProjectBySlug->fetchColumn();
+
+      if ($existingProjectId === false && $project[7] !== '') {
+        $findProjectByGithub->execute([$project[7]]);
+        $existingProjectId = $findProjectByGithub->fetchColumn();
+      }
+
+      if ($existingProjectId === false) {
+        $insertProject->execute($project);
+        continue;
+      }
+
+      $updateProject->execute([...$project, (int) $existingProjectId]);
+    }
+
+    $pdo->exec("
+      UPDATE projects
+      SET is_published = 0
+      WHERE (
+        slug IN (
+          'bchis',
+          'can-avid-dental-center',
+          'grade-monitoring-system',
+          'smart-reviewer',
+          'kuya-mark-wifi'
+        )
+        OR title IN (
+          'Barangay Information System',
+          'Barangay Cansangaya Household Information System (BCHIS)',
+          'Can-Avid Dental Center',
+          'Grade Monitoring System',
+          'Smart Reviewer',
+          'Kuya Mark Wi-Fi'
+        )
+        OR github_url IN (
+          'https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System',
+          'https://github.com/markchitoanteja/Can-Avid-Dental-Center',
+          'https://github.com/markchitoanteja/Grade-Monitoring-System-For-Can-Avid-National-High-School',
+          'https://github.com/markchitoanteja/Smart-Reviewer',
+          'https://github.com/markchitoanteja/markchitoanteja.github.io'
+        )
+      )
+      AND slug <> 'bchis'
+    ");
+
+    $skills = [
+      [
+        'Web Development',
+        'Building web interfaces and database-driven applications through hands-on projects.',
+        'PHP, HTML5, CSS3, JavaScript, jQuery, Bootstrap, AJAX'
+      ],
+      [
+        'Backend & Application Development',
+        'Implementing application logic, APIs, and server-side workflows.',
+        'PHP, Python, Flask, REST-style APIs, MVC-style organization'
+      ],
+      [
+        'Database Systems',
+        'Working with relational data, SQL, persistence, and backup workflows.',
+        'MySQL, MariaDB, SQLite, SQL, PDO'
+      ],
+      [
+        'AI Application Experiments',
+        'Exploring local language models, retrieval, and knowledge-grounded assistants.',
+        'Ollama, Qwen, embeddings, TF-IDF, RAG'
+      ],
+      [
+        'Networking & IT',
+        'Practical connectivity, router, equipment, and troubleshooting work.',
+        'MikroTik, PPPoE, network setup, cabling, technical support'
+      ],
+      [
+        'Development Tools',
+        'Tools and environments documented across development projects.',
+        'Git, GitHub, XAMPP, Visual Studio Code, Apache'
+      ]
+    ];
+
+    $legacySkillCategories = [
+      'Software Engineering' => 'Backend & Application Development',
+      'AI Exploration' => 'AI Application Experiments'
+    ];
+    $renameSkillCategory = $pdo->prepare(
+      'UPDATE skills SET category = ? WHERE category = ?'
+    );
+
+    foreach ($legacySkillCategories as $oldCategory => $newCategory) {
+      $renameSkillCategory->execute([$newCategory, $oldCategory]);
+    }
+
+    $skillLookup = $pdo->prepare(
+      'SELECT id FROM skills WHERE category = ? LIMIT 1'
+    );
+    $insertSkill = $pdo->prepare("
+      INSERT INTO skills (category, description, items, sort_order)
+      VALUES (?, ?, ?, ?)
+    ");
+    $updateSkill = $pdo->prepare("
+      UPDATE skills
+      SET description = ?, items = ?, sort_order = ?
+      WHERE id = ?
+    ");
+
+    foreach ($skills as $index => [$category, $description, $items]) {
+      $skillLookup->execute([$category]);
+      $skillId = $skillLookup->fetchColumn();
+
+      if ($skillId === false) {
+        $insertSkill->execute([$category, $description, $items, $index]);
+      } else {
+        $updateSkill->execute([$description, $items, $index, (int) $skillId]);
+      }
+    }
+
+    $experience = [
+      [
+        'kuya-mark-wifi',
+        'Kuya Mark Wi-Fi',
+        'Owner — IT and Network Services',
+        'Business and IT operations',
+        '',
+        'Dao, Oras, Eastern Samar, Philippines',
+        'Practical work includes connectivity services, network installation and configuration, customer support, and technology-related business operations.',
+        ''
+      ]
+    ];
+
+    $experienceLookup = $pdo->prepare(
+      'SELECT id FROM professional_experience WHERE record_key = ?'
+    );
+    $insertExperience = $pdo->prepare("
+      INSERT INTO professional_experience (
+        record_key, organization, role, engagement_type, period, location,
+        description, verification_note, sort_order, is_published
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+    ");
+    $updateExperience = $pdo->prepare("
+      UPDATE professional_experience
+      SET organization = ?, role = ?, engagement_type = ?, period = ?,
+          location = ?, description = ?, verification_note = ?, sort_order = ?
+      WHERE id = ?
+    ");
+
+    foreach ($experience as $index => $record) {
+      $experienceLookup->execute([$record[0]]);
+      $experienceId = $experienceLookup->fetchColumn();
+
+      if ($experienceId === false) {
+        $insertExperience->execute([...$record, $index]);
+      } else {
+        $updateExperience->execute([
+          ...array_slice($record, 1),
+          $index,
+          (int) $experienceId
+        ]);
+      }
+    }
+    $pdo->exec("
+      UPDATE professional_experience
+      SET is_published = 0
+      WHERE record_key IN ('erovoutika', 'freelance-development')
+    ");
+
+    $educationRecords = [
+      [
+        'bsit-colegio-de-montalban',
+        'Bachelor of Science in Information Technology (BSIT)',
+        'Colegio de Montalban',
+        '2017–2021',
+        'Graduated in 2021.'
+      ]
+    ];
+    $educationLookup = $pdo->prepare(
+      'SELECT id FROM education WHERE record_key = ?'
+    );
+    $insertEducation = $pdo->prepare("
+      INSERT INTO education (
+        record_key, qualification, institution, attendance, description,
+        sort_order, is_published
+      ) VALUES (?, ?, ?, ?, ?, ?, 1)
+    ");
+    $updateEducation = $pdo->prepare("
+      UPDATE education
+      SET qualification = ?, institution = ?, attendance = ?,
+          description = ?, sort_order = ?
+      WHERE id = ?
+    ");
+
+    foreach ($educationRecords as $index => $record) {
+      $educationLookup->execute([$record[0]]);
+      $educationId = $educationLookup->fetchColumn();
+
+      if ($educationId === false) {
+        $insertEducation->execute([...$record, $index]);
+      } else {
+        $updateEducation->execute([
+          ...array_slice($record, 1),
+          $index,
+          (int) $educationId
+        ]);
+      }
+    }
+
+    $credentials = [];
+    $credentialLookup = $pdo->prepare(
+      'SELECT id FROM credentials WHERE record_key = ?'
+    );
+    $insertCredential = $pdo->prepare("
+      INSERT INTO credentials (
+        record_key, title, issuer, details, verification_note,
+        sort_order, is_published
+      ) VALUES (?, ?, ?, ?, ?, ?, 1)
+    ");
+    $updateCredential = $pdo->prepare("
+      UPDATE credentials
+      SET title = ?, issuer = ?, details = ?, verification_note = ?,
+          sort_order = ?
+      WHERE id = ?
+    ");
+
+    foreach ($credentials as $index => $record) {
+      $credentialLookup->execute([$record[0]]);
+      $credentialId = $credentialLookup->fetchColumn();
+
+      if ($credentialId === false) {
+        $insertCredential->execute([...$record, $index]);
+      } else {
+        $updateCredential->execute([
+          ...array_slice($record, 1),
+          $index,
+          (int) $credentialId
+        ]);
+      }
+    }
+    $pdo->exec("
+      UPDATE credentials
+      SET is_published = 0
+      WHERE record_key IN (
+        'civil-service-professional',
+        'programmer-of-the-year',
+        'best-ojt-employee',
+        'best-website-designer',
+        'best-system-developer'
+      )
+    ");
+
+    $saveVersion = $pdo->prepare(
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('portfolio_content_version', '5')"
+    );
+    $saveVersion->execute();
+    $pdo->commit();
+  } catch (Throwable $exception) {
+    if ($pdo->inTransaction()) {
+      $pdo->rollBack();
+    }
+    throw $exception;
+  }
+}
+
 function db(): PDO
 {
   static $pdo = null;
@@ -321,6 +778,7 @@ function db(): PDO
   $pdo->exec("
         CREATE TABLE IF NOT EXISTS projects (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            slug TEXT NOT NULL DEFAULT '',
             title TEXT NOT NULL,
             category TEXT NOT NULL DEFAULT 'PROJECT',
             description TEXT NOT NULL,
@@ -329,7 +787,11 @@ function db(): PDO
             project_url TEXT DEFAULT '',
             github_url TEXT DEFAULT '',
             sort_order INTEGER DEFAULT 0,
-            is_published INTEGER DEFAULT 1
+            is_published INTEGER DEFAULT 1,
+            status TEXT NOT NULL DEFAULT 'PORTFOLIO ENTRY',
+            contribution TEXT NOT NULL DEFAULT '',
+            highlights TEXT NOT NULL DEFAULT '',
+            implementation TEXT NOT NULL DEFAULT ''
         )
     ");
 
@@ -353,6 +815,59 @@ function db(): PDO
         )
     ");
 
+  addSqliteColumnIfMissing($pdo, 'projects', 'slug', "TEXT NOT NULL DEFAULT ''");
+  addSqliteColumnIfMissing($pdo, 'projects', 'status', "TEXT NOT NULL DEFAULT 'PORTFOLIO ENTRY'");
+  addSqliteColumnIfMissing($pdo, 'projects', 'contribution', "TEXT NOT NULL DEFAULT ''");
+  addSqliteColumnIfMissing($pdo, 'projects', 'highlights', "TEXT NOT NULL DEFAULT ''");
+  addSqliteColumnIfMissing($pdo, 'projects', 'implementation', "TEXT NOT NULL DEFAULT ''");
+  $pdo->exec("
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_projects_slug
+    ON projects (slug)
+    WHERE slug <> ''
+  ");
+
+  $pdo->exec("
+    CREATE TABLE IF NOT EXISTS professional_experience (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      record_key TEXT NOT NULL UNIQUE,
+      organization TEXT NOT NULL,
+      role TEXT NOT NULL,
+      engagement_type TEXT NOT NULL DEFAULT '',
+      period TEXT NOT NULL DEFAULT '',
+      location TEXT NOT NULL DEFAULT '',
+      description TEXT NOT NULL,
+      verification_note TEXT NOT NULL DEFAULT '',
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      is_published INTEGER NOT NULL DEFAULT 1
+    )
+  ");
+
+  $pdo->exec("
+    CREATE TABLE IF NOT EXISTS education (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      record_key TEXT NOT NULL UNIQUE,
+      qualification TEXT NOT NULL,
+      institution TEXT NOT NULL,
+      attendance TEXT NOT NULL DEFAULT '',
+      description TEXT NOT NULL DEFAULT '',
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      is_published INTEGER NOT NULL DEFAULT 1
+    )
+  ");
+
+  $pdo->exec("
+    CREATE TABLE IF NOT EXISTS credentials (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      record_key TEXT NOT NULL UNIQUE,
+      title TEXT NOT NULL,
+      issuer TEXT NOT NULL DEFAULT '',
+      details TEXT NOT NULL DEFAULT '',
+      verification_note TEXT NOT NULL DEFAULT '',
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      is_published INTEGER NOT NULL DEFAULT 1
+    )
+  ");
+
 
   // =====================================================
   // 4. DATABASE MIGRATION
@@ -370,7 +885,6 @@ function db(): PDO
             ADD COLUMN github_url TEXT DEFAULT ''
         ");
   }
-
 
   // =====================================================
   // 5. DEFAULT ADMIN ACCOUNT
@@ -395,210 +909,10 @@ function db(): PDO
 
 
   // =====================================================
-  // 6. DEFAULT PORTFOLIO CONTENT
+  // 6. PORTFOLIO CONTENT AND DATABASE MIGRATIONS
   // =====================================================
 
-  if (
-    !(int) $pdo->query(
-      'SELECT COUNT(*) FROM settings'
-    )->fetchColumn()
-  ) {
-
-    // ---------------------------------------------
-    // DEFAULT SETTINGS
-    // ---------------------------------------------
-
-    $defaults = [
-
-      'name' => 'Mark Chito Anteja',
-
-      'role' => 'IT Professional / Web Developer / Technology Explorer',
-
-      'bio' => 'I build practical digital tools, explore how systems work, and bring technology closer to everyday needs.',
-
-      'email' => 'hello@example.com',
-
-      'location' => 'Philippines',
-
-      'availability' => 'Open to ideas & collaboration',
-
-      'education' => 'Bachelor of Science in Information Technology',
-
-      'qualification' => 'Civil Service Exam Passer',
-
-      'about_quote' => 'Stay curious. Keep experimenting. Make technology useful.'
-
-    ];
-
-    $s = $pdo->prepare("
-            INSERT OR IGNORE INTO settings (key, value)
-            VALUES (?, ?)
-        ");
-
-    foreach ($defaults as $key => $value) {
-      $s->execute([$key, $value]);
-    }
-
-
-    // ---------------------------------------------
-    // DEFAULT PROJECTS
-    // ---------------------------------------------
-
-    $projects = [
-
-      [
-        'EDUCATION · SCHOOL MANAGEMENT',
-        'Grade Monitoring System',
-        'A grade management platform developed for Can-Avid National High School, designed to organize and monitor students’ academic grade records.',
-        'PHP, MySQL, JavaScript, Bootstrap',
-        'assets/images/grade-monitoring-system.png',
-        'https://github.com/markchitoanteja/Grade-Monitoring-System-For-Can-Avid-National-High-School',
-        0
-      ],
-
-      [
-        'AI · CUSTOMER SUPPORT',
-        'MarkLM',
-        'A focused AI assistant concept designed to answer customer questions using Kuya Mark Wi-Fi service information.',
-        'Python, Ollama, Local AI, Knowledge Base',
-        'assets/images/marklm.png',
-        'https://github.com/markchitoanteja/MarkLM',
-        1
-      ],
-
-      [
-        'BUSINESS · NETWORKING',
-        'Kuya Mark Wi-Fi',
-        'A Wi-Fi and IT services business providing connectivity, networking, device support, and practical technology services.',
-        'Internet Services, MikroTik, IT Support, Networking',
-        'assets/images/kuya-mark-wifi.png',
-        'https://github.com/markchitoanteja/markchitoanteja.github.io',
-        2
-      ],
-
-      [
-        'WEB · INFORMATION SYSTEM',
-        'Barangay Information System',
-        'A PHP-based household information management system designed to help barangay officials organize household records, manage resident information, and streamline administrative workflows.',
-        'PHP, MySQL, JavaScript, Bootstrap',
-        'assets/images/barangay-household-monitoring-system.png',
-        'https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System',
-        3
-      ]
-
-    ];
-
-    $s = $pdo->prepare("
-    INSERT INTO projects (
-        category,
-        title,
-        description,
-        technologies,
-        image_url,
-        github_url,
-        sort_order
-    )
-    VALUES (?, ?, ?, ?, ?, ?, ?)
-");
-
-    foreach ($projects as $project) {
-      $s->execute($project);
-    }
-
-
-    // ---------------------------------------------
-    // DEFAULT SKILLS
-    // ---------------------------------------------
-
-    $skills = [
-
-      [
-        'Web Development',
-        'Responsive interfaces and practical web applications.',
-        'HTML, CSS, JavaScript, Bootstrap, jQuery, PHP'
-      ],
-
-      [
-        'Software Engineering',
-        'Application logic, workflows, and data-driven systems.',
-        'Python, Flask, SQLite, MySQL, REST APIs'
-      ],
-
-      [
-        'Networking & IT',
-        'Connecting people and devices through dependable IT solutions.',
-        'MikroTik, Networking, Router Setup, Troubleshooting'
-      ],
-
-      [
-        'AI Exploration',
-        'Experimenting with local models and AI-assisted applications.',
-        'Ollama, LLMs, Prompt Design, Python'
-      ]
-
-    ];
-
-    $s = $pdo->prepare("
-            INSERT INTO skills (
-                category,
-                description,
-                items,
-                sort_order
-            )
-            VALUES (?, ?, ?, ?)
-        ");
-
-    foreach ($skills as $i => $skill) {
-      $s->execute([
-        ...$skill,
-        $i
-      ]);
-    }
-
-
-    // ---------------------------------------------
-    // DEFAULT JOURNEY
-    // ---------------------------------------------
-
-    $journey = [
-
-      [
-        '01 · EDUCATION',
-        'Bachelor of Science in Information Technology',
-        'Built a foundation in information technology, computing, and software-related disciplines.'
-      ],
-
-      [
-        '02 · ENTREPRENEURSHIP',
-        'Kuya Mark Wi-Fi',
-        'Applying technical knowledge to connectivity services, IT support, and day-to-day business operations.'
-      ],
-
-      [
-        '03 · CONTINUOUS LEARNING',
-        'Building, testing, improving',
-        'Exploring web applications, local AI, automation, and software ideas through hands-on projects.'
-      ]
-
-    ];
-
-    $s = $pdo->prepare("
-            INSERT INTO journey (
-                label,
-                title,
-                description,
-                sort_order
-            )
-            VALUES (?, ?, ?, ?)
-        ");
-
-    foreach ($journey as $i => $item) {
-      $s->execute([
-        ...$item,
-        $i
-      ]);
-    }
-  }
+  seedPortfolioContent($pdo);
 
 
   // =====================================================
@@ -638,7 +952,7 @@ function db(): PDO
 
   $s->execute([
     'https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System',
-    'Barangay Information System'
+    'Barangay Cansangaya Household Information System (BCHIS)'
   ]);
 
   migrateProjectImages($pdo);

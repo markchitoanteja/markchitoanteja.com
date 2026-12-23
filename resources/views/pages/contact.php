@@ -6,16 +6,14 @@
 |--------------------------------------------------------------------------
 */
 
-$email = '00anteja23@gmail.com';
-$mobile = '+63 951 181 6599';
-$mobile2 = '+63 955 019 7805';
-$landline = '055 857 3959';
-
-$website = 'https://kuyamarkwifi.com/';
-$facebook = 'https://www.facebook.com/markchito';
+$email = setting('email');
+$mobile = setting('phone');
+$landline = setting('landline');
+$website = setting('business_website');
+$facebook = setting('facebook_url');
+$linkedin = setting('linkedin_url');
 
 $location = trim((string) setting('location'));
-$availability = trim((string) setting('availability'));
 
 $emailValid = filter_var($email, FILTER_VALIDATE_EMAIL);
 $emailHref = $emailValid ? 'mailto:' . $email : '#';
@@ -56,15 +54,6 @@ $contacts = [
     ],
     [
         'number' => '02',
-        'label' => 'MOBILE NUMBER',
-        'value' => $mobile2,
-        'icon' => 'fa-mobile-screen-button',
-        'type' => 'solid',
-        'href' => 'tel:+639511816599',
-        'action' => 'CALL'
-    ],
-    [
-        'number' => '03',
         'label' => 'LANDLINE',
         'value' => $landline,
         'icon' => 'fa-phone',
@@ -73,7 +62,7 @@ $contacts = [
         'action' => 'CALL'
     ],
     [
-        'number' => '04',
+        'number' => '03',
         'label' => 'EMAIL ADDRESS',
         'value' => $email,
         'icon' => 'fa-envelope',
@@ -82,7 +71,7 @@ $contacts = [
         'action' => 'EMAIL'
     ],
     [
-        'number' => '05',
+        'number' => '04',
         'label' => 'OFFICIAL WEBSITE',
         'value' => 'kuyamarkwifi.com',
         'icon' => 'fa-globe',
@@ -91,12 +80,21 @@ $contacts = [
         'action' => 'VISIT'
     ],
     [
-        'number' => '06',
+        'number' => '05',
         'label' => 'FACEBOOK',
         'value' => 'facebook.com/markchito',
         'icon' => 'fa-facebook',
         'type' => 'brand',
         'href' => $facebook,
+        'action' => 'VISIT'
+    ],
+    [
+        'number' => '06',
+        'label' => 'LINKEDIN',
+        'value' => 'linkedin.com/in/markchitoanteja',
+        'icon' => 'fa-linkedin',
+        'type' => 'brand',
+        'href' => $linkedin,
         'action' => 'VISIT'
     ]
 ];
@@ -275,8 +273,8 @@ $collaborationAreas = [
 
     <?php portfolioSectionTitle(
         'CONTACT / 01.1',
-        'Location & availability',
-        'Information about the current communication and collaboration base.'
+        'Location & contact',
+        'Public location and contact details for portfolio and service inquiries.'
     ); ?>
 
     <div class="contact-information-grid">
@@ -305,9 +303,8 @@ $collaborationAreas = [
             </div>
 
             <p>
-                Open to discussing remote collaboration and
-                location-dependent technical work. Specific
-                arrangements can be coordinated directly.
+                Use the contact channels on this page for portfolio,
+                technical, or service-related inquiries.
             </p>
 
             <div class="contact-location-footer">
@@ -326,7 +323,7 @@ $collaborationAreas = [
 
                 <span class="contact-card-status">
                     <span class="status-dot"></span>
-                    AVAILABLE
+                    EMAIL CHANNEL
                 </span>
 
             </div>

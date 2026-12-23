@@ -1,24 +1,29 @@
 {
     "application":  "MARKOS",
-    "version":  "2.1.120",
+    "version":  "2.1.191",
     "major":  2,
     "minor":  1,
-    "patch":  120,
-    "build":  165,
-    "build_id":  "MARKOS-2.1.120+0165",
-    "built_at":  "2026-12-23T16:44:26+08:00",
-    "last_modified_file":  "public/assets/css/modules/workspace-effects.css",
-    "build_reason":  "Source file modified",
-    "total_builds":  165,
+    "patch":  191,
+    "build":  236,
+    "build_id":  "MARKOS-2.1.191+0236",
+    "built_at":  "2026-12-23T19:01:57+08:00",
+    "last_modified_file":  "deployment-builder/storage/build-counter.json",
+    "build_reason":  "Source changes grouped into one save batch",
+    "total_builds":  236,
     "latest_files":  [
                          {
-                             "path":  "public/assets/css/modules/workspace-effects.css",
+                             "path":  "deployment-builder/storage/builds/markos-build-0023-7efbf428.zip",
+                             "change":  "added",
+                             "category":  "Backend"
+                         },
+                         {
+                             "path":  "deployment-builder/storage/build-counter.json",
                              "change":  "modified",
-                             "category":  "Styling"
+                             "category":  "Backend"
                          }
                      ],
     "latest_categories":  [
-                              "Styling"
+                              "Backend"
                           ],
     "history":  [
                     {
@@ -3438,6 +3443,1103 @@
                                            "Styling"
                                        ],
                         "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.121+0166",
+                        "built_at":  "2026-12-23T17:12:23+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.122+0167",
+                        "built_at":  "2026-12-23T17:13:00+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.123+0168",
+                        "built_at":  "2026-12-23T17:13:21+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.124+0169",
+                        "built_at":  "2026-12-23T17:13:30+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.125+0170",
+                        "built_at":  "2026-12-23T17:13:43+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/home.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.126+0171",
+                        "built_at":  "2026-12-23T17:13:59+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/about.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.127+0172",
+                        "built_at":  "2026-12-23T17:14:04+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/about.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.128+0173",
+                        "built_at":  "2026-12-23T17:14:16+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/journey.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.129+0174",
+                        "built_at":  "2026-12-23T17:14:22+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/contact.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.130+0175",
+                        "built_at":  "2026-12-23T17:14:29+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/cv.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.131+0176",
+                        "built_at":  "2026-12-23T17:14:38+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "resources/views/pages/home.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend",
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.132+0177",
+                        "built_at":  "2026-12-23T17:14:41+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.133+0178",
+                        "built_at":  "2026-12-23T17:14:46+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.134+0179",
+                        "built_at":  "2026-12-23T17:16:19+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.135+0180",
+                        "built_at":  "2026-12-23T17:16:55+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.136+0181",
+                        "built_at":  "2026-12-23T17:16:58+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/layouts/shell.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.137+0182",
+                        "built_at":  "2026-12-23T17:16:59+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.138+0183",
+                        "built_at":  "2026-12-23T17:17:28+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.139+0184",
+                        "built_at":  "2026-12-23T17:17:31+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/about.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.140+0185",
+                        "built_at":  "2026-12-23T17:17:40+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.141+0186",
+                        "built_at":  "2026-12-23T17:18:14+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.142+0187",
+                        "built_at":  "2026-12-23T17:18:39+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/home.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.143+0188",
+                        "built_at":  "2026-12-23T17:18:44+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/home.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.144+0189",
+                        "built_at":  "2026-12-23T17:19:57+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/cv.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.145+0190",
+                        "built_at":  "2026-12-23T17:27:51+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/cv.php",
+                                                   "change":  "deleted",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file deleted"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.146+0191",
+                        "built_at":  "2026-12-23T17:27:56+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/cv.php",
+                                                   "change":  "added",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file added"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.147+0192",
+                        "built_at":  "2026-12-23T17:28:13+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.148+0193",
+                        "built_at":  "2026-12-23T17:28:23+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.149+0194",
+                        "built_at":  "2026-12-23T17:28:40+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.150+0195",
+                        "built_at":  "2026-12-23T17:28:53+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/home.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.151+0196",
+                        "built_at":  "2026-12-23T17:28:56+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/about.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.152+0197",
+                        "built_at":  "2026-12-23T17:29:09+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/journey.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.153+0198",
+                        "built_at":  "2026-12-23T17:29:27+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/assistant-fallback.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.154+0199",
+                        "built_at":  "2026-12-23T17:29:39+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/assistant-fallback.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.155+0200",
+                        "built_at":  "2026-12-23T17:30:48+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/home.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               },
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               },
+                                               {
+                                                   "path":  "resources/views/pages/contact.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               },
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "resources/views/pages/about.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend",
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.156+0201",
+                        "built_at":  "2026-12-23T17:33:11+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/audio/fahhhhhhhhh_KSB1Rm5.mp3",
+                                                   "change":  "added",
+                                                   "category":  "Assets"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Assets"
+                                       ],
+                        "reason":  "Source file added"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.157+0202",
+                        "built_at":  "2026-12-23T17:36:02+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "test.txt",
+                                                   "change":  "added",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file added"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.158+0203",
+                        "built_at":  "2026-12-23T17:37:15+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "test.txt",
+                                                   "change":  "deleted",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file deleted"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.159+0204",
+                        "built_at":  "2026-12-23T17:38:34+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "audio-alert.html",
+                                                   "change":  "added",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file added"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.160+0205",
+                        "built_at":  "2026-12-23T17:40:56+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  ".gitignore",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.161+0206",
+                        "built_at":  "2026-12-23T17:46:04+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/about.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.162+0207",
+                        "built_at":  "2026-12-23T17:48:21+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/layouts/shell.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.163+0208",
+                        "built_at":  "2026-12-23T17:54:09+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/about.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.164+0209",
+                        "built_at":  "2026-12-23T18:06:47+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.165+0210",
+                        "built_at":  "2026-12-23T18:07:13+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.166+0211",
+                        "built_at":  "2026-12-23T18:07:23+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/portfolio-pages.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.167+0212",
+                        "built_at":  "2026-12-23T18:20:05+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/project-gallery.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.168+0213",
+                        "built_at":  "2026-12-23T18:20:17+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/portfolio-pages.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.169+0214",
+                        "built_at":  "2026-12-23T18:30:55+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/project-gallery.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.170+0215",
+                        "built_at":  "2026-12-23T18:33:50+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/portfolio-pages.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.171+0216",
+                        "built_at":  "2026-12-23T18:35:27+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/project-gallery.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.172+0217",
+                        "built_at":  "2026-12-23T18:35:36+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/portfolio-pages.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.173+0218",
+                        "built_at":  "2026-12-23T18:36:22+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/project-gallery.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.174+0219",
+                        "built_at":  "2026-12-23T18:38:10+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/project-gallery.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.175+0220",
+                        "built_at":  "2026-12-23T18:39:46+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/project-gallery.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.176+0221",
+                        "built_at":  "2026-12-23T18:49:30+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.177+0222",
+                        "built_at":  "2026-12-23T18:49:41+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/portfolio-pages.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.178+0223",
+                        "built_at":  "2026-12-23T18:49:49+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/portfolio-pages.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.179+0224",
+                        "built_at":  "2026-12-23T18:49:54+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/terminal.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.180+0225",
+                        "built_at":  "2026-12-23T18:52:22+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/terminal.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.181+0226",
+                        "built_at":  "2026-12-23T18:52:32+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.182+0227",
+                        "built_at":  "2026-12-23T18:52:39+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/portfolio-pages.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.183+0228",
+                        "built_at":  "2026-12-23T18:54:51+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.184+0229",
+                        "built_at":  "2026-12-23T18:55:01+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/portfolio-pages.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.185+0230",
+                        "built_at":  "2026-12-23T18:55:14+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/project-gallery.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.186+0231",
+                        "built_at":  "2026-12-23T18:55:25+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.187+0232",
+                        "built_at":  "2026-12-23T18:55:30+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.188+0233",
+                        "built_at":  "2026-12-23T19:00:32+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/journey.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.189+0234",
+                        "built_at":  "2026-12-23T19:01:44+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/projects.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.190+0235",
+                        "built_at":  "2026-12-23T19:01:51+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/production.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.191+0236",
+                        "built_at":  "2026-12-23T19:01:57+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0023-7efbf428.zip",
+                                                   "change":  "added",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/build-counter.json",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
                     }
                 ]
 }

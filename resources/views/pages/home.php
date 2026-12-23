@@ -22,7 +22,7 @@ $projects = db()->query(
 
             <div class="availability">
                 <span class="status-dot"></span>
-                <?= e(setting('availability')) ?>
+                PUBLIC PORTFOLIO
             </div>
 
             <div class="hero-eyebrow">HELLO, I AM</div>
@@ -40,10 +40,9 @@ $projects = db()->query(
             </p>
 
             <p class="home-detail">
-                I develop practical digital solutions through web technologies,
-                software engineering principles, database systems, and hands-on
-                IT experience. I enjoy turning technical challenges into
-                functional, maintainable, and useful systems.
+                My work spans database-driven applications, applied AI
+                experiments, and practical IT operations. I learn by building,
+                testing, and improving solutions for real-world needs.
             </p>
 
             <div class="hero-specialties">
@@ -151,7 +150,7 @@ $projects = db()->query(
      02. PROFESSIONAL PROFILE
 ========================================================= -->
 
-<?php portfolioHeader('01', 'PROFESSIONAL PROFILE', 'EDUCATIONAL BACKGROUND, QUALIFICATIONS, AND TECHNICAL DIRECTION'); ?>
+<?php portfolioHeader('01', 'PROFESSIONAL PROFILE', 'EDUCATION, TECHNICAL WORK, AND PROFESSIONAL INTERESTS'); ?>
 
 <div class="home-facts-grid">
 
@@ -173,16 +172,16 @@ $projects = db()->query(
 
     <article class="glass fact-card">
         <div class="fact-icon">
-            <i class="fa-solid fa-award"></i>
+            <i class="fa-solid fa-network-wired"></i>
         </div>
 
-        <span class="section-index">02 / QUALIFICATION</span>
+        <span class="section-index">02 / TECHNICAL PRACTICE</span>
 
-        <strong><?= e(setting('qualification')) ?></strong>
+        <strong>Networking &amp; IT Solutions</strong>
 
         <p>
-            Professional qualification demonstrating
-            additional knowledge and competency.
+            Practical work includes connectivity, network configuration,
+            technical support, and business technology operations.
         </p>
     </article>
 
@@ -400,8 +399,8 @@ $projects = db()->query(
                     <div class="project-card-footer">
 
                         <span>
-                            <i class="fa-solid fa-circle-check"></i>
-                            FEATURED BUILD
+                            <i class="fa-solid fa-circle-info"></i>
+                            DOCUMENTED ENTRY
                         </span>
 
                         <?php if (!empty($project['github_url'])): ?>
@@ -452,7 +451,7 @@ $projects = db()->query(
      05. FEATURED GITHUB PROJECT
 ========================================================= -->
 
-<?php portfolioHeader('04', 'FEATURED GITHUB PROJECT', 'A PRACTICAL SOFTWARE IMPLEMENTATION FROM MY PUBLIC REPOSITORIES'); ?>
+<?php portfolioHeader('04', 'FEATURED GITHUB PROJECT', 'THE PORTFOLIO AND ASSISTANT EXPERIENCE BEHIND THIS SYSTEM'); ?>
 
 <section class="glass github-feature-panel">
 
@@ -465,7 +464,7 @@ $projects = db()->query(
             </span>
 
             <span class="project-category">
-                PHP / MYSQL / WEB APPLICATION
+                PHP / JAVASCRIPT / SQLITE / AI
             </span>
 
         </div>
@@ -473,54 +472,52 @@ $projects = db()->query(
         <div class="github-project-heading">
 
             <div class="github-project-symbol">
-                <i class="fa-solid fa-building-columns"></i>
+                <i class="fa-solid fa-microchip"></i>
             </div>
 
             <div>
-                <h2>Barangay Cansangaya</h2>
-                <span>Household Information System</span>
+                <h2>MARKOS</h2>
+                <span>Personal Portfolio &amp; AI Assistant</span>
             </div>
 
         </div>
 
         <p class="github-project-description">
-            A web-based information management system designed to help
-            barangay officials organize household and resident records.
-            It centralizes community information and provides tools for
-            record management, searching, filtering, and administrative
-            reporting.
+            A terminal-inspired portfolio for presenting Mark's background,
+            skills, and selected work. It combines interactive navigation,
+            dynamically loaded sections, and MARKOS AI.
         </p>
 
         <div class="github-project-features">
 
             <div>
-                <i class="fa-solid fa-house"></i>
-                <span>Household Management</span>
+                <i class="fa-solid fa-terminal"></i>
+                <span>Terminal-style Navigation</span>
             </div>
 
             <div>
-                <i class="fa-solid fa-users"></i>
-                <span>Resident Records</span>
+                <i class="fa-solid fa-code-branch"></i>
+                <span>Custom Commands</span>
             </div>
 
             <div>
-                <i class="fa-solid fa-chart-line"></i>
-                <span>Dashboard Statistics</span>
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <span>AJAX Page Loading</span>
             </div>
 
             <div>
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <span>Search &amp; Filtering</span>
+                <i class="fa-solid fa-brain"></i>
+                <span>MARKOS AI</span>
             </div>
 
             <div>
-                <i class="fa-solid fa-shield-halved"></i>
-                <span>Authentication</span>
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Portfolio Sections</span>
             </div>
 
             <div>
                 <i class="fa-solid fa-database"></i>
-                <span>MySQL Database</span>
+                <span>SQLite Content</span>
             </div>
 
         </div>
@@ -531,25 +528,25 @@ $projects = db()->query(
 
             <div class="practice-keywords">
                 <span>PHP</span>
-                <span>MySQL</span>
                 <span>JavaScript</span>
-                <span>Apache</span>
-                <span>XAMPP</span>
+                <span>jQuery</span>
+                <span>Bootstrap</span>
+                <span>SQLite</span>
             </div>
 
         </div>
 
         <div class="github-project-actions">
 
-            <a href="https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System" class="btn-glow" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/markchitoanteja/markchitoanteja.com" class="btn-glow" target="_blank" rel="noopener noreferrer">
                 <i class="fa-brands fa-github me-2"></i>
                 View Source Code
                 <i class="fa-solid fa-arrow-up-right-from-square ms-2"></i>
             </a>
 
-            <a href="https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System/blob/main/README.md" class="btn-ghost" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/markchitoanteja/markchitoanteja.com" class="btn-ghost" target="_blank" rel="noopener noreferrer">
                 <i class="fa-regular fa-file-lines me-2"></i>
-                Documentation
+                Repository
             </a>
 
         </div>
@@ -560,36 +557,36 @@ $projects = db()->query(
     <div class="github-project-aside">
 
         <div class="github-project-visual">
-            <i class="fa-solid fa-database"></i>
+            <i class="fa-solid fa-terminal"></i>
             <i class="fa-solid fa-arrow-right"></i>
-            <i class="fa-solid fa-users"></i>
+            <i class="fa-solid fa-brain"></i>
         </div>
 
         <div class="github-project-metadata">
 
             <div>
                 <span>REPOSITORY</span>
-                <strong>BCHIS</strong>
+                <strong>MARKOS</strong>
             </div>
 
             <div>
                 <span>DEVELOPMENT</span>
-                <strong>WEB APPLICATION</strong>
+                <strong>PORTFOLIO / AI</strong>
             </div>
 
             <div>
-                <span>LICENSE</span>
-                <strong>MIT</strong>
+                <span>PROJECT TYPE</span>
+                <strong>PERSONAL PORTFOLIO</strong>
             </div>
 
             <div>
-                <span>STATUS</span>
-                <strong>PUBLIC REPOSITORY</strong>
+                <span>PUBLIC CONTENT</span>
+                <strong>PROFILE / PROJECTS / AI</strong>
             </div>
 
         </div>
 
-        <a href="https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System" class="github-repository-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/markchitoanteja/markchitoanteja.com" class="github-repository-link" target="_blank" rel="noopener noreferrer">
             OPEN REPOSITORY
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
         </a>

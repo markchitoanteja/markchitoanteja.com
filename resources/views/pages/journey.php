@@ -1,6 +1,12 @@
 <?php
-$journey = db()->query(
-    'SELECT * FROM journey ORDER BY sort_order, id'
+$professionalExperience = db()->query(
+    'SELECT * FROM professional_experience WHERE is_published = 1 ORDER BY sort_order, id'
+)->fetchAll(PDO::FETCH_ASSOC);
+$educationRecords = db()->query(
+    'SELECT * FROM education WHERE is_published = 1 ORDER BY sort_order, id'
+)->fetchAll(PDO::FETCH_ASSOC);
+$credentials = db()->query(
+    'SELECT * FROM credentials WHERE is_published = 1 ORDER BY sort_order, id'
 )->fetchAll(PDO::FETCH_ASSOC);
 
 $developmentAreas = [
@@ -57,12 +63,7 @@ $developmentAreas = [
         </h2>
 
         <p>
-            My journey in technology is shaped by formal education,
-            hands-on experience, independent exploration, and the
-            continuous development of practical solutions.
-            From software development to IT infrastructure,
-            every experience contributes to a broader understanding
-            of how technology can solve real-world problems.
+            My background combines formal IT education with hands-on experience in web development, software engineering, database systems, AI, and practical IT solutions.
         </p>
 
         <div class="journey-intro-status">
@@ -87,50 +88,40 @@ $developmentAreas = [
 <?php portfolioSectionTitle(
     'FOUNDATION / 01',
     'Professional foundation',
-    'The academic and professional qualifications supporting my technical development.'
+    'Academic details included in the public profile.'
 ); ?>
 
 <div class="journey-foundation-grid">
 
-    <article class="glass journey-foundation-card">
+    <?php foreach ($educationRecords as $record): ?>
+        <article class="glass journey-foundation-card">
+            <div class="journey-foundation-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <span class="section-index">ACADEMIC BACKGROUND</span>
+                <h3><?= e($record['qualification']) ?></h3>
+                <p><?= e($record['institution']) ?> · <?= e($record['attendance']) ?></p>
+                <p><?= e($record['description']) ?></p>
+            </div>
+            <span class="journey-foundation-code">EDUCATION / IT</span>
+        </article>
+    <?php endforeach; ?>
 
-        <div class="journey-foundation-icon">
-            <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-
-        <div>
-            <span class="section-index">ACADEMIC BACKGROUND</span>
-            <h3>Bachelor of Science in Information Technology</h3>
-            <p>
-                Formal education that established my foundation
-                in information technology, computing, and
-                software-related disciplines.
-            </p>
-        </div>
-
-        <span class="journey-foundation-code">EDUCATION / IT</span>
-
-    </article>
-
-    <article class="glass journey-foundation-card">
-
-        <div class="journey-foundation-icon">
-            <i class="fa-solid fa-certificate"></i>
-        </div>
-
-        <div>
-            <span class="section-index">PROFESSIONAL QUALIFICATION</span>
-            <h3>Civil Service Examination Passer</h3>
-            <p>
-                A professional qualification demonstrating
-                successful completion of the Civil Service
-                Examination.
-            </p>
-        </div>
-
-        <span class="journey-foundation-code">QUALIFICATION / VERIFIED</span>
-
-    </article>
+    <?php foreach ($credentials as $credential): ?>
+        <article class="glass journey-foundation-card">
+            <div class="journey-foundation-icon">
+                <i class="fa-solid fa-certificate"></i>
+            </div>
+            <div>
+                <span class="section-index"><?= e($credential['issuer']) ?></span>
+                <h3><?= e($credential['title']) ?></h3>
+                <p><?= e($credential['details']) ?></p>
+                <p><?= e($credential['verification_note']) ?></p>
+            </div>
+            <span class="journey-foundation-code">VERIFY RECORD</span>
+        </article>
+    <?php endforeach; ?>
 
 </div>
 
@@ -139,16 +130,16 @@ $developmentAreas = [
 ===================================================== -->
 
 <?php portfolioSectionTitle(
-    'TIMELINE / 02',
-    'Development milestones',
-    'A chronological presentation of the milestones documented in my portfolio.'
+    'PRACTICE / 02',
+    'IT and business operations',
+    'Documented technology services and operations.'
 ); ?>
 
-<?php if (!empty($journey)): ?>
+<?php if (!empty($professionalExperience)): ?>
 
     <div class="journey-timeline-expanded">
 
-        <?php foreach ($journey as $index => $item): ?>
+        <?php foreach ($professionalExperience as $index => $item): ?>
 
             <article class="journey-milestone">
 
@@ -168,7 +159,7 @@ $developmentAreas = [
                     <div class="journey-milestone-header">
 
                         <span class="section-index">
-                            <?= e($item['label']) ?>
+                            <?= e($item['engagement_type']) ?>
                         </span>
 
                         <span class="journey-milestone-number">
@@ -183,14 +174,26 @@ $developmentAreas = [
 
                     </div>
 
-                    <h3><?= e($item['title']) ?></h3>
+                    <h3><?= e($item['role']) ?> · <?= e($item['organization']) ?></h3>
+
+                    <?php if ($item['period'] !== ''): ?>
+                        <p><strong><?= e($item['period']) ?></strong></p>
+                    <?php endif; ?>
+
+                    <?php if ($item['location'] !== ''): ?>
+                        <p><?= e($item['location']) ?></p>
+                    <?php endif; ?>
 
                     <p><?= e($item['description']) ?></p>
+
+                    <?php if ($item['verification_note'] !== ''): ?>
+                        <p><?= e($item['verification_note']) ?></p>
+                    <?php endif; ?>
 
                     <div class="journey-milestone-footer">
                         <span>
                             <i class="fa-solid fa-check-circle"></i>
-                            DOCUMENTED EXPERIENCE
+                            REFERENCE RECORD
                         </span>
 
                         <span>
@@ -216,7 +219,7 @@ $developmentAreas = [
     <div class="glass journey-empty-state">
         <i class="fa-solid fa-timeline"></i>
         <h3>No milestones documented yet.</h3>
-        <p>Development milestones will appear here as the journey progresses.</p>
+        <p>Professional records will appear here when available.</p>
     </div>
 
 <?php endif; ?>

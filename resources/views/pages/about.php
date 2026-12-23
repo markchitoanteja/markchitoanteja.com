@@ -1,4 +1,11 @@
 <?php
+$educationRecords = db()->query(
+    'SELECT * FROM education WHERE is_published = 1 ORDER BY sort_order, id'
+)->fetchAll(PDO::FETCH_ASSOC);
+$credentials = db()->query(
+    'SELECT * FROM credentials WHERE is_published = 1 ORDER BY sort_order, id'
+)->fetchAll(PDO::FETCH_ASSOC);
+
 portfolioHeader(
     '01',
     'ABOUT THE DEVELOPER',
@@ -25,31 +32,31 @@ portfolioHeader(
             </p>
 
             <p>
-                I am an Information Technology graduate with a strong interest
-                in web development, software engineering, and practical
-                technology solutions. I enjoy building applications that
-                address real-world problems, improve workflows, and make
-                information more accessible.
+                I am an IT professional and developer whose documented work
+                spans web applications, database systems, practical IT
+                operations, and AI application experiments. I focus on useful
+                solutions and continuous hands-on learning.
             </p>
 
             <p>
-                My technical interests extend beyond application development
-                into networking, IT infrastructure, database management, and
-                locally hosted artificial intelligence. I enjoy understanding
-                how different technologies work together to create complete
-                and functional systems.
+                My technical interests extend across networking, IT
+                infrastructure, relational databases, and locally hosted
+                artificial intelligence. I enjoy understanding how these
+                technologies work together in practical systems.
             </p>
 
             <p>
-                My approach to development is hands-on. I take ideas from
-                initial requirements through planning, implementation,
-                testing, and continuous refinement. I value practical
-                solutions, maintainable code, and interfaces that are
+                I learn through experimentation, building practical tools,
+                and improving them over time. I value accurate information,
+                maintainable implementation, and interfaces that are
                 straightforward to use.
             </p>
 
             <blockquote class="about-quote">
                 “<?= e(setting('about_quote')) ?>”
+                <small>
+                    This is what I believe.
+                </small>
             </blockquote>
 
         </div>
@@ -87,13 +94,8 @@ portfolioHeader(
             </div>
 
             <div class="metadata-row">
-                <small>QUALIFICATION</small>
-                <strong><?= e(setting('qualification')) ?></strong>
-            </div>
-
-            <div class="metadata-row">
-                <small>STATUS</small>
-                <strong><?= e(setting('availability')) ?></strong>
+                <small>TECHNICAL FOCUS</small>
+                <strong>Web development &middot; PHP/Python &middot; Databases &middot; AI &middot; Networking</strong>
             </div>
 
         </aside>
@@ -170,49 +172,47 @@ portfolioSectionTitle(
 <?php
 portfolioSectionTitle(
     'PROFILE / 02',
-    'Education & qualification',
-    'My academic background and recorded professional qualification.'
+    'Education',
+    'Academic background recorded in the portfolio profile.'
 );
 ?>
 
 <div class="about-credentials">
 
-    <article class="glass credential-card">
+    <?php foreach ($educationRecords as $record): ?>
+        <article class="glass credential-card">
+            <div class="credential-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <span class="section-index">ACADEMIC BACKGROUND</span>
+                <h3><?= e($record['qualification']) ?></h3>
+                <p>
+                    <?= e($record['institution']) ?>
+                    <?php if ($record['attendance'] !== ''): ?>
+                        · <?= e($record['attendance']) ?>
+                    <?php endif; ?>
+                </p>
+                <p><?= e($record['description']) ?></p>
+            </div>
+            <span class="credential-mark">EDU</span>
+        </article>
+    <?php endforeach; ?>
 
-        <div class="credential-icon">
-            <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-
-        <div>
-            <span class="section-index">ACADEMIC BACKGROUND</span>
-            <h3><?= e(setting('education')) ?></h3>
-            <p>
-                Academic foundation in information technology, computing,
-                information systems, and software development.
-            </p>
-        </div>
-
-        <span class="credential-mark">EDU</span>
-
-    </article>
-
-    <article class="glass credential-card">
-
-        <div class="credential-icon">
-            <i class="fa-solid fa-award"></i>
-        </div>
-
-        <div>
-            <span class="section-index">PROFESSIONAL QUALIFICATION</span>
-            <h3><?= e(setting('qualification')) ?></h3>
-            <p>
-                Passed the Civil Service Examination.
-            </p>
-        </div>
-
-        <span class="credential-mark">CERT</span>
-
-    </article>
+    <?php foreach ($credentials as $credential): ?>
+        <article class="glass credential-card">
+            <div class="credential-icon">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+                <span class="section-index"><?= e($credential['issuer']) ?></span>
+                <h3><?= e($credential['title']) ?></h3>
+                <p><?= e($credential['details']) ?></p>
+                <p><?= e($credential['verification_note']) ?></p>
+            </div>
+            <span class="credential-mark">VERIFY</span>
+        </article>
+    <?php endforeach; ?>
 
 </div>
 
