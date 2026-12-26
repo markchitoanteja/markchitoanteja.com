@@ -339,13 +339,17 @@ if (
     $ipAddress = null;
 }
 $deviceDetails = visitorAnalyticsDeviceDetails();
+$createdAt = (new DateTimeImmutable(
+    'now',
+    new DateTimeZone('Asia/Manila')
+))->format('Y-m-d H:i:sP');
 
 $pdo = db();
 $statement = $pdo->prepare(
     'INSERT INTO visitor_events (' .
     'visitor_id, event_type, page, target, ip_address, device_type, ' .
-    'browser, operating_system, timezone, language' .
-    ') VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    'browser, operating_system, timezone, language, created_at' .
+    ') VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
 );
 $statement->execute([
     $visitorId,
@@ -357,7 +361,8 @@ $statement->execute([
     $deviceDetails['browser'],
     $deviceDetails['operating_system'],
     $timezone === '' ? null : $timezone,
-    $language === '' ? null : $language
+    $language === '' ? null : $language,
+    $createdAt
 ]);
 
 $dailyLimit['count'] = (int) $dailyLimit['count'] + 1;

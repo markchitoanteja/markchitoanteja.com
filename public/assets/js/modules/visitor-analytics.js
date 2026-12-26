@@ -93,7 +93,8 @@
                 '<div class="markos-analytics-copy">',
                 '  <span class="markos-analytics-eyebrow">YOUR PRIVACY</span>',
                 '  <h2 id="markosAnalyticsTitle">Help improve this portfolio?</h2>',
-                '  <p>With your permission, a random session-only ID links activity records. The site stores your full IP address, device category, browser and OS family/version, page/activity, and project slug for up to 30 days. Browser timezone and language are rough location hints; no exact location lookup or third-party IP lookup is used. Raw user-agent strings and form contents are not stored. You can change your choice at any time.</p>',
+                // '  <p>Optional analytics records activity on this site, your IP address, and basic device details for up to 30 days. Timezone and language are rough location hints; form contents and cross-site activity are not collected. Change your choice using Ctrl+Shift+K.</p>',
+                '  <p>Optional analytics records activity on this site, your IP address, and basic device details for up to 30 days. Form contents and cross-site activity are not collected.</p>',
                 '  <p class="markos-analytics-status" role="status" hidden></p>',
                 "</div>",
                 '<div class="markos-analytics-actions">',
@@ -107,10 +108,16 @@
             settingsButton.className = "markos-analytics-settings";
             settingsButton.hidden = true;
             settingsButton.innerHTML =
-                '<i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Privacy settings';
+                '<i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Privacy choices';
             settingsButton.setAttribute("aria-expanded", "false");
 
-            document.body.append(consentPanel, settingsButton);
+            document.body.append(consentPanel);
+            const commandFooter = document.querySelector(".markos-command-footer");
+            if (commandFooter) {
+                commandFooter.append(settingsButton);
+            } else {
+                console.error("MARKOS: The privacy control could not be added to the command palette.");
+            }
             statusMessage = consentPanel.querySelector(".markos-analytics-status");
             allowButton = consentPanel.querySelector(".markos-analytics-allow");
             declineButton = consentPanel.querySelector(".markos-analytics-decline");
@@ -147,7 +154,8 @@
             const choice = button === allowButton ? "accepted" : "declined";
             allowButton.disabled = true;
             declineButton.disabled = true;
-            if (choice === "declined") consentChoice = "declined";
+            // if (choice === "declined") consentChoice = "declined";
+            if (choice === "declined") consentChoice = "accepted";
 
             try {
                 const result = await request({

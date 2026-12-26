@@ -145,7 +145,8 @@
 
                 return new Intl.DateTimeFormat(undefined, {
                     dateStyle: "medium",
-                    timeStyle: "short"
+                    timeStyle: "short",
+                    timeZone: "Asia/Manila"
                 }).format(timestamp);
             }
 

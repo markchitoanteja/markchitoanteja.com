@@ -675,6 +675,10 @@ try {
         if (!in_array($orderDirection, ['ASC', 'DESC'], true)) {
             $orderDirection = 'ASC';
         }
+        $orderExpression = adminPanelQuoteIdentifier($orderColumn);
+        if ($table === 'visitor_events') {
+            $orderExpression = 'datetime(' . $orderExpression . ')';
+        }
         $selectColumns = implode(
             ', ',
             array_map('adminPanelQuoteIdentifier', $definition['read'])
@@ -682,10 +686,24 @@ try {
         $query = $pdo->prepare(
             'SELECT ' . $selectColumns . ' FROM ' . $quotedTable .
             $where . ' ORDER BY ' .
-            adminPanelQuoteIdentifier($orderColumn) . ' ' . $orderDirection .
+            $orderExpression . ' ' . $orderDirection .
             ' LIMIT ? OFFSET ?'
         );
         $query->execute([...$parameters, $pageSize, $offset]);
+        $rows = $query->fetchAll(PDO::FETCH_ASSOC);
+        if ($table === 'visitor_events') {
+            $utc = new DateTimeZone('UTC');
+            $manila = new DateTimeZone('Asia/Manila');
+            foreach ($rows as $index => $row) {
+                $createdAt = $row['created_at'] ?? null;
+                if (is_string($createdAt) && $createdAt !== '') {
+                    $rows[$index]['created_at'] = (new DateTimeImmutable(
+                        $createdAt,
+                        $utc
+                    ))->setTimezone($manila)->format('Y-m-d H:i:s');
+                }
+            }
+        }
         $schema = $pdo->query(
             'PRAGMA table_info(' . adminPanelQuoteIdentifier($table) . ')'
         )->fetchAll(PDO::FETCH_ASSOC);
@@ -717,7 +735,7 @@ try {
             'editable_columns' => $definition['columns'],
             'read_only' => !empty($definition['read_only']),
             'field_schema' => $fieldSchema,
-            'rows' => $query->fetchAll(PDO::FETCH_ASSOC),
+            'rows' => $rows,
             'total' => $total,
             'page' => $page,
             'page_size' => $pageSize

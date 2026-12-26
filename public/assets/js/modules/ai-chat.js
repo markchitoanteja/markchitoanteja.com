@@ -6,6 +6,16 @@
         const $ = app.$;
         const escapeHTML = app.terminal.escapeHTML;
         const playKeyTick = app.audio.playKeyTick;
+        const TIME_ZONE = "Asia/Manila";
+
+        function manilaDateKey(date) {
+            return new Intl.DateTimeFormat("en-CA", {
+                timeZone: TIME_ZONE,
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit"
+            }).format(date);
+        }
 
         function setAIPromptButtonsDisabled(disabled) {
             $(".ai-prompt-list button")
@@ -24,14 +34,33 @@
             const minutes = Math.floor(elapsed / 60000);
             if (minutes < 1) return "Just now";
             if (minutes < 60) return minutes === 1 ? "1 minute ago" : `${minutes} minutes ago`;
-            const sameDay = date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+            const sameDay = manilaDateKey(date) === manilaDateKey(now);
             if (sameDay) {
-                return new Intl.DateTimeFormat("en-PH", { hour: "numeric", minute: "2-digit", hour12: true }).format(date).toLowerCase();
+                return new Intl.DateTimeFormat("en-PH", {
+                    hour: "numeric",
+                    minute: "2-digit",
+                    hour12: true,
+                    timeZone: TIME_ZONE
+                }).format(date).toLowerCase();
             }
             if (elapsed < 7 * 24 * 60 * 60 * 1000) {
-                return new Intl.DateTimeFormat("en-PH", { weekday: "long", hour: "numeric", minute: "2-digit", hour12: true }).format(date);
+                return new Intl.DateTimeFormat("en-PH", {
+                    weekday: "long",
+                    hour: "numeric",
+                    minute: "2-digit",
+                    hour12: true,
+                    timeZone: TIME_ZONE
+                }).format(date);
             }
-            return new Intl.DateTimeFormat("en-PH", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(date);
+            return new Intl.DateTimeFormat("en-PH", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+                hour: "numeric",
+                minute: "2-digit",
+                hour12: true,
+                timeZone: TIME_ZONE
+            }).format(date);
         }
 
         function updateAITimestamps() {

@@ -1,15 +1,15 @@
 {
     "application":  "MARKOS",
-    "version":  "2.1.285",
+    "version":  "2.1.316",
     "major":  2,
     "minor":  1,
-    "patch":  285,
-    "build":  330,
-    "build_id":  "MARKOS-2.1.285+0330",
-    "built_at":  "2026-12-26T21:50:35+08:00",
+    "patch":  316,
+    "build":  361,
+    "build_id":  "MARKOS-2.1.316+0361",
+    "built_at":  "2026-12-26T22:23:42+08:00",
     "last_modified_file":  "public/assets/js/modules/visitor-analytics.js",
     "build_reason":  "Source file modified",
-    "total_builds":  330,
+    "total_builds":  361,
     "latest_files":  [
                          {
                              "path":  "public/assets/js/modules/visitor-analytics.js",
@@ -6098,6 +6098,471 @@
                     {
                         "build_id":  "MARKOS-2.1.285+0330",
                         "built_at":  "2026-12-26T21:50:35+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.286+0331",
+                        "built_at":  "2026-12-26T22:05:02+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.287+0332",
+                        "built_at":  "2026-12-26T22:05:08+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.288+0333",
+                        "built_at":  "2026-12-26T22:05:12+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.289+0334",
+                        "built_at":  "2026-12-26T22:05:17+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/visitor-analytics.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.290+0335",
+                        "built_at":  "2026-12-26T22:05:31+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.291+0336",
+                        "built_at":  "2026-12-26T22:05:38+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.292+0337",
+                        "built_at":  "2026-12-26T22:05:47+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/visitor-analytics.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.293+0338",
+                        "built_at":  "2026-12-26T22:08:58+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.294+0339",
+                        "built_at":  "2026-12-26T22:09:03+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/terminal.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.295+0340",
+                        "built_at":  "2026-12-26T22:09:07+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/developer-tools.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.296+0341",
+                        "built_at":  "2026-12-26T22:09:13+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/ai-chat.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.297+0342",
+                        "built_at":  "2026-12-26T22:09:23+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/admin-panel.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.298+0343",
+                        "built_at":  "2026-12-26T22:09:36+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/admin-panel.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.299+0344",
+                        "built_at":  "2026-12-26T22:09:38+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/admin-panel.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.300+0345",
+                        "built_at":  "2026-12-26T22:13:10+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/visitor-analytics.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.301+0346",
+                        "built_at":  "2026-12-26T22:13:14+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.302+0347",
+                        "built_at":  "2026-12-26T22:13:17+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/admin-panel.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.303+0348",
+                        "built_at":  "2026-12-26T22:13:23+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/admin-panel.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.304+0349",
+                        "built_at":  "2026-12-26T22:14:01+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/admin-panel.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.305+0350",
+                        "built_at":  "2026-12-26T22:16:21+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/admin-panel.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.306+0351",
+                        "built_at":  "2026-12-26T22:16:24+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/admin-panel.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.307+0352",
+                        "built_at":  "2026-12-26T22:20:31+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.308+0353",
+                        "built_at":  "2026-12-26T22:20:51+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.309+0354",
+                        "built_at":  "2026-12-26T22:20:53+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.310+0355",
+                        "built_at":  "2026-12-26T22:20:56+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.311+0356",
+                        "built_at":  "2026-12-26T22:21:05+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.312+0357",
+                        "built_at":  "2026-12-26T22:21:29+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.313+0358",
+                        "built_at":  "2026-12-26T22:21:32+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.314+0359",
+                        "built_at":  "2026-12-26T22:23:37+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.315+0360",
+                        "built_at":  "2026-12-26T22:23:39+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.316+0361",
+                        "built_at":  "2026-12-26T22:23:42+08:00",
                         "modified_files":  [
                                                {
                                                    "path":  "public/assets/js/modules/visitor-analytics.js",

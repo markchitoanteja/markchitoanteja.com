@@ -73,8 +73,7 @@
   gap: 8px;
 }
 
-.markos-analytics-actions button,
-.markos-analytics-settings {
+.markos-analytics-actions button {
   min-height: 38px;
   padding: 9px 13px;
   border: 1px solid rgba(114, 150, 255, .2);
@@ -97,8 +96,7 @@
   background: linear-gradient(115deg, #329bc1, #2b81a5);
 }
 
-.markos-analytics-actions button:hover:not(:disabled),
-.markos-analytics-settings:hover {
+.markos-analytics-actions button:hover:not(:disabled) {
   border-color: rgba(87, 223, 255, .48);
   color: #effcff;
   transform: translateY(-1px);
@@ -109,19 +107,21 @@
   cursor: wait;
 }
 
-.markos-analytics-settings {
-  position: fixed;
-  z-index: 5000;
-  right: 20px;
-  bottom: 18px;
+.markos-command-footer .markos-analytics-settings {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
-.markos-analytics-settings i {
-  color: #57dfff;
+.markos-command-footer .markos-analytics-settings:hover {
+  color: #b6c8db;
+  text-decoration: underline;
 }
 
 .markos-analytics-consent button:focus-visible,
@@ -167,16 +167,10 @@
   .markos-analytics-copy p {
     font-size: 10px;
   }
-
-  .markos-analytics-settings {
-    right: 12px;
-    bottom: 12px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .markos-analytics-consent *,
-  .markos-analytics-settings {
+  .markos-analytics-consent * {
     transition-duration: .01ms !important;
   }
 }

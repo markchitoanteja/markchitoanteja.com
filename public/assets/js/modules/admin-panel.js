@@ -4,6 +4,7 @@
     window.MarkOSModules = window.MarkOSModules || {};
     window.MarkOSModules.adminPanel = function () {
         const apiUrl = "api/admin-panel.php";
+        const timeZone = "Asia/Manila";
         const sections = [
             { key: "settings", label: "Settings", icon: "fa-sliders", group: "Portfolio" },
             { key: "projects", label: "Projects", icon: "fa-layer-group", group: "Portfolio" },
@@ -294,9 +295,29 @@
             }
         }
 
-        function renderCell(value) {
+        function renderCell(value, column, table) {
             if (value === null || value === undefined) return "—";
             const text = String(value).replace(/\s+/g, " ").trim();
+            if (column === "created_at" && table === "visitor_events") {
+                return text;
+            }
+            if (
+                column === "created_at" &&
+                /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})?$/i.test(text)
+            ) {
+                const timestampValue = text.replace(" ", "T");
+                const hasTimezone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(timestampValue);
+                const timestamp = new Date(
+                    hasTimezone ? timestampValue : timestampValue + "Z"
+                );
+                if (!Number.isNaN(timestamp.getTime())) {
+                    return new Intl.DateTimeFormat("en-PH", {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                        timeZone: timeZone
+                    }).format(timestamp);
+                }
+            }
             return text.length > 120 ? text.slice(0, 117) + "…" : text;
         }
 
@@ -355,10 +376,12 @@
                 tr.dataset.recordId = row[result.primary];
                 displayColumns.forEach(function (column) {
                     const cell = document.createElement("td");
-                    cell.textContent = renderCell(row[column]);
-                    cell.title = row[column] === null
-                        ? ""
-                        : String(row[column]);
+                    cell.textContent = renderCell(row[column], column, result.table);
+                    if (column === "created_at") {
+                        cell.title = cell.textContent;
+                    } else if (row[column] !== null) {
+                        cell.title = String(row[column]);
+                    }
                     tr.appendChild(cell);
                 });
                 if (!result.read_only) {

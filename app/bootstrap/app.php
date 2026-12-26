@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+date_default_timezone_set('Asia/Manila');
+
 define('PROJECT_ROOT', dirname(__DIR__, 2));
 define('APP_ROOT', dirname(__DIR__));
 define('PUBLIC_PATH', PROJECT_ROOT . '/public');
@@ -953,11 +955,13 @@ function db(): PDO
     addSqliteColumnIfMissing($pdo, 'visitor_events', $column, $definition);
   }
   $expiredVisitorEvents = $pdo->query(
-    "SELECT 1 FROM visitor_events WHERE created_at < datetime('now', '-30 days') LIMIT 1"
+    "SELECT 1 FROM visitor_events WHERE " .
+    "datetime(created_at) < datetime('now', '-30 days') LIMIT 1"
   )->fetchColumn();
   if ($expiredVisitorEvents !== false) {
     $pdo->exec(
-      "DELETE FROM visitor_events WHERE created_at < datetime('now', '-30 days')"
+      "DELETE FROM visitor_events WHERE " .
+      "datetime(created_at) < datetime('now', '-30 days')"
     );
   }
 

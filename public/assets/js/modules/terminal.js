@@ -9,6 +9,13 @@
         const playSound = app.audio.playSound;
         const playKeyTick = app.audio.playKeyTick;
         const playExclusiveEffect = app.audio.playExclusiveEffect;
+        const LOCAL_TIME_ZONE = "Asia/Manila";
+
+        function formatLocalTime(date, options) {
+            return new Intl.DateTimeFormat("en-PH", Object.assign({
+                timeZone: LOCAL_TIME_ZONE
+            }, options)).format(date);
+        }
 
         // 2. DOM ELEMENTS
         // =========================================================
@@ -1349,7 +1356,10 @@
         // =========================================================
 
         function cmdDate() {
-            printOutput(new Date().toString());
+            printOutput(formatLocalTime(new Date(), {
+                dateStyle: "full",
+                timeStyle: "long"
+            }));
         }
 
         // =========================================================
@@ -1384,7 +1394,12 @@
 
         function cmdUptime() {
             printOutput(
-                new Date().toLocaleTimeString() +
+                formatLocalTime(new Date(), {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                }) +
                 " " +
                 SYSTEM.uptime +
                 ", 1 user, load average: 0.08, 0.12, 0.09"
@@ -1458,7 +1473,12 @@
         function cmdTop() {
             printOutput([
                 "top - " +
-                new Date().toLocaleTimeString() +
+                formatLocalTime(new Date(), {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                }) +
                 " up 2:14, 1 user, load average: 0.08, 0.12, 0.09",
                 "Tasks:  78 total,   1 running,  77 sleeping,   0 stopped",
                 "%Cpu(s):  2.1 us,  1.2 sy,  0.0 ni, 96.2 id",
@@ -2483,10 +2503,12 @@
             if (!node) return;
 
             const update = function () {
-                node.textContent = new Date().toLocaleTimeString(
-                    "en-GB",
-                    { hour12: false }
-                );
+                node.textContent = formatLocalTime(new Date(), {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                });
             };
 
             update();
