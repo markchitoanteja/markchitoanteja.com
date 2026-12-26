@@ -17,6 +17,11 @@ $assetVersionsJson = json_encode(
     JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR
 );
 $audioVersion = (string) BUILD_NUMBER;
+$deploymentBuilderAvailable = in_array(
+    $_SERVER['REMOTE_ADDR'] ?? '',
+    ['127.0.0.1', '::1'],
+    true
+);
 
 // This is a test Comment
 
@@ -102,6 +107,7 @@ $pageUrl = $baseUrl;
         data-build-number="<?= e((string) BUILD_NUMBER) ?>"
         data-build-id="<?= e(BUILD_ID) ?>"
         data-deployment-builder-url="<?= e(rtrim(BASE_URL, '/') . '/deployment-builder') ?>"
+        data-deployment-builder-available="<?= $deploymentBuilderAvailable ? 'true' : 'false' ?>"
         data-asset-versions="<?= e($assetVersionsJson) ?>"
         data-audio-version="<?= e($audioVersion) ?>"
     ></div>

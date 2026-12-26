@@ -502,26 +502,43 @@
                 return { level: "INFO", message: message };
             }
 
+            const builderRoot = document.getElementById("root");
+            const builderAvailable = Boolean(
+                builderRoot &&
+                builderRoot.dataset.deploymentBuilderAvailable === "true"
+            );
+
             const commands = [
                 {
                     syntax: "builder",
                     aliases: ["open builder", "deployment builder"],
-                    description: "Open the MARKOS Deployment Builder.",
+                    description: builderAvailable
+                        ? "Open the MARKOS Deployment Builder."
+                        : "Unavailable online; local development only.",
                     run: function () {
                         const root = document.getElementById("root");
+
+                        if (!builderAvailable) {
+                            return information(
+                                "The Deployment Builder is disabled on the hosted website. Use a local development environment to access it."
+                            );
+                        }
+
                         const builderUrl = root
                             ? root.dataset.deploymentBuilderUrl
                             : "";
 
+                        if (!builderUrl) {
+                            return information(
+                                "Deployment Builder URL is unavailable."
+                            );
+                        }
+
                         window.setTimeout(function () {
-                            if (builderUrl) {
-                                window.location.assign(builderUrl);
-                            }
+                            window.location.assign(builderUrl);
                         }, 80);
 
-                        return builderUrl
-                            ? success("Opening the Deployment Builder.")
-                            : information("Deployment Builder URL is unavailable.");
+                        return success("Opening the Deployment Builder.");
                     }
                 },
                 {

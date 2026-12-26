@@ -1,29 +1,24 @@
 {
     "application":  "MARKOS",
-    "version":  "2.1.240",
+    "version":  "2.1.242",
     "major":  2,
     "minor":  1,
-    "patch":  240,
-    "build":  285,
-    "build_id":  "MARKOS-2.1.240+0285",
-    "built_at":  "2026-12-26T20:14:25+08:00",
-    "last_modified_file":  "deployment-builder/storage/builds/markos-build-0024-fac509ea.zip",
-    "build_reason":  "Source changes grouped into one save batch",
-    "total_builds":  285,
+    "patch":  242,
+    "build":  287,
+    "build_id":  "MARKOS-2.1.242+0287",
+    "built_at":  "2026-12-26T20:31:26+08:00",
+    "last_modified_file":  "public/assets/js/modules/developer-tools.js",
+    "build_reason":  "Source file modified",
+    "total_builds":  287,
     "latest_files":  [
                          {
-                             "path":  "deployment-builder/storage/build-counter.json",
+                             "path":  "public/assets/js/modules/developer-tools.js",
                              "change":  "modified",
-                             "category":  "Backend"
-                         },
-                         {
-                             "path":  "deployment-builder/storage/builds/markos-build-0024-fac509ea.zip",
-                             "change":  "added",
-                             "category":  "Backend"
+                             "category":  "Frontend"
                          }
                      ],
     "latest_categories":  [
-                              "Backend"
+                              "Frontend"
                           ],
     "history":  [
                     {
@@ -5364,6 +5359,42 @@
                                            "Backend"
                                        ],
                         "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.241+0286",
+                        "built_at":  "2026-12-26T20:30:55+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/index.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "public/assets/js/modules/developer-tools.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend",
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.242+0287",
+                        "built_at":  "2026-12-26T20:31:26+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/developer-tools.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
                     }
                 ]
 }
