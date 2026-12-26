@@ -16,20 +16,12 @@ $assetVersionsJson = json_encode(
     $assetVersions,
     JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR
 );
-$audioVersion = implode('-', array_map('filemtime', [
-    ASSETS_PATH . '/audio/access-denied.mp3',
-    ASSETS_PATH . '/audio/access-granted.mp3',
-    ASSETS_PATH . '/audio/command-execute.mp3',
-    ASSETS_PATH . '/audio/flip-card.mp3',
-    ASSETS_PATH . '/audio/keyboard.mp3',
-    ASSETS_PATH . '/audio/system-boot.mp3',
-    ASSETS_PATH . '/audio/ui-click.mp3'
-]));
+$audioVersion = (string) BUILD_NUMBER;
 
 // This is a test Comment
 
 $description = $siteName . ' — IT Professional and Web Developer specializing in web development, software engineering, and IT solutions.';
-$previewImage = ASSETS_URL . 'images/markos-preview.jpg?v=' . filemtime(ASSETS_PATH . '/images/markos-preview.jpg');
+$previewImage = ASSETS_URL . 'images/markos-preview.jpg?v=' . BUILD_NUMBER;
 $pageUrl = $baseUrl;
 ?>
 <!DOCTYPE html>
@@ -82,7 +74,7 @@ $pageUrl = $baseUrl;
     <meta name="twitter:image:alt" content="<?= e($siteName) ?> portfolio preview">
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="<?= e($baseUrl) ?>favicon.ico?v=<?= e((string) filemtime(PUBLIC_PATH . '/favicon.ico')) ?>" type="image/x-icon">
+    <link rel="shortcut icon" href="<?= e($baseUrl) ?>favicon.ico?v=<?= e((string) BUILD_NUMBER) ?>" type="image/x-icon">
 
     <style>
         html,

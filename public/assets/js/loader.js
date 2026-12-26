@@ -536,7 +536,7 @@
                     <span class="markos-loader-core">M</span>
                 </div>
 
-                <h1 class="markos-loader-brand">MARK<span class="markos-os">OS</span></h1>
+                <h1 class="markos-loader-brand">MARKOS</h1>
 
                 <p class="markos-loader-subtitle">
                     Personal Technology Portfolio

@@ -16,7 +16,7 @@ portfolioHeader(
 
         <a
             class="btn-glow cv-download-button"
-            href="assets/documents/mark-chito-anteja-cv.pdf?v=<?= filemtime(PUBLIC_PATH . '/assets/documents/mark-chito-anteja-cv.pdf') ?>"
+            href="assets/documents/mark-chito-anteja-cv.pdf?v=<?= e((string) BUILD_NUMBER) ?>"
             download="mark-chito-anteja-cv.pdf"
         >
             <i class="fa-solid fa-download" aria-hidden="true"></i>
@@ -28,10 +28,10 @@ portfolioHeader(
         <picture class="cv-preview-picture">
             <source
                 type="image/webp"
-                srcset="assets/documents/mark-chito-anteja-cv-preview.webp?v=<?= filemtime(PUBLIC_PATH . '/assets/documents/mark-chito-anteja-cv-preview.webp') ?>"
+                srcset="assets/documents/mark-chito-anteja-cv-preview.webp?v=<?= e((string) BUILD_NUMBER) ?>"
             >
             <img
-                src="assets/documents/mark-chito-anteja-cv-preview.png?v=<?= filemtime(PUBLIC_PATH . '/assets/documents/mark-chito-anteja-cv-preview.png') ?>"
+                src="assets/documents/mark-chito-anteja-cv-preview.png?v=<?= e((string) BUILD_NUMBER) ?>"
                 alt="Preview of Mark Chito Anteja's curriculum vitae"
                 width="816"
                 height="1037"

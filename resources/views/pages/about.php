@@ -55,7 +55,7 @@ portfolioHeader(
             <blockquote class="about-quote">
                 “<?= e(setting('about_quote')) ?>”
                 <small>
-                    This is what I believe.
+                    — Warren Buffett
                 </small>
             </blockquote>
 
@@ -67,10 +67,10 @@ portfolioHeader(
                 <picture class="profile-photo-picture">
                     <source
                         type="image/webp"
-                        srcset="assets/images/me-640.webp?v=<?= filemtime(PUBLIC_PATH . '/assets/images/me-640.webp') ?>"
+                        srcset="assets/images/me-640.webp?v=<?= e((string) BUILD_NUMBER) ?>"
                     >
                     <img
-                        src="assets/images/me.jpeg?v=<?= filemtime(PUBLIC_PATH . '/assets/images/me.jpeg') ?>"
+                        src="assets/images/me.jpeg?v=<?= e((string) BUILD_NUMBER) ?>"
                         alt="<?= e(setting('name')) ?>"
                         width="992"
                         height="1001"

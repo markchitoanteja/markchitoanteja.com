@@ -77,7 +77,7 @@ if (($_GET['view'] ?? '') === 'mobile') {
 
     <div class="access-topline">
         <span data-no-markos-branding><i class="fa-solid fa-microchip"></i> MARKOS / PERSONAL COMPUTING ENVIRONMENT</span>
-        <span><?= e(buildVersionLabel()) ?> <b class="access-live-dot"></b> STANDBY</span>
+        <span data-no-markos-branding><?= e(buildVersionLabel()) ?> <b class="access-live-dot"></b> STANDBY</span>
     </div>
 
     <div class="access-center" id="standbyPanel">
@@ -363,7 +363,7 @@ if (($_GET['view'] ?? '') === 'mobile') {
     class="project-image-viewer"
     id="projectImageViewer"
     aria-hidden="true"
-    data-fallback-src="<?= e(rtrim(BASE_URL, '/') . '/' . PROJECT_IMAGE_PLACEHOLDER . '?v=' . filemtime(PUBLIC_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, PROJECT_IMAGE_PLACEHOLDER))) ?>"
+    data-fallback-src="<?= e(rtrim(BASE_URL, '/') . '/' . PROJECT_IMAGE_PLACEHOLDER . '?v=' . BUILD_NUMBER) ?>"
     hidden
 >
     <button
@@ -421,7 +421,7 @@ if (($_GET['view'] ?? '') === 'mobile') {
                 id="projectImageViewerImage"
                 alt=""
                 decoding="async"
-                data-fallback-src="<?= e(rtrim(BASE_URL, '/') . '/' . PROJECT_IMAGE_PLACEHOLDER . '?v=' . filemtime(PUBLIC_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, PROJECT_IMAGE_PLACEHOLDER))) ?>"
+                data-fallback-src="<?= e(rtrim(BASE_URL, '/') . '/' . PROJECT_IMAGE_PLACEHOLDER . '?v=' . BUILD_NUMBER) ?>"
             >
 
             <p class="project-image-viewer-unavailable" id="projectImageViewerUnavailable" hidden>

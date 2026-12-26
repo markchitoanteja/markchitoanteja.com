@@ -362,68 +362,68 @@ function seedPortfolioContent(PDO $pdo): void
 
     $projects = [
       [
-        'markos',
-        'MARKOS',
-        'PERSONAL PORTFOLIO / AI ASSISTANT',
-        'A terminal-inspired personal portfolio and AI assistant featuring interactive navigation, dynamic page loading, portfolio sections, and knowledge-grounded assistant behavior.',
-        'PHP, JavaScript, jQuery, Bootstrap, AJAX, SQLite, AI integration',
-        'assets/images/markos-preview.jpg',
-        'https://markchitoanteja.com/',
-        'https://github.com/markchitoanteja/markchitoanteja.com',
+        'barangay-household-monitoring-system',
+        'Barangay Cansangaya Household Information System (BCHIS)',
+        'COMMUNITY / HOUSEHOLD INFORMATION SYSTEM',
+        'A locally operated web-based system for Barangay Cansangaya in Can-Avid, Eastern Samar. It centralizes household and resident records, demographic information, record search, and barangay statistics for administrative work.',
+        'PHP, MySQL, Apache, XAMPP',
+        'assets/images/barangay-household-monitoring-system.png',
+        '',
+        'https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System',
         0,
         1,
-        'PERSONAL PORTFOLIO',
+        'DOCUMENTED PROJECT',
         '',
-        'Terminal-style navigation|Custom commands|AJAX page loading|Portfolio content|MARKOS AI',
-        'The current portfolio uses PHP, JavaScript, Bootstrap, AJAX, and SQLite and includes the MARKOS AI assistant.'
+        'Household record management|Resident information management|Barangay statistics dashboard|Record search and filtering|Login-protected access',
+        'The repository documents local operation with Apache, PHP, and MySQL through XAMPP, including household and resident records and a dashboard for barangay statistics.'
+      ],
+      [
+        'grade-monitoring-system',
+        'Grade Monitoring System',
+        'EDUCATION / GRADE MANAGEMENT SYSTEM',
+        'A web application for Can-Avid National High School that helps teachers manage student grades, gives students a portal to review their progress, and provides administrators with user and subject controls.',
+        'PHP, Hack, JavaScript, CSS, MySQL',
+        'assets/images/grade-monitoring-system.png',
+        '',
+        'https://github.com/markchitoanteja/Grade-Monitoring-System-For-Can-Avid-National-High-School',
+        1,
+        1,
+        'ACADEMIC WEB APPLICATION',
+        '',
+        'Teacher grade management|Student grade and progress portal|Administrator controls for users and subjects|Grade distribution and trend analytics|Role-based access',
+        'The repository describes a PHP-led web application with JavaScript and CSS, backed by MySQL or a compatible database. Its README documents separate teacher, student, and administrator workflows.'
+      ],
+      [
+        'kuya-mark-wifi',
+        'Kuya Mark Wi-Fi',
+        'BUSINESS WEBSITE / INTERNET & IT SERVICES',
+        'The public website for Kuya Mark Wi-Fi, presenting internet and Piso Wi-Fi installation, network setup, technical support, service information, and customer contact options.',
+        'HTML5, CSS3, JavaScript, Bootstrap, jQuery',
+        'assets/images/kuya-mark-wifi.png',
+        'https://kuyamarkwifi.com/',
+        'https://github.com/markchitoanteja/markchitoanteja.github.io',
+        2,
+        1,
+        'BUSINESS WEBSITE',
+        '',
+        'Business profile and service listings|Internet plans and installation information|Piso Wi-Fi and network services|Browser-based FAQ chatbot|Separate payment and invoice tools',
+        'The GitHub repository contains the public site, a JavaScript FAQ chatbot, and separate local business tools. The FAQ chatbot uses a client-side knowledge object rather than an online AI service.'
       ],
       [
         'marklm',
         'MarkLM',
-        'AI / CUSTOMER SUPPORT EXPERIMENT',
-        'An experimental customer-support assistant for Kuya Mark Wi-Fi that uses business-specific information, retrieval methods, and a locally hosted language model to produce grounded responses.',
-        'Python, Flask, Ollama, Qwen, sentence embeddings, TF-IDF',
+        'AI / CUSTOMER SUPPORT PROTOTYPE',
+        'A local AI customer-support assistant developed for Kuya Mark Wi-Fi. It retrieves company FAQ information to help answer customer questions about plans, installation, services, and technical support, with a fallback when relevant information is unavailable.',
+        'Python, Flask, Ollama, Qwen3 0.6B, sentence-transformers, scikit-learn TF-IDF, HTML, CSS, JavaScript',
         'assets/images/marklm.png',
         '',
         'https://github.com/markchitoanteja/MarkLM',
-        1,
-        1,
-        'EXPERIMENTAL',
-        '',
-        'Company-specific FAQ retrieval|Semantic and lexical retrieval|Locally hosted Qwen through Ollama|Grounded response generation',
-        'The project explores sentence embeddings, TF-IDF, and retrieval-augmented generation with locally hosted language models.'
-      ],
-      [
-        'smart-study-app',
-        'Smart Study App',
-        'EDUCATION / AI-ASSISTED LEARNING',
-        'A Flask-based educational application under development and experimentation, intended to support lesson uploads, text extraction, AI-assisted examination generation, and answer feedback.',
-        'Python, Flask, Bootstrap, jQuery, SQLite, Ollama, Qwen3, PyMuPDF',
-        PROJECT_IMAGE_PLACEHOLDER,
-        '',
-        '',
-        2,
-        1,
-        'UNDER DEVELOPMENT',
-        '',
-        'Student profiles|PDF lesson and syllabus uploads|Text extraction|AI-assisted questions|Answer feedback',
-        'Documented development stack includes Flask, SQLite, Ollama, Qwen3, and PyMuPDF. Assessments are not represented as scientifically validated tests.'
-      ],
-      [
-        'bchis',
-        'Barangay Cansangaya Household Information System (BCHIS)',
-        'COMMUNITY / HOUSEHOLD INFORMATION SYSTEM',
-        'A web-based information system for barangay officials to manage household and resident records, organize demographic information, search records, and review barangay statistics.',
-        'PHP, MySQL, Apache, XAMPP',
-        PROJECT_IMAGE_PLACEHOLDER,
-        '',
-        'https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System',
         3,
         1,
-        'DOCUMENTED PROJECT',
+        'FUNCTIONAL PROTOTYPE',
         '',
-        'Household record management|Resident records management|Barangay statistics dashboard|Record search and filtering|Secure login|Local database storage',
-        'The repository README describes local operation with Apache, PHP, and MySQL through XAMPP.'
+        'Company-specific FAQ knowledge base|Hybrid semantic and lexical search|Locally hosted Qwen3 responses through Ollama|Fallback contact guidance|Conversation logging|Website chat integration',
+        'The Flask application uses sentence embeddings and TF-IDF to retrieve FAQ context before generating responses with Qwen3 through Ollama. The README describes it as a functional prototype under active development.'
       ],
     ];
 
@@ -469,31 +469,12 @@ function seedPortfolioContent(PDO $pdo): void
     $pdo->exec("
       UPDATE projects
       SET is_published = 0
-      WHERE (
-        slug IN (
-          'bchis',
-          'can-avid-dental-center',
-          'grade-monitoring-system',
-          'smart-reviewer',
-          'kuya-mark-wifi'
-        )
-        OR title IN (
-          'Barangay Information System',
-          'Barangay Cansangaya Household Information System (BCHIS)',
-          'Can-Avid Dental Center',
-          'Grade Monitoring System',
-          'Smart Reviewer',
-          'Kuya Mark Wi-Fi'
-        )
-        OR github_url IN (
-          'https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System',
-          'https://github.com/markchitoanteja/Can-Avid-Dental-Center',
-          'https://github.com/markchitoanteja/Grade-Monitoring-System-For-Can-Avid-National-High-School',
-          'https://github.com/markchitoanteja/Smart-Reviewer',
-          'https://github.com/markchitoanteja/markchitoanteja.github.io'
-        )
+      WHERE slug NOT IN (
+        'barangay-household-monitoring-system',
+        'grade-monitoring-system',
+        'kuya-mark-wifi',
+        'marklm'
       )
-      AND slug <> 'bchis'
     ");
 
     $skills = [

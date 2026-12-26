@@ -12,6 +12,56 @@ $(document).ready(function () {
     if (runtime.initializationStarted) return;
     runtime.initializationStarted = true;
 
+    document.addEventListener("click", function (event) {
+        if (!(event.target instanceof Element)) return;
+
+        const button = event.target.closest(".cv-download-button");
+
+        if (!button) return;
+
+        event.preventDefault();
+
+        if (button.dataset.downloadProcessing === "true") return;
+
+        const originalMarkup = button.innerHTML;
+
+        function resetButton() {
+            button.classList.remove("is-loading");
+            button.removeAttribute("aria-disabled");
+            button.removeAttribute("aria-busy");
+            button.removeAttribute("aria-label");
+            delete button.dataset.downloadProcessing;
+            button.innerHTML = originalMarkup;
+        }
+
+        button.dataset.downloadProcessing = "true";
+        button.classList.add("is-loading");
+        button.setAttribute("aria-disabled", "true");
+        button.setAttribute("aria-busy", "true");
+        button.setAttribute("aria-label", "Preparing CV download");
+        button.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>' +
+            " Preparing download...";
+
+        const downloadLink = document.createElement("a");
+        downloadLink.href = button.href;
+        downloadLink.download = "mark-chito-anteja-cv.pdf";
+        downloadLink.hidden = true;
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+
+        window.setTimeout(function () {
+            button.classList.remove("is-loading");
+            button.removeAttribute("aria-busy");
+            button.setAttribute("aria-label", "CV download started");
+            button.innerHTML =
+                '<i class="fa-solid fa-check" aria-hidden="true"></i>' +
+                " Download started";
+            window.setTimeout(resetButton, 1500);
+        }, 350);
+    });
+
     $.ajax({
         url: "root.php",
         method: "GET",

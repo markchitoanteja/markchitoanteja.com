@@ -20,7 +20,7 @@ foreach ($projectImageRows as $projectImageRow) {
 $placeholderFile = PUBLIC_PATH . DIRECTORY_SEPARATOR
     . str_replace('/', DIRECTORY_SEPARATOR, PROJECT_IMAGE_PLACEHOLDER);
 $placeholderImageUrl = rtrim(BASE_URL, '/') . '/' . PROJECT_IMAGE_PLACEHOLDER
-    . '?v=' . filemtime($placeholderFile);
+    . '?v=' . BUILD_NUMBER;
 
 $githubProfile = 'https://github.com/markchitoanteja';
 
@@ -233,7 +233,7 @@ portfolioSectionTitle(
 
                 if ($imageFile !== null && is_file($imageFile)) {
                     if (!$isFallback) {
-                        $cachedImageUrl .= '?v=' . filemtime($imageFile);
+                        $cachedImageUrl .= '?v=' . BUILD_NUMBER;
                         $imageFullUrl = $cachedImageUrl;
 
                         $assetPath = substr(
@@ -256,7 +256,7 @@ portfolioSectionTitle(
                             }
 
                             $webpUrl = rtrim(BASE_URL, '/') . '/' . $webpPath
-                                . '?v=' . filemtime($webpFile);
+                                . '?v=' . BUILD_NUMBER;
                             $webpCandidates[$widthCandidate] =
                                 $webpUrl . ' ' . $widthCandidate . 'w';
 
@@ -348,7 +348,7 @@ portfolioSectionTitle(
                                     </small>
 
                                     <span class="project-preview-hint">
-                                        <i class="fa-solid fa-arrow-rotate-right"></i>
+                                        <!-- <i class="fa-solid fa-arrow-rotate-right"></i> -->
                                         HOVER TO PREVIEW
                                     </span>
 

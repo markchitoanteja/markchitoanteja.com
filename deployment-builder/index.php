@@ -4,7 +4,73 @@ declare(strict_types=1);
 $remoteAddress = $_SERVER['REMOTE_ADDR'] ?? '';
 if (!in_array($remoteAddress, ['127.0.0.1', '::1'], true)) {
     http_response_code(403);
-    exit('The Deployment Builder is available from localhost only.');
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    ?>
+    <!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="robots" content="noindex, nofollow">
+      <title>Builder unavailable online | MARKOS</title>
+      <style>
+        :root {
+          color-scheme: dark;
+          font-family: system-ui, sans-serif;
+          background: #030712;
+          color: #edf3ff;
+        }
+
+        body {
+          min-height: 100vh;
+          margin: 0;
+          display: grid;
+          place-items: center;
+          padding: 24px;
+          box-sizing: border-box;
+        }
+
+        main {
+          width: min(100%, 520px);
+          padding: 32px;
+          border: 1px solid rgba(114, 150, 255, .24);
+          border-radius: 14px;
+          background: #0a1222;
+          text-align: center;
+        }
+
+        p {
+          color: #9aabc9;
+          line-height: 1.7;
+        }
+
+        a {
+          display: inline-block;
+          margin-top: 12px;
+          padding: 11px 16px;
+          border-radius: 7px;
+          background: #57dfff;
+          color: #030712;
+          font-weight: 700;
+          text-decoration: none;
+        }
+      </style>
+    </head>
+    <body>
+      <main>
+        <h1>Deployment Builder unavailable online</h1>
+        <p>
+          The MARKOS Deployment Builder is only available from a local
+          development environment. It cannot be used on the hosted website.
+        </p>
+        <a href="../">Return to MARKOS</a>
+      </main>
+    </body>
+    </html>
+    <?php
+    exit;
 }
 
 require_once __DIR__ . '/builder.php';

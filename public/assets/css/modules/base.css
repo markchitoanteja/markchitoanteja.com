@@ -14,8 +14,8 @@
 }
 
 .markos-os {
-  color: #57dfff;
-  text-shadow: 0 0 18px rgba(87, 223, 255, .28);
+  color: inherit;
+  text-shadow: none;
 }
 
 * {
@@ -273,6 +273,12 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+}
+
+.cv-download-button.is-loading {
+  cursor: progress;
+  opacity: .75;
+  pointer-events: none;
 }
 
 .cv-document-frame {
