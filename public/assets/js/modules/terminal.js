@@ -1937,6 +1937,7 @@
                     .fadeIn(250);
 
                 elements.outputPath.text(resourcePath);
+                app.visitorAnalytics.trackNavigation(page);
 
                 terminal(
                     '<span class="terminal-success">[ OK ] </span>' +

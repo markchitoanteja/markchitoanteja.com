@@ -318,7 +318,10 @@ portfolioSectionTitle(
 
             ?>
 
-            <article class="glass project-detail-card">
+            <article
+                class="glass project-detail-card"
+                data-project-slug="<?= e((string) ($project['slug'] ?? '')) ?>"
+            >
 
                 <!-- PROJECT IMAGE — HOVER FLIP -->
 

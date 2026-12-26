@@ -54,9 +54,6 @@ portfolioHeader(
 
             <blockquote class="about-quote">
                 “<?= e(setting('about_quote')) ?>”
-                <small>
-                    — Warren Buffett
-                </small>
             </blockquote>
 
         </div>

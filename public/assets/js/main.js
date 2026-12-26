@@ -132,7 +132,7 @@ $(document).ready(function () {
 
     function initializeApplication(CONFIG) {
         const modules = window.MarkOSModules;
-        const required = ["contact", "audio", "developerTools", "matrix", "terminal", "aiChat", "projectGallery"];
+        const required = ["contact", "audio", "developerTools", "adminPanel", "visitorAnalytics", "matrix", "terminal", "aiChat", "projectGallery"];
         if (!modules || required.some(function (name) { return typeof modules[name] !== "function"; })) {
             throw new Error("One or more MARKOS application modules are unavailable.");
         }
@@ -145,6 +145,8 @@ $(document).ready(function () {
             app.loadAiDependencies = window.MarkOSLoader.loadAiDependencies;
         }
         app.audio = modules.audio(app);
+        app.adminPanel = modules.adminPanel(app);
+        app.visitorAnalytics = modules.visitorAnalytics(app);
         app.terminal = modules.terminal(app);
         app.developerTools = modules.developerTools(app);
         app.matrix = modules.matrix(app);
@@ -152,11 +154,13 @@ $(document).ready(function () {
         app.projectGallery = modules.projectGallery(app);
 
         modules.contact(app);
+        app.visitorAnalytics.initialize();
         app.audio.initialize();
         app.developerTools.initialize();
         app.matrix.initialize();
         app.terminal.initialize();
         app.aiChat.initialize();
         app.projectGallery.initialize();
+        app.adminPanel.restore();
     }
 });

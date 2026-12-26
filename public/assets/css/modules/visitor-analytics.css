@@ -1,0 +1,182 @@
+.markos-analytics-consent[hidden],
+.markos-analytics-settings[hidden] {
+  display: none !important;
+}
+
+.markos-analytics-consent {
+  position: fixed;
+  z-index: 1000001;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  width: min(940px, calc(100% - 48px));
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid rgba(87, 223, 255, .26);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 0 0, rgba(28, 106, 143, .16), transparent 52%),
+    rgba(5, 12, 25, .97);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .48);
+  color: #edf3ff;
+  font-family: var(--font);
+  backdrop-filter: blur(18px);
+}
+
+.markos-analytics-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(87, 223, 255, .23);
+  border-radius: 12px;
+  background: rgba(32, 127, 163, .13);
+  color: #57dfff;
+  font-size: 16px;
+}
+
+.markos-analytics-copy {
+  min-width: 0;
+}
+
+.markos-analytics-eyebrow {
+  color: #70cfe7;
+  font: 500 8px var(--mono);
+  letter-spacing: .16em;
+}
+
+.markos-analytics-copy h2 {
+  margin: 5px 0;
+  color: #edf3ff;
+  font: 600 16px var(--font);
+}
+
+.markos-analytics-copy p {
+  margin: 0;
+  color: #9aaac1;
+  font: 11px/1.6 var(--font);
+}
+
+.markos-analytics-copy .markos-analytics-status:not([hidden]) {
+  margin-top: 7px;
+  color: #ffc9a4;
+}
+
+.markos-analytics-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.markos-analytics-actions button,
+.markos-analytics-settings {
+  min-height: 38px;
+  padding: 9px 13px;
+  border: 1px solid rgba(114, 150, 255, .2);
+  border-radius: 8px;
+  background: rgba(10, 20, 39, .9);
+  color: #c9d8ec;
+  font: 600 10px var(--font);
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+.markos-analytics-actions .markos-analytics-allow {
+  border-color: rgba(87, 223, 255, .46);
+  background: linear-gradient(115deg, #2388ae, #23698f);
+  color: #f2fcff;
+}
+
+.markos-analytics-actions .markos-analytics-allow:hover:not(:disabled) {
+  border-color: rgba(87, 223, 255, .7);
+  background: linear-gradient(115deg, #329bc1, #2b81a5);
+}
+
+.markos-analytics-actions button:hover:not(:disabled),
+.markos-analytics-settings:hover {
+  border-color: rgba(87, 223, 255, .48);
+  color: #effcff;
+  transform: translateY(-1px);
+}
+
+.markos-analytics-actions button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.markos-analytics-settings {
+  position: fixed;
+  z-index: 5000;
+  right: 20px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+}
+
+.markos-analytics-settings i {
+  color: #57dfff;
+}
+
+.markos-analytics-consent button:focus-visible,
+.markos-analytics-settings:focus-visible {
+  outline: 2px solid rgba(87, 223, 255, .8);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .markos-analytics-consent {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 13px;
+    padding: 16px;
+  }
+
+  .markos-analytics-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .markos-analytics-actions {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+
+  .markos-analytics-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .markos-analytics-consent {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+  }
+
+  .markos-analytics-copy h2 {
+    font-size: 14px;
+  }
+
+  .markos-analytics-copy p {
+    font-size: 10px;
+  }
+
+  .markos-analytics-settings {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markos-analytics-consent *,
+  .markos-analytics-settings {
+    transition-duration: .01ms !important;
+  }
+}

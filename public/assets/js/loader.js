@@ -982,6 +982,16 @@
                 name: "developerTools"
             },
             {
+                id: "markos-admin-panel-module",
+                path: "assets/js/modules/admin-panel.js",
+                name: "adminPanel"
+            },
+            {
+                id: "markos-visitor-analytics-module",
+                path: "assets/js/modules/visitor-analytics.js",
+                name: "visitorAnalytics"
+            },
+            {
                 id: "markos-terminal-module",
                 path: "assets/js/modules/terminal.js",
                 name: "terminal"

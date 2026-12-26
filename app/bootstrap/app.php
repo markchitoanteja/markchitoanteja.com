@@ -914,6 +914,53 @@ function db(): PDO
     )
 ");
 
+  $pdo->exec("
+    CREATE TABLE IF NOT EXISTS visitor_events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      visitor_id TEXT NOT NULL,
+      event_type TEXT NOT NULL CHECK (
+        event_type IN (
+          'page_view',
+          'navigation',
+          'project_link',
+          'download',
+          'contact_open',
+          'contact_submit'
+        )
+      ),
+      page TEXT NOT NULL,
+      target TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  ");
+  $pdo->exec("
+    CREATE INDEX IF NOT EXISTS idx_visitor_events_created_at
+    ON visitor_events (created_at)
+  ");
+  $pdo->exec("
+    CREATE INDEX IF NOT EXISTS idx_visitor_events_visitor_id
+    ON visitor_events (visitor_id)
+  ");
+  $visitorEventColumns = [
+    'ip_address' => 'TEXT DEFAULT NULL',
+    'device_type' => 'TEXT DEFAULT NULL',
+    'browser' => 'TEXT DEFAULT NULL',
+    'operating_system' => 'TEXT DEFAULT NULL',
+    'timezone' => 'TEXT DEFAULT NULL',
+    'language' => 'TEXT DEFAULT NULL'
+  ];
+  foreach ($visitorEventColumns as $column => $definition) {
+    addSqliteColumnIfMissing($pdo, 'visitor_events', $column, $definition);
+  }
+  $expiredVisitorEvents = $pdo->query(
+    "SELECT 1 FROM visitor_events WHERE created_at < datetime('now', '-30 days') LIMIT 1"
+  )->fetchColumn();
+  if ($expiredVisitorEvents !== false) {
+    $pdo->exec(
+      "DELETE FROM visitor_events WHERE created_at < datetime('now', '-30 days')"
+    );
+  }
+
   // =====================================================
   // 7. UPDATE EXISTING BCHIS PROJECT
   // =====================================================

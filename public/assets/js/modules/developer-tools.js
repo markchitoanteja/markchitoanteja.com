@@ -86,6 +86,7 @@
                 ui: "ui <animations|sounds|theme> <on|off|dark|light>",
                 interface: "ui <animations|sounds|theme> <on|off|dark|light>",
                 builder: "builder",
+                admin: "admin",
                 system: "system <info|status|help|clear>",
                 sys: "system <info|status|help|clear>"
             };
@@ -542,6 +543,19 @@
                     }
                 },
                 {
+                    syntax: "admin",
+                    aliases: ["open admin", "admin panel"],
+                    description: "Open the admin panel on this page.",
+                    run: function () {
+                        if (!app.adminPanel || typeof app.adminPanel.open !== "function") {
+                            return information("The admin panel is unavailable.");
+                        }
+
+                        app.adminPanel.open();
+                        return success("Opening the admin panel on this page.");
+                    }
+                },
+                {
                     syntax: "dev enable",
                     aliases: ["developer enable", "dev on", "developer on"],
                     description: "Enable MARKOS developer mode.",
@@ -827,6 +841,7 @@
             function renderSuggestions() {
                 const query = input.value.trim().toLowerCase();
                 const quickCommands = [
+                    "admin",
                     "builder",
                     "system help",
                     "dev status",
