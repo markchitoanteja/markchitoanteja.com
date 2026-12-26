@@ -271,7 +271,7 @@
                     ["contact_messages", "Contact messages", "fa-envelope"],
                     ["assistant_conversations", "AI conversations", "fa-comments"],
                     ["visitor_events", "Visitor events", "fa-chart-line"],
-                    ["unique_visitors", "Unique visitors", "fa-users"],
+                    ["unique_visitors", "Unique IPs", "fa-users"],
                     ["admins", "Admin accounts", "fa-user-shield"]
                 ].forEach(function (item) {
                     const card = document.createElement("article");
@@ -333,7 +333,7 @@
                 ? ""
                 : '<button type="button" class="markos-admin-primary markos-admin-create"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add record</button>';
             const sectionDescription = result.read_only
-                ? "<p>Full IP and device details require renewed opt-in. Timezone and language are rough location hints; records are removed after 30 days.</p>"
+                ? "<p>Visitor activity includes IP and basic device details. Records are removed after 30 days.</p>"
                 : '<p class="markos-admin-record-count"></p>';
             state.content.innerHTML = [
                 '<div class="markos-admin-page-heading"><div><span class="markos-admin-eyebrow">DATABASE / ' + result.table.replace(/_/g, " ").toUpperCase() + '</span><h2></h2>' + sectionDescription + '</div>' + createButton + '</div>',

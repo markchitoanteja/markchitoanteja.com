@@ -8,8 +8,6 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Referrer-Policy: no-referrer');
 header('X-Content-Type-Options: nosniff');
 
-$visitorAnalyticsConsentVersion = 2;
-
 function visitorAnalyticsRespond(int $status, array $data): void
 {
     http_response_code($status);
@@ -91,19 +89,9 @@ if ($method === 'GET') {
         ]);
     }
 
-    $choice = $_SESSION['visitor_analytics_consent'] ?? 'unset';
-    if (
-        $choice === 'accepted' &&
-        (int) ($_SESSION['visitor_analytics_consent_version'] ?? 0)
-            !== $visitorAnalyticsConsentVersion
-    ) {
-        $choice = 'unset';
-    }
     visitorAnalyticsRespond(200, [
         'success' => true,
-        'choice' => in_array($choice, ['accepted', 'declined'], true)
-            ? $choice
-            : 'unset'
+        'choice' => 'accepted'
     ]);
 }
 
@@ -148,63 +136,9 @@ if ($request['action'] === 'consent') {
         ]);
     }
 
-    $previousChoice = $_SESSION['visitor_analytics_consent'] ?? 'unset';
-    $previousVersion = (int) ($_SESSION['visitor_analytics_consent_version'] ?? 0);
-
-    if ($choice === 'declined') {
-        $visitorIds = $_SESSION['visitor_analytics_previous_visitor_ids'] ?? [];
-        if (!is_array($visitorIds)) {
-            $visitorIds = [];
-        }
-        $visitorIds[] = $_SESSION['visitor_analytics_visitor_id'] ?? '';
-        $statement = null;
-        foreach (array_unique($visitorIds) as $visitorId) {
-            if (
-                !is_string($visitorId) ||
-                !preg_match('/\A[a-f0-9]{32}\z/', $visitorId)
-            ) {
-                continue;
-            }
-            if (!$statement) {
-                $statement = db()->prepare(
-                    'DELETE FROM visitor_events WHERE visitor_id = ?'
-                );
-            }
-            $statement->execute([$visitorId]);
-        }
-        unset(
-            $_SESSION['visitor_analytics_visitor_id'],
-            $_SESSION['visitor_analytics_previous_visitor_ids'],
-            $_SESSION['visitor_analytics_daily_limit']
-        );
-    } elseif (
-        $choice === 'accepted' &&
-        $previousChoice === 'accepted' &&
-        $previousVersion !== $visitorAnalyticsConsentVersion
-    ) {
-        $previousIds = $_SESSION['visitor_analytics_previous_visitor_ids'] ?? [];
-        if (!is_array($previousIds)) {
-            $previousIds = [];
-        }
-        $previousVisitorId = $_SESSION['visitor_analytics_visitor_id'] ?? '';
-        if (
-            is_string($previousVisitorId) &&
-            preg_match('/\A[a-f0-9]{32}\z/', $previousVisitorId)
-        ) {
-            $previousIds[] = $previousVisitorId;
-        }
-        $_SESSION['visitor_analytics_previous_visitor_ids'] =
-            array_values(array_unique($previousIds));
-        $_SESSION['visitor_analytics_visitor_id'] = bin2hex(random_bytes(16));
-        unset($_SESSION['visitor_analytics_daily_limit']);
-    }
-
-    $_SESSION['visitor_analytics_consent'] = $choice;
-    $_SESSION['visitor_analytics_consent_version'] =
-        $visitorAnalyticsConsentVersion;
     visitorAnalyticsRespond(200, [
         'success' => true,
-        'choice' => $choice
+        'choice' => 'accepted'
     ]);
 }
 
@@ -223,17 +157,6 @@ if ($unexpectedFields) {
     visitorAnalyticsRespond(422, [
         'success' => false,
         'message' => 'Unsupported analytics fields.'
-    ]);
-}
-
-if (
-    ($_SESSION['visitor_analytics_consent'] ?? '') !== 'accepted' ||
-    (int) ($_SESSION['visitor_analytics_consent_version'] ?? 0)
-        !== $visitorAnalyticsConsentVersion
-) {
-    visitorAnalyticsRespond(403, [
-        'success' => false,
-        'message' => 'Current analytics consent is required.'
     ]);
 }
 
@@ -314,7 +237,7 @@ if (
 }
 
 $dailyLimit = $_SESSION['visitor_analytics_daily_limit'] ?? [];
-$today = gmdate('Y-m-d');
+$today = date('Y-m-d');
 if (!is_array($dailyLimit) || ($dailyLimit['day'] ?? '') !== $today) {
     $dailyLimit = ['day' => $today, 'count' => 0];
 }

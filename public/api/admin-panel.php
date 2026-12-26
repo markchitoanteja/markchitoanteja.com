@@ -608,7 +608,7 @@ if ($action === 'overview') {
         )->fetchColumn();
     }
     $counts['unique_visitors'] = (int) $pdo->query(
-        'SELECT COUNT(DISTINCT visitor_id) FROM visitor_events'
+        "SELECT COUNT(DISTINCT NULLIF(ip_address, '')) FROM visitor_events"
     )->fetchColumn();
     adminPanelRespond(200, ['success' => true, 'counts' => $counts]);
 }

@@ -1,24 +1,29 @@
 {
     "application":  "MARKOS",
-    "version":  "2.1.316",
+    "version":  "2.1.334",
     "major":  2,
     "minor":  1,
-    "patch":  316,
-    "build":  361,
-    "build_id":  "MARKOS-2.1.316+0361",
-    "built_at":  "2026-12-26T22:23:42+08:00",
-    "last_modified_file":  "public/assets/js/modules/visitor-analytics.js",
-    "build_reason":  "Source file modified",
-    "total_builds":  361,
+    "patch":  334,
+    "build":  379,
+    "build_id":  "MARKOS-2.1.334+0379",
+    "built_at":  "2026-12-26T22:56:32+08:00",
+    "last_modified_file":  "deployment-builder/storage/build-counter.json",
+    "build_reason":  "Source changes grouped into one save batch",
+    "total_builds":  379,
     "latest_files":  [
                          {
-                             "path":  "public/assets/js/modules/visitor-analytics.js",
+                             "path":  "deployment-builder/storage/builds/markos-build-0027-b055c6c4.zip",
+                             "change":  "added",
+                             "category":  "Backend"
+                         },
+                         {
+                             "path":  "deployment-builder/storage/build-counter.json",
                              "change":  "modified",
-                             "category":  "Frontend"
+                             "category":  "Backend"
                          }
                      ],
     "latest_categories":  [
-                              "Frontend"
+                              "Backend"
                           ],
     "history":  [
                     {
@@ -6574,6 +6579,297 @@
                                            "Frontend"
                                        ],
                         "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.317+0362",
+                        "built_at":  "2026-12-26T22:28:57+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/visitor-analytics.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.318+0363",
+                        "built_at":  "2026-12-26T22:29:05+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/visitor-analytics.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.319+0364",
+                        "built_at":  "2026-12-26T22:29:12+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/style.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               },
+                                               {
+                                                   "path":  "public/assets/js/modules/admin-panel.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend",
+                                           "Styling"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.320+0365",
+                        "built_at":  "2026-12-26T22:29:15+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/visitor-analytics.css",
+                                                   "change":  "deleted",
+                                                   "category":  "Styling"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Styling"
+                                       ],
+                        "reason":  "Source file deleted"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.321+0366",
+                        "built_at":  "2026-12-26T22:34:47+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/production.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.322+0367",
+                        "built_at":  "2026-12-26T22:34:52+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0025-0f2601f5.zip",
+                                                   "change":  "added",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/build-counter.json",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.323+0368",
+                        "built_at":  "2026-12-26T22:39:02+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/visitor-analytics.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.324+0369",
+                        "built_at":  "2026-12-26T22:39:14+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/admin-panel.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.325+0370",
+                        "built_at":  "2026-12-26T22:40:01+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/production.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.326+0371",
+                        "built_at":  "2026-12-26T22:40:05+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0026-4eb4b145.zip",
+                                                   "change":  "added",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/build-counter.json",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.327+0372",
+                        "built_at":  "2026-12-26T22:44:26+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "test-ip.php",
+                                                   "change":  "added",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file added"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.328+0373",
+                        "built_at":  "2026-12-26T22:44:31+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "test-ip.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.329+0374",
+                        "built_at":  "2026-12-26T22:54:25+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "test-ip.php",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file deleted"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.330+0375",
+                        "built_at":  "2026-12-26T22:54:45+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/visitor-analytics.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.331+0376",
+                        "built_at":  "2026-12-26T22:54:49+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/admin-panel.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.332+0377",
+                        "built_at":  "2026-12-26T22:54:55+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/admin-panel.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.333+0378",
+                        "built_at":  "2026-12-26T22:56:28+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/production.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.334+0379",
+                        "built_at":  "2026-12-26T22:56:32+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0027-b055c6c4.zip",
+                                                   "change":  "added",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/build-counter.json",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
                     }
                 ]
 }
