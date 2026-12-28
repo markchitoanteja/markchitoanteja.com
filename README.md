@@ -138,7 +138,7 @@ The global branding script is [public/assets/js/markos-branding.js](public/asset
 
 The local Deployment Builder is available at `http://localhost/markchitoanteja.com/deployment-builder` (directory URL, without `index.php`) and is protected for loopback access.
 
-The builder reads and validates `.env`, generates protected `app/config/production.php`, performs non-sending SMTP and Groq checks, refuses failed integration validation, and packages only production allowlisted application files. `.env`, development tooling, repository metadata, documentation, logs, backups, uploads, and local database data are excluded. The package is clean and does not include deployment instruction or deployment-manifest add-on files.
+The builder reads and validates `.env`, generates protected `app/config/production.php`, performs non-sending SMTP and Groq checks, refuses failed integration validation, and packages only production allowlisted application files. It includes `resources/knowledge/reference.md` and excludes the legacy `resources/knowledge/reference.txt`. `.env`, development tooling, repository metadata, other documentation, logs, backups, uploads, and local database data are excluded. The package is clean and does not include deployment instruction or deployment-manifest add-on files.
 
 It uses AJAX for build status and package output. `/deployment-builder/index.php` is disabled by the Apache rewrite rules; use the directory URL.
 
@@ -166,7 +166,7 @@ The AI endpoint selects a provider automatically based on the request host:
 
 - `localhost` and other local hosts use Ollama (`gemma3:1b` by default).
 - Public hosts use the Groq API.
-- If inference is unavailable, the assistant can answer from its curated FAQ and `resources/knowledge/reference.txt`.
+- If inference is unavailable, the assistant can answer from its curated FAQ and `resources/knowledge/reference.md`.
 
 The AI page keeps inference telemetry in the left sidebar. It reports provider/model and available timing or token statistics; unavailable measurements are shown as `N/A`. Knowledge-base fallback answers are identified as fallback rather than model-generated responses.
 
@@ -218,7 +218,7 @@ The portfolio also showcases the following project records.
 | Markdown | Marked |
 | HTML Sanitization | DOMPurify |
 | AI Providers | Ollama locally; Groq on public hosts |
-| AI fallback | Curated local knowledge and `resources/knowledge/reference.txt` |
+| AI fallback | Curated local knowledge and `resources/knowledge/reference.md` |
 | Server | Apache or another PHP-capable web server |
 | Recommended Environment | XAMPP on Windows |
 
@@ -278,7 +278,7 @@ markchitoanteja.com/
 │   ├── favicon.ico
 │   └── index.php           # Public HTML entry point
 ├── resources/
-│   ├── knowledge/reference.txt
+│   ├── knowledge/reference.md
 │   └── views/
 │       ├── layouts/shell.php
 │       └── pages/          # AJAX-loaded portfolio pages and helpers
@@ -661,7 +661,7 @@ Common customization points:
 | Device width threshold | [public/assets/js/loader.js](public/assets/js/loader.js) |
 | Terminal commands | [public/assets/js/main.js](public/assets/js/main.js) |
 | AI provider and limits | [app/config/ai.php](app/config/ai.php) |
-| AI knowledge text | [resources/knowledge/reference.txt](resources/knowledge/reference.txt) |
+| AI knowledge text | [resources/knowledge/reference.md](resources/knowledge/reference.md) |
 | Portfolio styles | [public/assets/css/style.css](public/assets/css/style.css) |
 | AI styles | [public/assets/css/modules/ai-chat.css](public/assets/css/modules/ai-chat.css) |
 | Project image records | `projects` and `project_images` tables |

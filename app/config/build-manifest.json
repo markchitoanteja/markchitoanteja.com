@@ -1,24 +1,19 @@
 {
     "application":  "MARKOS",
-    "version":  "2.1.337",
+    "version":  "2.1.415",
     "major":  2,
     "minor":  1,
-    "patch":  337,
-    "build":  382,
-    "build_id":  "MARKOS-2.1.337+0382",
-    "built_at":  "2026-12-28T13:26:30+08:00",
-    "last_modified_file":  "deployment-builder/storage/builds/markos-build-0029-2f25589d.zip",
-    "build_reason":  "Source changes grouped into one save batch",
-    "total_builds":  382,
+    "patch":  415,
+    "build":  460,
+    "build_id":  "MARKOS-2.1.415+0460",
+    "built_at":  "2026-12-29T00:34:11+08:00",
+    "last_modified_file":  "deployment-builder/builder.php",
+    "build_reason":  "Source file modified",
+    "total_builds":  460,
     "latest_files":  [
                          {
-                             "path":  "deployment-builder/storage/build-counter.json",
+                             "path":  "deployment-builder/builder.php",
                              "change":  "modified",
-                             "category":  "Backend"
-                         },
-                         {
-                             "path":  "deployment-builder/storage/builds/markos-build-0029-2f25589d.zip",
-                             "change":  "added",
                              "category":  "Backend"
                          }
                      ],
@@ -6978,6 +6973,1239 @@
                                            "Backend"
                                        ],
                         "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.338+0383",
+                        "built_at":  "2026-12-28T22:39:59+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "deployment-builder/storage/build-counter.json",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "public/api/admin-panel.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "app/config/assistant-fallback.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "README.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               },
+                                               {
+                                                   "path":  "resources/views/pages/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               },
+                                               {
+                                                   "path":  "public/assets/js/modules/ai-chat.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               },
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "resources/knowledge/reference-backup.txt",
+                                                   "change":  "deleted",
+                                                   "category":  "Documentation"
+                                               },
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend",
+                                           "Documentation",
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.339+0384",
+                        "built_at":  "2026-12-28T22:40:38+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.340+0385",
+                        "built_at":  "2026-12-28T22:40:47+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.341+0386",
+                        "built_at":  "2026-12-28T22:40:49+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.342+0387",
+                        "built_at":  "2026-12-28T22:58:10+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference-new.txt",
+                                                   "change":  "added",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file added"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.343+0388",
+                        "built_at":  "2026-12-28T22:58:12+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference-new.txt",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.344+0389",
+                        "built_at":  "2026-12-28T23:01:40+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "added",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file added"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.345+0390",
+                        "built_at":  "2026-12-28T23:01:42+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.346+0391",
+                        "built_at":  "2026-12-28T23:02:59+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.347+0392",
+                        "built_at":  "2026-12-28T23:03:01+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.348+0393",
+                        "built_at":  "2026-12-28T23:03:02+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.349+0394",
+                        "built_at":  "2026-12-28T23:03:26+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.350+0395",
+                        "built_at":  "2026-12-28T23:03:29+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.351+0396",
+                        "built_at":  "2026-12-28T23:03:30+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.352+0397",
+                        "built_at":  "2026-12-28T23:11:58+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "README.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               },
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend",
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.353+0398",
+                        "built_at":  "2026-12-28T23:12:00+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.354+0399",
+                        "built_at":  "2026-12-28T23:12:31+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.355+0400",
+                        "built_at":  "2026-12-28T23:15:06+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.356+0401",
+                        "built_at":  "2026-12-28T23:15:23+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.357+0402",
+                        "built_at":  "2026-12-28T23:20:35+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.358+0403",
+                        "built_at":  "2026-12-28T23:22:30+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/production.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.359+0404",
+                        "built_at":  "2026-12-28T23:22:34+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0030-7ccea03b.zip",
+                                                   "change":  "added",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/build-counter.json",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.360+0405",
+                        "built_at":  "2026-12-28T23:33:20+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.361+0406",
+                        "built_at":  "2026-12-28T23:39:18+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.362+0407",
+                        "built_at":  "2026-12-28T23:42:51+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.363+0408",
+                        "built_at":  "2026-12-28T23:42:56+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/pages/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.364+0409",
+                        "built_at":  "2026-12-28T23:43:08+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.365+0410",
+                        "built_at":  "2026-12-28T23:43:15+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.366+0411",
+                        "built_at":  "2026-12-28T23:46:58+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.367+0412",
+                        "built_at":  "2026-12-28T23:47:35+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.368+0413",
+                        "built_at":  "2026-12-28T23:48:17+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.369+0414",
+                        "built_at":  "2026-12-28T23:49:16+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.370+0415",
+                        "built_at":  "2026-12-28T23:50:42+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.371+0416",
+                        "built_at":  "2026-12-28T23:55:16+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.372+0417",
+                        "built_at":  "2026-12-28T23:55:18+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.373+0418",
+                        "built_at":  "2026-12-28T23:55:21+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.374+0419",
+                        "built_at":  "2026-12-28T23:56:15+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.375+0420",
+                        "built_at":  "2026-12-28T23:57:26+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.376+0421",
+                        "built_at":  "2026-12-28T23:58:31+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.377+0422",
+                        "built_at":  "2026-12-28T23:58:33+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.378+0423",
+                        "built_at":  "2026-12-28T23:58:35+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.379+0424",
+                        "built_at":  "2026-12-28T23:58:39+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.380+0425",
+                        "built_at":  "2026-12-28T23:58:55+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.381+0426",
+                        "built_at":  "2026-12-28T23:58:58+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.382+0427",
+                        "built_at":  "2026-12-28T23:59:04+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.383+0428",
+                        "built_at":  "2026-12-28T23:59:05+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.384+0429",
+                        "built_at":  "2026-12-28T23:59:12+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.385+0430",
+                        "built_at":  "2026-12-29T00:03:46+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.386+0431",
+                        "built_at":  "2026-12-29T00:03:48+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.387+0432",
+                        "built_at":  "2026-12-29T00:03:57+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.388+0433",
+                        "built_at":  "2026-12-29T00:04:05+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.389+0434",
+                        "built_at":  "2026-12-29T00:04:10+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.390+0435",
+                        "built_at":  "2026-12-29T00:04:37+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.391+0436",
+                        "built_at":  "2026-12-29T00:07:50+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/production.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.392+0437",
+                        "built_at":  "2026-12-29T00:07:54+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "deployment-builder/storage/build-counter.json",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0031-a512972a.zip",
+                                                   "change":  "added",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.393+0438",
+                        "built_at":  "2026-12-29T00:14:08+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.394+0439",
+                        "built_at":  "2026-12-29T00:14:40+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.395+0440",
+                        "built_at":  "2026-12-29T00:19:28+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.396+0441",
+                        "built_at":  "2026-12-29T00:19:32+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.397+0442",
+                        "built_at":  "2026-12-29T00:19:35+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.398+0443",
+                        "built_at":  "2026-12-29T00:19:40+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.399+0444",
+                        "built_at":  "2026-12-29T00:19:42+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.400+0445",
+                        "built_at":  "2026-12-29T00:20:09+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.401+0446",
+                        "built_at":  "2026-12-29T00:20:11+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.402+0447",
+                        "built_at":  "2026-12-29T00:20:26+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.403+0448",
+                        "built_at":  "2026-12-29T00:20:29+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.404+0449",
+                        "built_at":  "2026-12-29T00:20:31+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.405+0450",
+                        "built_at":  "2026-12-29T00:20:46+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.406+0451",
+                        "built_at":  "2026-12-29T00:20:56+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.407+0452",
+                        "built_at":  "2026-12-29T00:20:59+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.408+0453",
+                        "built_at":  "2026-12-29T00:21:06+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.409+0454",
+                        "built_at":  "2026-12-29T00:25:42+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.410+0455",
+                        "built_at":  "2026-12-29T00:26:26+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.411+0456",
+                        "built_at":  "2026-12-29T00:31:30+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference-new.txt",
+                                                   "change":  "deleted",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file deleted"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.412+0457",
+                        "built_at":  "2026-12-29T00:31:34+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.txt",
+                                                   "change":  "deleted",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file deleted"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.413+0458",
+                        "built_at":  "2026-12-29T00:33:04+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "deployment-builder/builder.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.414+0459",
+                        "built_at":  "2026-12-29T00:33:46+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "README.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.415+0460",
+                        "built_at":  "2026-12-29T00:34:11+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "deployment-builder/builder.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
                     }
                 ]
 }

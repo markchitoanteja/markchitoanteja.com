@@ -124,6 +124,22 @@ function markosBuilderAssertProductionMatchesEnv(array $env, $production): void
 
 function markosBuilderRun(): array
 {
+    $knowledgeReferencePath = 'resources/knowledge/reference.md';
+    $legacyKnowledgeReferencePath = 'resources/knowledge/reference.txt';
+    $knowledgeReferenceFile = PROJECT_ROOT
+        . DIRECTORY_SEPARATOR . 'resources'
+        . DIRECTORY_SEPARATOR . 'knowledge'
+        . DIRECTORY_SEPARATOR . 'reference.md';
+
+    if (!is_file($knowledgeReferenceFile) || !is_readable($knowledgeReferenceFile)) {
+        throw new RuntimeException('The Markdown knowledge reference is missing or unreadable.');
+    }
+
+    $knowledgeReferenceContents = file_get_contents($knowledgeReferenceFile);
+    if ($knowledgeReferenceContents === false || trim($knowledgeReferenceContents) === '') {
+        throw new RuntimeException('The Markdown knowledge reference is empty or unreadable.');
+    }
+
     $envPath = MARKOS_ROOT . '.env';
     $env = markosBuilderParseEnv($envPath);
 
@@ -201,6 +217,9 @@ function markosBuilderRun(): array
         $absolute = str_replace('\\', '/', $item->getPathname());
         $relative = ltrim(str_replace('\\', '/', substr($absolute, strlen(str_replace('\\', '/', MARKOS_ROOT)))), '/');
         $lower = strtolower($relative);
+        if ($lower === $legacyKnowledgeReferencePath) {
+            continue;
+        }
         $allowed = in_array($lower, $rootFiles, true)
             || in_array($lower, $storageFiles, true);
         foreach ($productionPrefixes as $prefix) {
@@ -231,14 +250,18 @@ function markosBuilderRun(): array
     }
     $productionContents = file_get_contents($productionPath);
     $packagedProduction = $zipCheck->getFromName('app/config/production.php');
+    $packagedKnowledgeReference = $zipCheck->getFromName($knowledgeReferencePath);
     if (
         $zipCheck->locateName('.env') !== false ||
         $productionContents === false ||
         $packagedProduction === false ||
-        $packagedProduction !== $productionContents
+        $packagedProduction !== $productionContents ||
+        $packagedKnowledgeReference === false ||
+        $packagedKnowledgeReference !== $knowledgeReferenceContents ||
+        $zipCheck->locateName($legacyKnowledgeReferencePath) !== false
     ) {
         $zipCheck->close();
-        throw new RuntimeException('ZIP validation failed: environment or production configuration check.');
+        throw new RuntimeException('ZIP validation failed: environment, production configuration, or knowledge reference check.');
     }
     $zipCheck->close();
 

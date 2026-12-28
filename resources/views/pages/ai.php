@@ -174,6 +174,7 @@
 
             </div>
 
+
             <!-- SUGGESTED PROMPTS -->
             <div class="ai-prompt-area">
 
@@ -184,55 +185,65 @@
 
                 <div class="ai-prompt-list">
 
-                    <button type="button" data-ai-prompt="Tell me about Mark Chito Anteja.">
+                    <button type="button" data-ai-prompt="What is Mark Chito Anteja's professional background, including his profession and areas of specialization?">
                         <i class="fa-solid fa-user"></i>
                         About Mark
                     </button>
 
-                    <button type="button" data-ai-prompt="What did Mark study and what qualifications are documented?">
+                    <button type="button" data-ai-prompt="What is Mark Chito Anteja's educational background, college degree, graduation year, awards, and Civil Service Examination qualification?">
                         <i class="fa-solid fa-graduation-cap"></i>
-                        Education & Qualifications
+                        Education & Awards
                     </button>
 
-                    <button type="button" data-ai-prompt="What technical skills and tools does Mark use?">
+                    <button type="button" data-ai-prompt="List Mark's documented programming languages, frameworks, database technologies, AI tools, and networking technologies.">
                         <i class="fa-solid fa-code"></i>
-                        Skills & Tools
+                        Technical Skills
                     </button>
 
-                    <button type="button" data-ai-prompt="What is Mark’s professional experience?">
+                    <button type="button" data-ai-prompt="Describe Mark's employment at ERovoutika Electronics Robotics Automation, including his job title, employment period, and recorded responsibilities.">
                         <i class="fa-solid fa-briefcase"></i>
-                        Professional Experience
+                        Employment History
                     </button>
 
-                    <button type="button" data-ai-prompt="What projects has Mark worked on?">
+                    <button type="button" data-ai-prompt="List Mark's documented software projects. For each project, provide its name, purpose, technologies, and development status when available.">
                         <i class="fa-solid fa-folder-open"></i>
-                        Software Projects
+                        Software Portfolio
                     </button>
 
-                    <button type="button" data-ai-prompt="What AI projects has Mark worked on?">
+                    <button type="button" data-ai-prompt="Explain Mark's AI-related projects, specifically MARKOS AI, MarkLM, and Smart Study App. Describe their purposes, technologies, and current development status.">
                         <i class="fa-solid fa-brain"></i>
-                        AI Projects
+                        AI Development
                     </button>
 
-                    <button type="button" data-ai-prompt="What services does Kuya Mark Wifi offer?">
+                    <button type="button" data-ai-prompt="What freelance software development projects has Mark completed or worked on? Identify each project and its recorded client or academic group.">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        Freelance Projects
+                    </button>
+
+                    <!-- <button type="button" data-ai-prompt="What services does Kuya Mark Wi-Fi provide? Separate internet and networking services from computer repair and other IT services.">
                         <i class="fa-solid fa-wifi"></i>
-                        Kuya Mark Wi-Fi Services
+                        Business Services
                     </button>
 
-                    <button type="button" data-ai-prompt="Can you install internet in Oras?">
-                        <i class="fa-solid fa-location-dot"></i>
-                        Coverage & Installation
-                    </button>
-
-                    <button type="button" data-ai-prompt="What internet plans and prices are listed?">
+                    <button type="button" data-ai-prompt="What are the two internet subscription plans offered by Kuya Mark Wi-Fi? Include advertised speeds, monthly fees, installation fees, included equipment, and complimentary service.">
                         <i class="fa-solid fa-tags"></i>
-                        Plans & Pricing
+                        Internet Plans & Pricing
                     </button>
 
-                    <button type="button" data-ai-prompt="How do I contact Kuya Mark Wifi?">
-                        <i class="fa-solid fa-envelope"></i>
-                        Contact
+                    <button type="button" data-ai-prompt="What is the documented internet service coverage of Kuya Mark Wi-Fi? Include the known barangay, municipality, and province, and explain whether installation is guaranteed throughout the area.">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Service Coverage
                     </button>
+
+                    <button type="button" data-ai-prompt="What are Kuya Mark Wi-Fi's documented installation, billing, equipment replacement, technical support, and cancellation terms?">
+                        <i class="fa-solid fa-file-contract"></i>
+                        Business Policies
+                    </button>
+
+                    <button type="button" data-ai-prompt="Provide the official contact information for Mark Chito Anteja and Kuya Mark Wi-Fi, including available websites, email addresses, telephone numbers, and Facebook links.">
+                        <i class="fa-solid fa-address-book"></i>
+                        Contact Information
+                    </button> -->
 
                 </div>
 
