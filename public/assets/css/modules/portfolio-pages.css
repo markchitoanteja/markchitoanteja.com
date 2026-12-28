@@ -1118,6 +1118,8 @@
   flex-direction: column;
   gap: 22px;
 
+  width: 100%;
+  max-width: none;
   margin: 20px 0 55px;
   padding: 0;
 }

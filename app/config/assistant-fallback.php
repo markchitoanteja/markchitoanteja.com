@@ -23,10 +23,14 @@ return [
             'what is mark profession',
             'what is mark job',
             'what is mark occupation',
+            'what does mark specialize in',
+            'what is mark professional background',
+            'mark work background',
+            'mark career summary',
             'who are you',
             'about you'
         ],
-        'answer' => 'Mark Chito Anteja is an IT professional and developer interested in web development, software engineering, database systems, artificial intelligence, networking, and practical technology solutions. His documented work includes personal software projects and IT services. His public location is Dao, Oras, Eastern Samar, Philippines.'
+        'answer' => 'Mark Chito Anteja is an IT professional and developer working across web development, software engineering, databases, AI applications, freelance software projects, networking, and IT operations. He worked as a project-based Full-Stack Developer at ERovoutika Electronics Robotics Automation and also handles business and IT operations through Kuya Mark Wi-Fi. His major projects include MARKOS, MarkLM, the Grade Monitoring System, and the Barangay Cansangaya Household Information System.'
     ],
     'location' => [
         'keywords' => [
@@ -44,7 +48,7 @@ return [
             'eastern samar philippines',
             'service area location'
         ],
-        'answer' => 'The public location recorded for Mark and Kuya Mark Wi-Fi is Dao, Oras, Eastern Samar, Philippines. A full residential address is not needed for general inquiries. Internet service availability must be checked for the exact installation location.'
+        'answer' => 'Mark and Kuya Mark Wi-Fi are based in Dao, Oras, Eastern Samar, Philippines. Internet availability depends on the exact installation address.'
     ],
     'education' => [
         'keywords' => [
@@ -65,14 +69,16 @@ return [
             'bs information technology',
             'bsit',
             'colegio de montalban',
+            'graduated in rodriguez rizal',
             'graduated in 2021',
             'graduation year',
             'when did mark graduate'
         ],
-        'answer' => 'Mark completed a Bachelor of Science in Information Technology (BSIT) at Colegio de Montalban. His attendance is recorded as 2017–2021, with graduation in 2021.'
+        'answer' => 'Mark earned a Bachelor of Science in Information Technology (BSIT) from Colegio de Montalban. He attended from 2017 to 2021 and graduated in Rodriguez, Rizal, Philippines, in 2021.'
     ],
     'awards' => [
         'keywords' => [
+            'awards',
             'mark awards',
             'marks awards',
             'what awards did mark receive',
@@ -83,11 +89,15 @@ return [
             'best website designer',
             'best system developer',
             'academic awards',
+            'what are marks achievements',
+            'what achievements does mark have',
+            'honors mark received',
+            'programming awards',
             'certificates',
             'mark certifications',
             'professional certifications'
         ],
-        'answer' => 'Awards and professional certifications are not listed in the public profile.'
+        'answer' => 'Mark’s awards include Programmer of the Year, Best OJT Employee of the Year, Best Website Designer, and Best System Developer. He also passed the Civil Service Examination at the Professional Level.'
     ],
     'civil-service' => [
         'keywords' => [
@@ -103,10 +113,18 @@ return [
             'professional level exam',
             'government eligibility',
             'civil service rating',
+            'cse rating',
+            'what was marks civil service score',
+            'what is marks cse result',
+            'when did mark take civil service',
+            'civil service professional rating',
+            'august 3 2023',
+            'eastern samar national comprehensive high school',
+            'exam venue',
             '82.30',
             'august 2023 exam'
         ],
-        'answer' => 'Civil Service Examination results are not listed in the public profile. Refer to the official Civil Service Commission record for verified details.'
+        'answer' => 'Mark passed the Civil Service Commission Career Service Examination – Pen and Paper Test (CSE-PPT), Professional Level, on August 3, 2023, at Eastern Samar National Comprehensive High School with an 82.30% rating.'
     ],
     'technical-skills' => [
         'keywords' => [
@@ -139,7 +157,7 @@ return [
             'xampp',
             'visual studio code'
         ],
-        'answer' => 'Mark has documented experience with PHP, Python, JavaScript, HTML5, CSS3, jQuery, Bootstrap, AJAX, Flask, MySQL, MariaDB, SQLite, SQL, PDO, Git, GitHub, XAMPP, and Visual Studio Code. His work includes database-driven web applications, frontend/backend integration, and practical IT solutions.'
+        'answer' => 'Mark’s hands-on skills include web development with PHP, HTML5, CSS3, JavaScript, jQuery, Bootstrap, and AJAX; backend development with Python and Flask; database work with MySQL, MariaDB, SQLite, SQL, and PDO; AI experiments with Ollama, Qwen, embeddings, TF-IDF, and RAG; and networking with MikroTik, PPPoE, and fiber setups. He also uses Git, GitHub, XAMPP, Visual Studio Code, and Apache.'
     ],
     'skill-proficiency' => [
         'keywords' => [
@@ -154,9 +172,12 @@ return [
             'python proficiency',
             'skill proficiency',
             'mark strengths',
-            'professional strengths'
+            'professional strengths',
+            'is mark proficient in php',
+            'what is mark good at',
+            'mark experience level'
         ],
-        'answer' => 'Specific proficiency ratings are not published. The public profile lists technologies and areas of hands-on work without assigning measured skill levels.'
+        'answer' => 'Mark works with PHP, HTML/CSS, JavaScript/jQuery, Bootstrap, AJAX, and relational databases. He also builds with Python and Flask, works with REST APIs and Git, and handles authentication, deployment, debugging, and troubleshooting. His AI and retrieval-augmented generation (RAG) work is developing, alongside practical networking and IT operations experience.'
     ],
     'web-development' => [
         'keywords' => [
@@ -173,9 +194,11 @@ return [
             'php web applications',
             'database driven websites',
             'responsive interfaces',
-            'api integration'
+            'api integration',
+            'what does a full stack developer do',
+            'php python web developer'
         ],
-        'answer' => 'Mark’s documented web development work includes PHP application logic, Python/Flask applications, database integration, frontend/backend components, REST-style API integration, AJAX interactions, and responsive interfaces with JavaScript, jQuery, Bootstrap, HTML, and CSS. His portfolio examples include personal, business, educational, and information-management applications.'
+        'answer' => 'Mark’s web development work includes PHP applications, Python/Flask apps, database integration, frontend and backend features, REST-style APIs, AJAX, and responsive interfaces built with JavaScript, jQuery, Bootstrap, HTML, and CSS. His projects span personal, business, educational, and information-management applications.'
     ],
     'databases' => [
         'keywords' => [
@@ -194,7 +217,7 @@ return [
             'which database has mark worked with',
             'database backup restore'
         ],
-        'answer' => 'Mark has documented experience with relational database design and data management using MySQL, MariaDB, and SQLite. His projects use SQL and PDO and include database integration and backup/restore workflows.'
+        'answer' => 'Mark has experience designing and working with relational databases using MySQL, MariaDB, and SQLite. His projects use SQL and PDO and include database integration and backup/restore workflows.'
     ],
     'ai-development' => [
         'keywords' => [
@@ -219,7 +242,7 @@ return [
             'ai assistant development',
             'machine learning experience'
         ],
-        'answer' => 'Mark experiments with AI application integration, locally hosted language models through Ollama, Qwen models, retrieval techniques such as sentence embeddings and TF-IDF, and knowledge-grounded assistants. Documented projects include MARKOS AI, MarkLM, and the Smart Study App. These are application and integration experiments, not claims that Mark created a foundation model or a scientifically validated assessment system.'
+        'answer' => 'Mark experiments with AI application integration, locally hosted language models through Ollama, Qwen models, retrieval techniques such as sentence embeddings and TF-IDF, and knowledge-grounded assistants. His AI projects include MARKOS AI and MarkLM. These are application and integration experiments, not claims that Mark created a foundation model.'
     ],
     'networking' => [
         'keywords' => [
@@ -242,11 +265,13 @@ return [
             'does mark configure routers',
             'does mark know mikrotik'
         ],
-        'answer' => 'Mark’s documented practical networking work includes MikroTik router configuration, PPPoE client and profile management, bandwidth and queue configuration, fiber connectivity equipment, network cabling, connectivity monitoring, and troubleshooting. These describe practical operational exposure, not a formal networking certification.'
+        'answer' => 'Mark’s practical networking experience includes MikroTik router configuration, PPPoE client and profile management, bandwidth and queue configuration, fiber connectivity equipment, network cabling, connectivity monitoring, and troubleshooting.'
     ],
     'professional-experience' => [
         'keywords' => [
             'work experience',
+            'experience',
+            'work history',
             'employment history',
             'professional experience',
             'where has mark worked',
@@ -259,9 +284,13 @@ return [
             'late 2021',
             '2021 2022 employment',
             'robotics projects',
-            'work in cavite'
+            'work in cavite',
+            'what was marks role at erovoutika',
+            'what did mark do at erovoutika',
+            'when did mark work at erovoutika',
+            'full time developer cavite'
         ],
-        'answer' => 'Detailed employment history is not listed in the public profile.'
+        'answer' => 'Mark worked full-time on a project basis as a Full-Stack Developer at ERovoutika Electronics Robotics Automation in Cavite from late 2021 through 2022. His work included web development, robotics and automation, and student capstone projects awarded to the organization. He built frontend and backend components and implemented, tested, debugged, and troubleshot project features.'
     ],
     'freelance-experience' => [
         'keywords' => [
@@ -278,9 +307,13 @@ return [
             'paid projects',
             'did mark get paid',
             'freelance payment',
-            'client work'
+            'client work',
+            'which freelance projects',
+            'freelance project list',
+            'freelance developer history',
+            'freelance job'
         ],
-        'answer' => 'Specific freelance engagements are not listed in the public profile.'
+        'answer' => 'Mark has done freelance software-development work on websites, web applications, information-management systems, and educational software. Client names and private project details are shared only with permission.'
     ],
     'working-style' => [
         'keywords' => [
@@ -297,7 +330,7 @@ return [
             'user experience',
             'practical solutions'
         ],
-        'answer' => 'Mark’s documented working principles emphasize practical problem-solving, continuous hands-on learning, systematic application and database development, usable interfaces, experimentation, and accuracy. He prefers tested implementations and reliable information over unsupported assumptions.'
+        'answer' => 'Mark’s working style emphasizes practical problem-solving, hands-on learning, thoughtful application and database design, usable interfaces, experimentation, and accuracy. He values tested solutions and reliable information.'
     ],
     'markos-ai' => [
         'keywords' => [
@@ -341,7 +374,7 @@ return [
             'qwen study app',
             'what is the smart study app'
         ],
-        'answer' => 'The Smart Study App is a Flask-based educational application under development and experimentation. Its planned/documented workflow lets students create profiles, upload PDF lessons or syllabi, extract text, generate AI-assisted examinations, submit answers, and receive explanations and feedback. The documented stack includes Python, Flask, Bootstrap, jQuery, SQLite, Ollama, Qwen3, and PyMuPDF. Do not describe its assessments as scientifically validated IQ tests.'
+        'answer' => 'Smart Study App is a Flask-based educational application in development. Students can create profiles, upload PDF lessons or syllabi, extract text, generate AI-assisted exams, submit answers, and receive explanations and feedback. It uses Python, Flask, Bootstrap, jQuery, SQLite, Ollama, Qwen3, and PyMuPDF. It is separate from the freelance Smart Reviewer project and is not currently included in the public portfolio project list. Its exams are AI-assisted practice assessments, not scientifically validated IQ tests.'
     ],
     'smart-reviewer' => [
         'keywords' => [
@@ -356,7 +389,22 @@ return [
             'relationship smart reviewer smart study',
             'review application project'
         ],
-        'answer' => 'Smart Reviewer is not listed in the public portfolio. The public profile does not state whether it is related to the Smart Study App.'
+        'answer' => 'Smart Reviewer is a freelance educational/review project, separate from the Smart Study App. Client/student identities and private project details are shared only with permission.'
+    ],
+    'grade-monitoring-system' => [
+        'keywords' => [
+            'grade monitoring system',
+            'grade monitoring',
+            'grade management system',
+            'can avid grade system',
+            'can avid national high school grades',
+            'teacher grade dashboard',
+            'student grade portal',
+            'grade analytics',
+            'grade system features',
+            'grade system technology stack'
+        ],
+        'answer' => 'The Grade Monitoring System is a web-based grade management system for Can-Avid National High School. Teachers can manage student lists, enter grades, and review class performance; students can sign in to view grades and academic progress; administrators can manage users, subjects, and settings. It includes role-based access control, a responsive interface, and grade-distribution and trend analytics. The README lists PHP, JavaScript, CSS, and some Hack components, with a MySQL-compatible database.'
     ],
     'barangay-cansangaya' => [
         'keywords' => [
@@ -376,7 +424,7 @@ return [
             'barangay project repository',
             'what is bchis'
         ],
-        'answer' => 'The Barangay Cansangaya Household Information System is not listed in the current public portfolio.'
+        'answer' => 'The Barangay Cansangaya Household Information System (BCHIS) is a web-based system for household and resident information in Barangay Cansangaya, Can-Avid, Eastern Samar. It includes resident records, dashboard statistics, search and filtering, login, and database storage. The system uses PHP, MySQL/MariaDB, JavaScript, jQuery, Bootstrap, AJAX, XAMPP, and PDO. Mark worked on it as a freelance developer.'
     ],
     'marklm' => [
         'keywords' => [
@@ -413,7 +461,7 @@ return [
             'dental project repository',
             'what is the can-avid dental project'
         ],
-        'answer' => 'The Can-Avid Dental Center project is not listed in the current public portfolio.'
+        'answer' => 'Mark worked as a freelance developer on a dental-center management project. Client names and private project details are shared only with permission.'
     ],
     'coffee-shop-system' => [
         'keywords' => [
@@ -429,7 +477,7 @@ return [
             'coffee shop repository',
             'what is the coffee shop system'
         ],
-        'answer' => 'The Coffee Shop System is not listed in the current public portfolio.'
+        'answer' => 'Mark worked as a freelance developer on a coffee-shop management project. Client names and private project details are shared only with permission.'
     ],
     'samar-online-radio' => [
         'keywords' => [
@@ -441,7 +489,7 @@ return [
             'radio streaming project',
             'what is samar online radio'
         ],
-        'answer' => 'Samar Online Radio is not listed in the current public portfolio.'
+        'answer' => 'Mark worked on a freelance online-radio and website project. Client names and private project details are shared only with permission.'
     ],
     'github' => [
         'keywords' => [
@@ -461,10 +509,11 @@ return [
             'github.com/markchitoanteja',
             'repository links'
         ],
-        'answer' => 'Mark’s GitHub profile is https://github.com/markchitoanteja. The documented portfolio includes web applications, business and information-management systems, educational projects, networking-related tools, and experimental AI applications. Repositories may include personal, academic, experimental, and collaborative work; check each repository’s README and history before assuming completion, ownership, or exact features.'
+        'answer' => 'Mark’s GitHub profile is https://github.com/markchitoanteja. His projects include web applications, business and information-management systems, educational projects, networking tools, and experimental AI applications. Some repositories are personal or academic projects, while others are experimental or collaborative; check each repository for its current status and details.'
     ],
     'project-catalog' => [
         'keywords' => [
+            'projects',
             'what projects has mark worked on',
             'what projects has mark built',
             'what projects has mark developed',
@@ -483,7 +532,7 @@ return [
             'what systems did mark develop',
             'mark project list'
         ],
-        'answer' => 'The public portfolio currently features MARKOS, MarkLM, and the Smart Study App. MARKOS is a personal portfolio and assistant; MarkLM is an experimental customer-support assistant; the Smart Study App is an educational application under development.'
+        'answer' => 'Mark’s projects include MARKOS (personal portfolio and AI assistant), MarkLM (experimental AI customer-support assistant), the Grade Monitoring System, and the Barangay Cansangaya Household Information System. The Grade Monitoring System has teacher, student, and administrator workflows, including grade entry, progress viewing, user and subject management, and grade analytics. Other projects include Programmers Hub, Jian Pharmacy Management System, and MyPHP Framework. He has also worked on freelance websites, information systems, and educational software. Project status and collaboration vary, and private client/student details are shared only with permission.'
     ],
     'project-status' => [
         'keywords' => [
@@ -494,7 +543,6 @@ return [
             'what projects is mark working on',
             'what is mark building',
             'is markos active',
-            'is smart study complete',
             'is bchis complete',
             'is marklm finished',
             'completed projects',
@@ -503,7 +551,7 @@ return [
             'production ready',
             'is this project deployed'
         ],
-        'answer' => 'The public portfolio identifies MarkLM as experimental and the Smart Study App as under development. MARKOS is the personal portfolio website.'
+        'answer' => 'MARKOS is in active development and MarkLM is experimental. Project status varies, so check the individual project for its latest release or deployment details.'
     ],
     'portfolio-priorities' => [
         'keywords' => [
@@ -518,7 +566,7 @@ return [
             'portfolio selection',
             'projects to showcase'
         ],
-        'answer' => 'The public portfolio features MARKOS, MarkLM, and the Smart Study App. These entries are presented as projects and experiments, not as a ranking of software quality.'
+        'answer' => 'To show a range of Mark’s work, start with MARKOS, MarkLM, BCHIS, and the Grade Monitoring System. Freelance projects can also be included when client permission allows.'
     ],
     'kuya-mark-wifi' => [
         'keywords' => [
@@ -536,7 +584,7 @@ return [
             'your trusted partner in wifi and it services',
             'wifi and it services'
         ],
-        'answer' => 'Kuya Mark Wi-Fi is an internet, networking, computer-support, and IT services business owned by Mark Chito R. Anteja. Its website is https://kuyamarkwifi.com/. The current homepage tagline recorded in the reference is “Good internet brings us closer.” “Your Trusted Partner in WiFi and IT Services” is recorded as separate, earlier positioning.'
+        'answer' => 'Kuya Mark Wi-Fi is Mark Chito R. Anteja’s internet, networking, computer-support, and IT services business. Visit https://kuyamarkwifi.com/. Its current tagline is “Good internet brings us closer”; “Your Trusted Partner in WiFi and IT Services” was an earlier tagline.'
     ],
     'business-services' => [
         'keywords' => [
@@ -580,10 +628,12 @@ return [
             'internet provider',
             'can kuya mark install internet'
         ],
-        'answer' => 'Kuya Mark Wi-Fi documents home and business internet installation, subject to network coverage, infrastructure, ISP availability, equipment, and technical feasibility. Contact the business with the complete installation address and, if needed, a nearby landmark or location pin. Availability and the plan, fee, and schedule must be confirmed before proceeding.'
+        'answer' => 'Kuya Mark Wi-Fi offers home and business internet installation, subject to network coverage, infrastructure, ISP availability, equipment, and technical feasibility. Send the business your installation address and, if helpful, a nearby landmark or location pin to check availability, pricing, and schedule.'
     ],
     'plans-pricing' => [
         'keywords' => [
+            'price',
+            'pricing',
             'internet price',
             'wifi price',
             'internet plans',
@@ -603,9 +653,14 @@ return [
             '1,199',
             'plan price',
             'installation fee price',
-            'internet subscription fee'
+            'internet subscription fee',
+            'price for 25 mbps',
+            'price for 50 mbps',
+            'how much is 25 mbps',
+            'how much is 50 mbps',
+            'internet plan cost'
         ],
-        'answer' => 'Current plans and prices are not listed in the public profile. Contact Kuya Mark Wi-Fi directly for current options and a quote.'
+        'answer' => 'Kuya Mark Wi-Fi offers plans of up to 25 Mbps for ₱799 per month and up to 50 Mbps for ₱1,199 per month. Each new connection has a one-time ₱1,500 installation fee. Plans include a dual-band router, UPS backup of up to 3 hours, professional installation, and technical support. Coverage and installation availability depend on the exact address; contact the business to confirm current details.'
     ],
     'coverage' => [
         'keywords' => [
@@ -625,7 +680,7 @@ return [
             'can you install outside dao',
             'serviceable barangays'
         ],
-        'answer' => 'The documented Kuya Mark Wi-Fi service area is Barangay Dao, Oras, Eastern Samar. Coverage outside confirmed locations is not established, and being within the general area does not guarantee a connection. Provide the exact installation address to check network reach and installation feasibility.'
+        'answer' => 'Kuya Mark Wi-Fi currently serves Barangay Dao, Oras, Eastern Samar. For another location, contact the business with the exact address to check coverage and installation availability.'
     ],
     'installation-billing' => [
         'keywords' => [
@@ -638,14 +693,21 @@ return [
             'free month internet',
             'complimentary month',
             'one month free internet',
+            'how long is the free internet',
+            'first month free',
+            'free trial month',
             'payment after installation',
             'installation and billing terms',
             'how does internet billing work',
             '1500 installation',
             'installment fee',
-            'official installation date'
+            'official installation date',
+            'when does my internet billing start',
+            'how much is the installation fee',
+            'is there a free month',
+            'when is the first monthly payment'
         ],
-        'answer' => 'Installation fees and billing terms are not listed in the public profile. Contact Kuya Mark Wi-Fi directly for current terms.'
+        'answer' => 'A new connection has a one-time ₱1,500 installation fee and includes one month of internet service. Monthly billing starts one month after installation.'
     ],
     'included-plan-features' => [
         'keywords' => [
@@ -662,7 +724,7 @@ return [
             'wifi plan inclusions',
             'equipment included'
         ],
-        'answer' => 'Plan inclusions are not listed in the public profile. Contact Kuya Mark Wi-Fi for current equipment and service details.'
+        'answer' => 'The listed plans include a dual-band router (2.4 GHz and 5 GHz), UPS backup of up to 3 hours, professional installation, and technical support. Confirm the plan and installation details for the specific location before subscribing.'
     ],
     'support-hours' => [
         'keywords' => [
@@ -677,9 +739,13 @@ return [
             'internet repair schedule',
             'installation schedule',
             'field service appointment',
-            'support availability'
+            'support availability',
+            'what time does kuya mark wifi open',
+            'is kuya mark wifi open today',
+            'available on sunday',
+            'available on weekends'
         ],
-        'answer' => 'Support hours are not listed in the public profile. Contact Kuya Mark Wi-Fi to confirm current availability.'
+        'answer' => 'Customer service and technical support are available daily from 7:00 AM to 10:00 PM. Installation and field service are by appointment and depend on availability.'
     ],
     'business-contact' => [
         'keywords' => [
@@ -704,7 +770,7 @@ return [
             'business facebook',
             'wifi service inquiry'
         ],
-        'answer' => 'The business contact details recorded in the reference are phone 0951 181 6599, email 00anteja23@gmail.com, Facebook https://www.facebook.com/markchito, and website https://kuyamarkwifi.com/. Confirm the currently active contact channel on the official business website before sharing sensitive information or arranging service.'
+        'answer' => 'Contact Kuya Mark Wi-Fi at 0951 181 6599 or 00anteja23@gmail.com. You can also visit https://kuyamarkwifi.com/ or message https://www.facebook.com/markchito.'
     ],
     'contact-info' => [
         'keywords' => [
@@ -721,7 +787,7 @@ return [
             'how can i message mark',
             'facebook mark chito'
         ],
-        'answer' => 'For portfolio or professional inquiries, use the contact section at https://markchitoanteja.com/ or Mark’s documented public profile at https://www.facebook.com/markchito. The reference also lists 00anteja23@gmail.com and 0951 181 6599, but use contact details only for the purpose Mark approved and prefer the official Kuya Mark Wi-Fi channels for business service inquiries.'
+        'answer' => 'For portfolio or professional inquiries, visit https://markchitoanteja.com/ or https://www.facebook.com/markchito. For Kuya Mark Wi-Fi service questions, use the business contact channels.'
     ],
     'public-links' => [
         'keywords' => [
@@ -742,7 +808,7 @@ return [
             'where can i find mark online',
             'official websites'
         ],
-        'answer' => 'The reference lists Mark’s portfolio at https://markchitoanteja.com, Kuya Mark Wi-Fi at https://kuyamarkwifi.com, GitHub at https://github.com/markchitoanteja, LinkedIn at https://www.linkedin.com/in/markchitoanteja, and Facebook at https://www.facebook.com/markchito. Verify a profile is current before relying on it.'
+        'answer' => 'Mark’s portfolio is https://markchitoanteja.com, Kuya Mark Wi-Fi is https://kuyamarkwifi.com, GitHub is https://github.com/markchitoanteja, LinkedIn is https://www.linkedin.com/in/markchitoanteja, and Facebook is https://www.facebook.com/markchito.'
     ],
     'piso-wifi' => [
         'keywords' => [
@@ -758,7 +824,7 @@ return [
             'piso wifi service',
             'install piso wifi'
         ],
-        'answer' => 'Kuya Mark Wi-Fi documents Piso Wi-Fi installation and deployment, including networking and equipment setup. Ask the business to confirm requirements, equipment, location feasibility, service scope, and current charges.'
+        'answer' => 'Kuya Mark Wi-Fi provides Piso Wi-Fi installation and deployment, including network and equipment setup. Contact the business to discuss your location, setup requirements, and current charges.'
     ],
     'computer-repair' => [
         'keywords' => [
@@ -813,7 +879,7 @@ return [
             'extra cabling',
             'relocate internet'
         ],
-        'answer' => 'Device configuration and software installation/setup are documented services. Technical assistance related to Kuya Mark Wi-Fi’s own internet service is distinct from additional work; unrelated troubleshooting, third-party repairs, extra cabling, relocation, or extra equipment may be chargeable. Confirm the scope and price before work begins.'
+        'answer' => 'Kuya Mark Wi-Fi can help with device configuration and software setup. Assistance with its internet service is separate from additional work; unrelated troubleshooting, third-party repairs, extra cabling, relocation, or extra equipment may cost extra. Confirm the scope and price before work begins.'
     ],
     'data-recovery' => [
         'keywords' => [
@@ -856,9 +922,16 @@ return [
             'payment methods',
             'customer responsibilities',
             'internet service limitations',
-            'customer agreement'
+            'customer agreement',
+            'late payment policy',
+            'what happens if i cancel',
+            'minimum contract period',
+            'how long is the subscription',
+            'equipment replacement policy',
+            'can i return company equipment',
+            'accepted payment channels'
         ],
-        'answer' => 'Customer terms are not listed in the public profile. Request the current written terms from Kuya Mark Wi-Fi before subscribing.'
+        'answer' => 'Free replacement applies to company-installed equipment and materials, subject to service policy and technical inspection. Support for Kuya Mark Wi-Fi’s own service is separate from additional chargeable work; any extra charges should be explained first. Contact Mark about late payments, cancellations, and returning company-owned equipment. The intended minimum service period is three months; confirm the signup terms with the business. Internet speed and availability depend on coverage and operating conditions.'
     ],
     'business-network-operations' => [
         'keywords' => [
@@ -874,7 +947,7 @@ return [
             'pppoe profiles',
             'kuya mark network operations'
         ],
-        'answer' => 'The reference documents practical operations involving ISP/fiber connectivity, including PLDT Fiber, MikroTik equipment, PPPoE clients and profiles, bandwidth/queue configuration, fiber switches, routers, cabling, throughput and equipment monitoring, and customer connectivity troubleshooting. Historical customer counts, bandwidth allocations, inventories, and performance figures are internal operational details and should not be shared as current facts.'
+        'answer' => 'Mark’s network operations experience includes PLDT Fiber, MikroTik equipment, PPPoE clients and profiles, bandwidth and queue configuration, fiber switches, routers, cabling, throughput and equipment monitoring, and customer connectivity troubleshooting. Historical customer counts, bandwidth allocations, inventories, and performance figures are private operational details, not current service figures.'
     ],
     'professional-positioning' => [
         'keywords' => [
@@ -908,7 +981,7 @@ return [
             'are you markos',
             'are you the website owner'
         ],
-        'answer' => 'I am MARKOS AI, the assistant integrated into Mark Chito Anteja’s portfolio website. I am not Mark and should not impersonate him. I can help with documented information about Mark’s background, education, skills, projects, GitHub portfolio, Kuya Mark Wi-Fi, and general programming topics.'
+        'answer' => 'I’m MARKOS AI, the assistant on Mark Chito Anteja’s portfolio website. I’m not Mark, but I can answer questions about his background, education, skills, projects, GitHub, Kuya Mark Wi-Fi, and general programming topics.'
     ],
     'fallback-scope' => [
         'keywords' => [
@@ -923,6 +996,6 @@ return [
             'fallback questions',
             'how to ask markos ai'
         ],
-        'answer' => 'When full AI generation is unavailable, MARKOS AI can still answer curated questions about Mark’s profile, education, skills, experience, projects, GitHub, and Kuya Mark Wi-Fi using the locally stored knowledge. Ask a specific question about one of those topics. Information not documented in the reference should be confirmed through the relevant official source rather than guessed.'
+        'answer' => 'I can help with questions about Mark’s background, education, awards, work, projects, and technical skills, as well as Kuya Mark Wi-Fi services, plans, coverage, and policies. Ask in your own words. If I don’t know a specific detail, I’ll say so rather than guess.'
     ]
 ];

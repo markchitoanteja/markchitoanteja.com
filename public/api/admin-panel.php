@@ -58,10 +58,16 @@ function adminPanelTables(): array
             'read' => ['id', 'category', 'description', 'items', 'sort_order']
         ],
         'journey' => [
-            'label' => 'Journey',
+            'label' => 'Journey development areas',
             'primary' => 'id',
-            'columns' => ['label', 'title', 'description', 'sort_order'],
-            'read' => ['id', 'label', 'title', 'description', 'sort_order']
+            'columns' => [
+                'label', 'title', 'description', 'icon', 'tags',
+                'sort_order', 'is_published'
+            ],
+            'read' => [
+                'id', 'label', 'title', 'description', 'icon', 'tags',
+                'sort_order', 'is_published'
+            ]
         ],
         'professional_experience' => [
             'label' => 'Experience',

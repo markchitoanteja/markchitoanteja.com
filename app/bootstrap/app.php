@@ -285,7 +285,7 @@ function seedPortfolioContent(PDO $pdo): void
   );
   $versionStatement->execute();
 
-  if ((int) $versionStatement->fetchColumn() >= 5) {
+  if ((int) $versionStatement->fetchColumn() >= 9) {
     return;
   }
 
@@ -295,7 +295,7 @@ function seedPortfolioContent(PDO $pdo): void
     $settings = [
       'name' => 'Mark Chito Anteja',
       'role' => 'IT Professional / Web Developer / Database Systems / Practical IT Solutions',
-      'bio' => 'I build practical software and technology solutions through web development, database systems, AI application experiments, and hands-on IT operations.',
+      'bio' => 'I am an IT professional and developer working across web development, software engineering, database systems, AI application experiments, freelance development, and practical networking and IT operations. I value practical problem-solving, continuous learning, and building useful tools.',
       'email' => '00anteja23@gmail.com',
       'phone' => '+63 951 181 6599',
       'landline' => '055-857-3959',
@@ -354,46 +354,62 @@ function seedPortfolioContent(PDO $pdo): void
       'Civil Service Examination, Professional Level — recorded as passed; official details require verification'
     ]);
 
-    $insertSetting = $pdo->prepare(
-      'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)'
+    $saveSetting = $pdo->prepare(
+      'INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)'
     );
 
     foreach ($settings as $key => $value) {
-      $insertSetting->execute([$key, $value]);
+      $saveSetting->execute([$key, $value]);
     }
 
     $projects = [
       [
+        'markos',
+        'MARKOS — Portfolio and AI Assistant',
+        'PERSONAL PORTFOLIO / AI ASSISTANT',
+        'A terminal-inspired personal portfolio website presenting Mark’s profile, skills, and projects. It includes terminal-style navigation, custom commands, dynamic/AJAX page loading, portfolio sections, and an integrated AI assistant.',
+        'PHP, JavaScript, jQuery, HTML, CSS, Bootstrap, AJAX, SQLite',
+        'assets/images/markos-preview.jpg',
+        'https://markchitoanteja.com/',
+        'https://github.com/markchitoanteja/markchitoanteja.com',
+        0,
+        1,
+        'ACTIVE DEVELOPMENT',
+        'Project creator / primary developer',
+        'Terminal-style navigation|Custom commands|Dynamic/AJAX page loading|Portfolio sections|Integrated AI assistant',
+        'MarkOS is actively developed, so its features may continue to change.'
+      ],
+      [
         'barangay-household-monitoring-system',
         'Barangay Cansangaya Household Information System (BCHIS)',
         'COMMUNITY / HOUSEHOLD INFORMATION SYSTEM',
-        'A locally operated web-based system for Barangay Cansangaya in Can-Avid, Eastern Samar. It centralizes household and resident records, demographic information, record search, and barangay statistics for administrative work.',
-        'PHP, MySQL, Apache, XAMPP',
+        'A web-based household and resident information system for Barangay Cansangaya, Can-Avid, Eastern Samar, with resident records, dashboard statistics, search and filtering, login, and database storage.',
+        'PHP, MySQL/MariaDB, JavaScript, jQuery, Bootstrap, AJAX, XAMPP, PDO, Apache',
         'assets/images/barangay-household-monitoring-system.png',
         '',
         'https://github.com/markchitoanteja/Barangay-Cansangaya-Household-Information-System',
-        0,
+        3,
         1,
-        'DOCUMENTED PROJECT',
-        '',
+        'COMMUNITY INFORMATION SYSTEM',
+        'Freelance Software Developer',
         'Household record management|Resident information management|Barangay statistics dashboard|Record search and filtering|Login-protected access',
-        'The repository documents local operation with Apache, PHP, and MySQL through XAMPP, including household and resident records and a dashboard for barangay statistics.'
+        'Mark worked on the project as a freelance software developer.'
       ],
       [
         'grade-monitoring-system',
         'Grade Monitoring System',
         'EDUCATION / GRADE MANAGEMENT SYSTEM',
-        'A web application for Can-Avid National High School that helps teachers manage student grades, gives students a portal to review their progress, and provides administrators with user and subject controls.',
-        'PHP, Hack, JavaScript, CSS, MySQL',
+        'A web-based grade management system for Can-Avid National High School. Teachers manage student lists, enter grades, and review class performance; students sign in to view grades and academic progress; administrators manage users, subjects, and system settings.',
+        'PHP 7.4+, JavaScript, CSS, Hack (some components), MySQL-compatible database',
         'assets/images/grade-monitoring-system.png',
         '',
         'https://github.com/markchitoanteja/Grade-Monitoring-System-For-Can-Avid-National-High-School',
+        4,
         1,
-        1,
-        'ACADEMIC WEB APPLICATION',
+        'WEB-BASED GRADE MANAGEMENT SYSTEM',
         '',
-        'Teacher grade management|Student grade and progress portal|Administrator controls for users and subjects|Grade distribution and trend analytics|Role-based access',
-        'The repository describes a PHP-led web application with JavaScript and CSS, backed by MySQL or a compatible database. Its README documents separate teacher, student, and administrator workflows.'
+        'Teacher dashboard|Student grade and progress portal|Student list management and grade entry|User, subject, and settings administration|Role-based authentication and access control|Grade distribution and trend analytics|Responsive interface',
+        'Role-based workflows for teachers, students, and administrators, with grade analytics. The system requires PHP 7.4 or higher and a MySQL-compatible database.'
       ],
       [
         'kuya-mark-wifi',
@@ -404,7 +420,7 @@ function seedPortfolioContent(PDO $pdo): void
         'assets/images/kuya-mark-wifi.png',
         'https://kuyamarkwifi.com/',
         'https://github.com/markchitoanteja/markchitoanteja.github.io',
-        2,
+        5,
         1,
         'BUSINESS WEBSITE',
         '',
@@ -416,16 +432,32 @@ function seedPortfolioContent(PDO $pdo): void
         'MarkLM',
         'AI / CUSTOMER SUPPORT PROTOTYPE',
         'A local AI customer-support assistant developed for Kuya Mark Wi-Fi. It retrieves company FAQ information to help answer customer questions about plans, installation, services, and technical support, with a fallback when relevant information is unavailable.',
-        'Python, Flask, Ollama, Qwen3 0.6B, sentence-transformers, scikit-learn TF-IDF, HTML, CSS, JavaScript',
+        'Python, Flask, PyTorch, Ollama, Qwen, sentence embeddings, semantic similarity, TF-IDF, retrieval-augmented generation',
         'assets/images/marklm.png',
         '',
         'https://github.com/markchitoanteja/MarkLM',
-        3,
         1,
-        'FUNCTIONAL PROTOTYPE',
+        1,
+        'EXPERIMENTAL / EVOLVING',
         '',
-        'Company-specific FAQ knowledge base|Hybrid semantic and lexical search|Locally hosted Qwen3 responses through Ollama|Fallback contact guidance|Conversation logging|Website chat integration',
-        'The Flask application uses sentence embeddings and TF-IDF to retrieve FAQ context before generating responses with Qwen3 through Ollama. The README describes it as a functional prototype under active development.'
+        'Company-specific FAQ knowledge base|Semantic and lexical retrieval|Locally hosted Qwen through Ollama|Knowledge-grounded responses',
+        'An experimental and evolving customer-support assistant. It is an application integration project, not a foundation model or a claim of a production-ready commercial AI product.'
+      ],
+      [
+        'smart-study-app',
+        'Smart Study App',
+        'EDUCATION / AI-ASSISTED LEARNING',
+        'A Flask-based educational application under development and experimentation. Its documented workflow lets students create profiles, upload PDF lessons or syllabi, extract text, generate AI-assisted examinations, submit answers, and receive explanations and feedback.',
+        'Python, Flask, Bootstrap, jQuery, SQLite, Ollama, Qwen3, PyMuPDF',
+        'assets/images/project-image-placeholder.svg',
+        '',
+        'https://github.com/markchitoanteja/Smart-Reviewer',
+        2,
+        0,
+        'UNDER DEVELOPMENT / EXPERIMENTATION',
+        '',
+        'Student profiles|PDF lesson and syllabus uploads|Text extraction|AI-assisted examinations|Answer feedback and explanations',
+        'Smart Study App and Smart Reviewer are separate educational projects. Smart Study App assessments are not scientifically validated IQ tests.'
       ],
     ];
 
@@ -468,47 +500,36 @@ function seedPortfolioContent(PDO $pdo): void
       $updateProject->execute([...$project, (int) $existingProjectId]);
     }
 
-    $pdo->exec("
-      UPDATE projects
-      SET is_published = 0
-      WHERE slug NOT IN (
-        'barangay-household-monitoring-system',
-        'grade-monitoring-system',
-        'kuya-mark-wifi',
-        'marklm'
-      )
-    ");
-
     $skills = [
       [
         'Web Development',
         'Building web interfaces and database-driven applications through hands-on projects.',
-        'PHP, HTML5, CSS3, JavaScript, jQuery, Bootstrap, AJAX'
+        'PHP, HTML5, CSS3, JavaScript, jQuery, Bootstrap, AJAX, responsive interfaces, frontend/backend integration'
       ],
       [
         'Backend & Application Development',
         'Implementing application logic, APIs, and server-side workflows.',
-        'PHP, Python, Flask, REST-style APIs, MVC-style organization'
+        'PHP, Python, Flask, object-oriented programming, MVC-style organization, REST-style API integration, authentication and authorization concepts'
       ],
       [
         'Database Systems',
         'Working with relational data, SQL, persistence, and backup workflows.',
-        'MySQL, MariaDB, SQLite, SQL, PDO'
+        'MySQL, MariaDB, SQLite, relational database design, SQL, PDO, prepared statements, backup/restore workflows'
       ],
       [
         'AI Application Experiments',
         'Exploring local language models, retrieval, and knowledge-grounded assistants.',
-        'Ollama, Qwen, embeddings, TF-IDF, RAG'
+        'Ollama, Qwen, large language models, embeddings, semantic retrieval, TF-IDF, RAG, dataset preparation'
       ],
       [
         'Networking & IT',
         'Practical connectivity, router, equipment, and troubleshooting work.',
-        'MikroTik, PPPoE, network setup, cabling, technical support'
+        'MikroTik, PPPoE, router configuration, network installation, fiber connectivity, network cabling, troubleshooting, computer/laptop support, printer setup, device/software configuration, backup and recovery assistance, technical consulting'
       ],
       [
         'Development Tools',
         'Tools and environments documented across development projects.',
-        'Git, GitHub, XAMPP, Visual Studio Code, Apache'
+        'Git, GitHub, XAMPP, Visual Studio Code, Python virtual environments, Ollama, Apache, MySQL, MariaDB'
       ]
     ];
 
@@ -550,14 +571,34 @@ function seedPortfolioContent(PDO $pdo): void
 
     $experience = [
       [
+        'erovoutika',
+        'ERovoutika Electronics Robotics Automation',
+        'Full-Stack Developer',
+        'Project-based development work',
+        'Late 2021–2022',
+        'Cavite, Philippines',
+        'Worked on software development projects awarded to the organization, including web applications, robotics-related projects, websites, and student capstone projects. Responsibilities included developing frontend and backend components, implementing features to project requirements, testing, debugging, and troubleshooting.',
+        'Full-time, project-based role focused on web development, robotics, automation, and capstone work.'
+      ],
+      [
+        'freelance-development',
+        'Independent Freelance Projects',
+        'Freelance Software Developer',
+        'Freelance and project-based development',
+        '',
+        '',
+        'Developed websites, web applications, information-management systems, and educational software for students, academic groups, and individual clients.',
+        'Freelance software work across websites, web applications, information systems, and educational software. Client identities and private project details require permission before publication.'
+      ],
+      [
         'kuya-mark-wifi',
         'Kuya Mark Wi-Fi',
         'Owner — IT and Network Services',
         'Business and IT operations',
         '',
         'Dao, Oras, Eastern Samar, Philippines',
-        'Practical work includes connectivity services, network installation and configuration, customer support, and technology-related business operations.',
-        ''
+        'Business and IT operations include connectivity installation, Piso Wi-Fi deployment, router and network configuration, MikroTik and PPPoE administration, network troubleshooting, computer support, and customer service.',
+        'Service feasibility, availability, pricing, and schedules depend on current coverage and must be confirmed before a customer commitment.'
       ]
     ];
 
@@ -573,7 +614,8 @@ function seedPortfolioContent(PDO $pdo): void
     $updateExperience = $pdo->prepare("
       UPDATE professional_experience
       SET organization = ?, role = ?, engagement_type = ?, period = ?,
-          location = ?, description = ?, verification_note = ?, sort_order = ?
+          location = ?, description = ?, verification_note = ?, sort_order = ?,
+          is_published = 1
       WHERE id = ?
     ");
 
@@ -591,19 +633,13 @@ function seedPortfolioContent(PDO $pdo): void
         ]);
       }
     }
-    $pdo->exec("
-      UPDATE professional_experience
-      SET is_published = 0
-      WHERE record_key IN ('erovoutika', 'freelance-development')
-    ");
-
     $educationRecords = [
       [
         'bsit-colegio-de-montalban',
         'Bachelor of Science in Information Technology (BSIT)',
         'Colegio de Montalban',
         '2017–2021',
-        'Graduated in 2021.'
+        'Graduated in Rodriguez, Rizal, Philippines, in 2021.'
       ]
     ];
     $educationLookup = $pdo->prepare(
@@ -618,7 +654,7 @@ function seedPortfolioContent(PDO $pdo): void
     $updateEducation = $pdo->prepare("
       UPDATE education
       SET qualification = ?, institution = ?, attendance = ?,
-          description = ?, sort_order = ?
+          description = ?, sort_order = ?, is_published = 1
       WHERE id = ?
     ");
 
@@ -637,7 +673,43 @@ function seedPortfolioContent(PDO $pdo): void
       }
     }
 
-    $credentials = [];
+    $credentials = [
+      [
+        'civil-service-professional',
+        'Career Service Examination — Professional Level',
+        'Civil Service Commission',
+        'Pen and Paper Test (CSE-PPT) · 82.30% · Passed',
+        'Exam taken at Eastern Samar National Comprehensive High School on August 3, 2023.'
+      ],
+      [
+        'programmer-of-the-year',
+        'Programmer of the Year',
+        '',
+        'Recognition for programming achievement and software development.',
+        ''
+      ],
+      [
+        'best-ojt-employee',
+        'Best OJT Employee of the Year',
+        '',
+        'Recognition for outstanding performance during on-the-job training.',
+        ''
+      ],
+      [
+        'best-website-designer',
+        'Best Website Designer',
+        '',
+        'Recognition for excellence in website design.',
+        ''
+      ],
+      [
+        'best-system-developer',
+        'Best System Developer',
+        '',
+        'Recognition for excellence in system development.',
+        ''
+      ]
+    ];
     $credentialLookup = $pdo->prepare(
       'SELECT id FROM credentials WHERE record_key = ?'
     );
@@ -650,7 +722,7 @@ function seedPortfolioContent(PDO $pdo): void
     $updateCredential = $pdo->prepare("
       UPDATE credentials
       SET title = ?, issuer = ?, details = ?, verification_note = ?,
-          sort_order = ?
+          sort_order = ?, is_published = 1
       WHERE id = ?
     ");
 
@@ -668,22 +740,310 @@ function seedPortfolioContent(PDO $pdo): void
         ]);
       }
     }
-    $pdo->exec("
-      UPDATE credentials
-      SET is_published = 0
-      WHERE record_key IN (
-        'civil-service-professional',
-        'programmer-of-the-year',
-        'best-ojt-employee',
-        'best-website-designer',
-        'best-system-developer'
-      )
-    ");
-
     $saveVersion = $pdo->prepare(
-      "INSERT OR REPLACE INTO settings (key, value) VALUES ('portfolio_content_version', '5')"
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('portfolio_content_version', '9')"
     );
     $saveVersion->execute();
+    $pdo->commit();
+  } catch (Throwable $exception) {
+    if ($pdo->inTransaction()) {
+      $pdo->rollBack();
+    }
+    throw $exception;
+  }
+}
+
+function seedJourneyContent(PDO $pdo): void
+{
+  $versionStatement = $pdo->prepare(
+    "SELECT value FROM settings WHERE key = 'journey_content_version'"
+  );
+  $versionStatement->execute();
+
+  if ((int) $versionStatement->fetchColumn() >= 1) {
+    return;
+  }
+
+  $experience = [
+    [
+      'erovoutika',
+      'ERovoutika Electronics Robotics Automation',
+      'Full-Stack Developer',
+      'Project-based development work',
+      'Late 2021–2022',
+      'Cavite, Philippines',
+      'Worked on software development projects awarded to the organization, including web applications, robotics-related projects, websites, and student capstone projects. Responsibilities included developing frontend and backend components, implementing features to project requirements, testing, debugging, and troubleshooting.',
+      'Full-time, project-based role focused on web development, robotics, automation, and capstone work.'
+    ],
+    [
+      'freelance-development',
+      'Independent Freelance Projects',
+      'Freelance Software Developer',
+      'Freelance and project-based development',
+      '',
+      '',
+      'Developed websites, web applications, information-management systems, and educational software for students, academic groups, and individual clients.',
+      'Freelance software work across websites, web applications, information systems, and educational software. Client identities and private project details require permission before publication.'
+    ],
+    [
+      'kuya-mark-wifi',
+      'Kuya Mark Wi-Fi',
+      'Owner — IT and Network Services',
+      'Business and IT operations',
+      '',
+      'Dao, Oras, Eastern Samar, Philippines',
+      'Business and IT operations include connectivity installation, Piso Wi-Fi deployment, router and network configuration, MikroTik and PPPoE administration, network troubleshooting, computer support, and customer service.',
+      'Service feasibility, availability, pricing, and schedules depend on current coverage and must be confirmed before a customer commitment.'
+    ]
+  ];
+
+  $education = [
+    [
+      'bsit-colegio-de-montalban',
+      'Bachelor of Science in Information Technology (BSIT)',
+      'Colegio de Montalban',
+      '2017–2021',
+      'Graduated in Rodriguez, Rizal, Philippines, in 2021.'
+    ]
+  ];
+
+  $credentials = [
+    [
+      'civil-service-professional',
+      'Career Service Examination — Professional Level',
+      'Civil Service Commission',
+      'Pen and Paper Test (CSE-PPT) · 82.30% · Passed',
+      'Exam taken at Eastern Samar National Comprehensive High School on August 3, 2023.'
+    ],
+    [
+      'programmer-of-the-year',
+      'Programmer of the Year',
+      '',
+      'Recognition for programming achievement and software development.',
+      ''
+    ],
+    [
+      'best-ojt-employee',
+      'Best OJT Employee of the Year',
+      '',
+      'Recognition for outstanding performance during on-the-job training.',
+      ''
+    ],
+    [
+      'best-website-designer',
+      'Best Website Designer',
+      '',
+      'Recognition for excellence in website design.',
+      ''
+    ],
+    [
+      'best-system-developer',
+      'Best System Developer',
+      '',
+      'Recognition for excellence in system development.',
+      ''
+    ]
+  ];
+
+  $pdo->beginTransaction();
+
+  try {
+    $experienceLookup = $pdo->prepare(
+      'SELECT id FROM professional_experience WHERE record_key = ?'
+    );
+    $insertExperience = $pdo->prepare("
+      INSERT INTO professional_experience (
+        record_key, organization, role, engagement_type, period, location,
+        description, verification_note, sort_order, is_published
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+    ");
+    $updateExperience = $pdo->prepare("
+      UPDATE professional_experience
+      SET organization = ?, role = ?, engagement_type = ?, period = ?,
+          location = ?, description = ?, verification_note = ?,
+          sort_order = ?, is_published = 1
+      WHERE id = ?
+    ");
+
+    foreach ($experience as $index => $record) {
+      $experienceLookup->execute([$record[0]]);
+      $experienceId = $experienceLookup->fetchColumn();
+
+      if ($experienceId === false) {
+        $insertExperience->execute([...$record, $index]);
+      } else {
+        $updateExperience->execute([
+          ...array_slice($record, 1),
+          $index,
+          (int) $experienceId
+        ]);
+      }
+    }
+
+    $educationLookup = $pdo->prepare(
+      'SELECT id FROM education WHERE record_key = ?'
+    );
+    $insertEducation = $pdo->prepare("
+      INSERT INTO education (
+        record_key, qualification, institution, attendance, description,
+        sort_order, is_published
+      ) VALUES (?, ?, ?, ?, ?, ?, 1)
+    ");
+    $updateEducation = $pdo->prepare("
+      UPDATE education
+      SET qualification = ?, institution = ?, attendance = ?,
+          description = ?, sort_order = ?, is_published = 1
+      WHERE id = ?
+    ");
+
+    foreach ($education as $index => $record) {
+      $educationLookup->execute([$record[0]]);
+      $educationId = $educationLookup->fetchColumn();
+
+      if ($educationId === false) {
+        $insertEducation->execute([...$record, $index]);
+      } else {
+        $updateEducation->execute([
+          ...array_slice($record, 1),
+          $index,
+          (int) $educationId
+        ]);
+      }
+    }
+
+    $credentialLookup = $pdo->prepare(
+      'SELECT id FROM credentials WHERE record_key = ?'
+    );
+    $insertCredential = $pdo->prepare("
+      INSERT INTO credentials (
+        record_key, title, issuer, details, verification_note,
+        sort_order, is_published
+      ) VALUES (?, ?, ?, ?, ?, ?, 1)
+    ");
+    $updateCredential = $pdo->prepare("
+      UPDATE credentials
+      SET title = ?, issuer = ?, details = ?, verification_note = ?,
+          sort_order = ?, is_published = 1
+      WHERE id = ?
+    ");
+
+    foreach ($credentials as $index => $record) {
+      $credentialLookup->execute([$record[0]]);
+      $credentialId = $credentialLookup->fetchColumn();
+
+      if ($credentialId === false) {
+        $insertCredential->execute([...$record, $index]);
+      } else {
+        $updateCredential->execute([
+          ...array_slice($record, 1),
+          $index,
+          (int) $credentialId
+        ]);
+      }
+    }
+
+    $version = $pdo->prepare(
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('journey_content_version', '1')"
+    );
+    $version->execute();
+    $pdo->commit();
+  } catch (Throwable $exception) {
+    if ($pdo->inTransaction()) {
+      $pdo->rollBack();
+    }
+    throw $exception;
+  }
+}
+
+function seedJourneyDevelopmentAreas(PDO $pdo): void
+{
+  $versionStatement = $pdo->prepare(
+    "SELECT value FROM settings WHERE key = 'journey_development_areas_version'"
+  );
+  $versionStatement->execute();
+
+  if ((int) $versionStatement->fetchColumn() >= 2) {
+    return;
+  }
+
+  $areas = [
+    [
+      '01',
+      'Software Development',
+      'Building web interfaces, database-driven applications, backend workflows, and practical software solutions using documented web and application technologies.',
+      'fa-code',
+      'PHP|Python|JavaScript|Flask|SQL'
+    ],
+    [
+      '02',
+      'IT Infrastructure & Support',
+      'Hands-on work with internet connectivity, network installation, router configuration, MikroTik, fiber equipment, cabling, computer support, and troubleshooting.',
+      'fa-network-wired',
+      'Networking|MikroTik|PPPoE|Fiber|IT Support'
+    ],
+    [
+      '03',
+      'Artificial Intelligence',
+      'Experimenting with local language models, Ollama and Qwen integrations, knowledge-grounded assistants, embeddings, TF-IDF retrieval, and AI-assisted learning applications.',
+      'fa-brain',
+      'Ollama|Qwen|Embeddings|TF-IDF|RAG'
+    ],
+    [
+      '04',
+      'Problem Solving',
+      'Applying practical problem-solving through hands-on learning, systematic development, testing, troubleshooting, usable interfaces, and accuracy-focused iteration.',
+      'fa-screwdriver-wrench',
+      'Debugging|Testing|Usability|Continuous Learning'
+    ]
+  ];
+
+  $pdo->beginTransaction();
+
+  try {
+    $lookup = $pdo->prepare(
+      'SELECT id FROM journey WHERE title = ? ORDER BY id LIMIT 1'
+    );
+    $insert = $pdo->prepare("
+      INSERT INTO journey (
+        label, title, description, icon, tags, sort_order, is_published
+      ) VALUES (?, ?, ?, ?, ?, ?, 1)
+    ");
+    $update = $pdo->prepare("
+      UPDATE journey
+      SET label = ?, description = ?, icon = ?, tags = ?,
+          sort_order = ?, is_published = 1
+      WHERE id = ?
+    ");
+
+    foreach ($areas as $index => [$label, $title, $description, $icon, $tags]) {
+      $lookup->execute([$title]);
+      $areaId = $lookup->fetchColumn();
+
+      if ($areaId === false) {
+        $insert->execute([
+          $label,
+          $title,
+          $description,
+          $icon,
+          $tags,
+          $index
+        ]);
+      } else {
+        $update->execute([
+          $label,
+          $description,
+          $icon,
+          $tags,
+          $index,
+          (int) $areaId
+        ]);
+      }
+    }
+
+    $version = $pdo->prepare(
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('journey_development_areas_version', '2')"
+    );
+    $version->execute();
     $pdo->commit();
   } catch (Throwable $exception) {
     if ($pdo->inTransaction()) {
@@ -798,6 +1158,14 @@ function db(): PDO
         )
     ");
 
+  addSqliteColumnIfMissing($pdo, 'journey', 'icon', "TEXT NOT NULL DEFAULT ''");
+  addSqliteColumnIfMissing($pdo, 'journey', 'tags', "TEXT NOT NULL DEFAULT ''");
+  addSqliteColumnIfMissing($pdo, 'journey', 'is_published', 'INTEGER NOT NULL DEFAULT 1');
+  $pdo->exec("
+    CREATE INDEX IF NOT EXISTS idx_journey_published_order
+    ON journey (is_published, sort_order, id)
+  ");
+
   addSqliteColumnIfMissing($pdo, 'projects', 'slug', "TEXT NOT NULL DEFAULT ''");
   addSqliteColumnIfMissing($pdo, 'projects', 'status', "TEXT NOT NULL DEFAULT 'PORTFOLIO ENTRY'");
   addSqliteColumnIfMissing($pdo, 'projects', 'contribution', "TEXT NOT NULL DEFAULT ''");
@@ -896,6 +1264,8 @@ function db(): PDO
   // =====================================================
 
   seedPortfolioContent($pdo);
+  seedJourneyContent($pdo);
+  seedJourneyDevelopmentAreas($pdo);
 
 
   // =====================================================

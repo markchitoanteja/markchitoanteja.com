@@ -8,37 +8,9 @@ $educationRecords = db()->query(
 $credentials = db()->query(
     'SELECT * FROM credentials WHERE is_published = 1 ORDER BY sort_order, id'
 )->fetchAll(PDO::FETCH_ASSOC);
-
-$developmentAreas = [
-    [
-        'number' => '01',
-        'icon' => 'fa-code',
-        'title' => 'Software Development',
-        'description' => 'Designing and building web applications, information systems, and practical software solutions.',
-        'tags' => ['PHP', 'JavaScript', 'Python', 'SQL']
-    ],
-    [
-        'number' => '02',
-        'icon' => 'fa-network-wired',
-        'title' => 'IT Infrastructure & Support',
-        'description' => 'Working with networking, connectivity, hardware, troubleshooting, and real-world technical operations.',
-        'tags' => ['Networking', 'MikroTik', 'IT Support']
-    ],
-    [
-        'number' => '03',
-        'icon' => 'fa-brain',
-        'title' => 'Artificial Intelligence',
-        'description' => 'Exploring local language models, AI integrations, knowledge bases, and practical AI-powered applications.',
-        'tags' => ['Ollama', 'LLMs', 'AI Integration']
-    ],
-    [
-        'number' => '04',
-        'icon' => 'fa-screwdriver-wrench',
-        'title' => 'Problem Solving',
-        'description' => 'Investigating technical problems, testing possible solutions, improving existing systems, and learning through implementation.',
-        'tags' => ['Debugging', 'Testing', 'Optimization']
-    ]
-];
+$developmentAreas = db()->query(
+    'SELECT * FROM journey WHERE is_published = 1 ORDER BY sort_order, id'
+)->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <?php portfolioHeader(
@@ -88,7 +60,7 @@ $developmentAreas = [
 <?php portfolioSectionTitle(
     'FOUNDATION / 01',
     'Professional foundation',
-    'Academic details included in the public profile.'
+    'Education and professional credentials.'
 ); ?>
 
 <div class="journey-foundation-grid">
@@ -114,12 +86,16 @@ $developmentAreas = [
                 <i class="fa-solid fa-certificate"></i>
             </div>
             <div>
-                <span class="section-index"><?= e($credential['issuer']) ?></span>
+                <?php if ($credential['issuer'] !== ''): ?>
+                    <span class="section-index"><?= e($credential['issuer']) ?></span>
+                <?php endif; ?>
                 <h3><?= e($credential['title']) ?></h3>
                 <p><?= e($credential['details']) ?></p>
-                <p><?= e($credential['verification_note']) ?></p>
+                <?php if ($credential['verification_note'] !== ''): ?>
+                    <p><?= e($credential['verification_note']) ?></p>
+                <?php endif; ?>
             </div>
-            <span class="journey-foundation-code">VERIFY RECORD</span>
+            <span class="journey-foundation-code">QUALIFICATION</span>
         </article>
     <?php endforeach; ?>
 
@@ -131,8 +107,8 @@ $developmentAreas = [
 
 <?php portfolioSectionTitle(
     'PRACTICE / 02',
-    'IT and business operations',
-    'Documented technology services and operations.'
+    'Work and technology practice',
+    'Documented employment, freelance development, and business IT operations.'
 ); ?>
 
 <?php if (!empty($professionalExperience)): ?>
@@ -193,7 +169,7 @@ $developmentAreas = [
                     <div class="journey-milestone-footer">
                         <span>
                             <i class="fa-solid fa-check-circle"></i>
-                            REFERENCE RECORD
+                            CAREER RECORD
                         </span>
 
                         <span>
@@ -218,7 +194,7 @@ $developmentAreas = [
 
     <div class="glass journey-empty-state">
         <i class="fa-solid fa-timeline"></i>
-        <h3>No milestones documented yet.</h3>
+        <h3>No milestones have been added yet.</h3>
         <p>Professional records will appear here when available.</p>
     </div>
 
@@ -234,41 +210,55 @@ $developmentAreas = [
     'The disciplines and practical areas I continue to explore and develop.'
 ); ?>
 
-<div class="journey-development-grid">
+<?php if (!empty($developmentAreas)): ?>
 
-    <?php foreach ($developmentAreas as $area): ?>
+    <div class="journey-development-grid">
 
-        <article class="glass journey-development-card">
+        <?php foreach ($developmentAreas as $area): ?>
 
-            <div class="journey-development-top">
+            <article class="glass journey-development-card">
 
-                <span class="section-index">
-                    AREA / <?= e($area['number']) ?>
-                </span>
+                <div class="journey-development-top">
 
-                <i class="fa-solid <?= e($area['icon']) ?>"></i>
+                    <span class="section-index">
+                        AREA / <?= e($area['label']) ?>
+                    </span>
 
-            </div>
+                    <i class="fa-solid <?= e($area['icon']) ?>"></i>
 
-            <h3><?= e($area['title']) ?></h3>
+                </div>
 
-            <p><?= e($area['description']) ?></p>
+                <h3><?= e($area['title']) ?></h3>
 
-            <div class="journey-tags">
+                <p><?= e($area['description']) ?></p>
 
-                <?php foreach ($area['tags'] as $tag): ?>
+                <div class="journey-tags">
 
-                    <span><?= e($tag) ?></span>
+                    <?php foreach (array_filter(array_map(
+                        'trim',
+                        explode('|', (string) $area['tags'])
+                    )) as $tag): ?>
 
-                <?php endforeach; ?>
+                        <span><?= e($tag) ?></span>
 
-            </div>
+                    <?php endforeach; ?>
 
-        </article>
+                </div>
 
-    <?php endforeach; ?>
+            </article>
 
-</div>
+        <?php endforeach; ?>
+
+    </div>
+
+<?php else: ?>
+
+    <div class="glass journey-empty-state">
+        <h3>No development areas published yet.</h3>
+        <p>Published areas will appear here when available.</p>
+    </div>
+
+<?php endif; ?>
 
 <!-- =====================================================
      LEARNING THROUGH PRACTICE

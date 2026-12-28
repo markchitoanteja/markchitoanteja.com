@@ -462,7 +462,7 @@
                 "description", "message", "answer", "implementation",
                 "highlights", "keywords_json", "items", "details",
                 "verification_note", "fallback_reason", "question",
-                "user_agent"
+                "user_agent", "tags"
             ].includes(field);
             let input;
 
@@ -509,6 +509,18 @@
                 const note = document.createElement("small");
                 note.textContent =
                     "Optional. Leave blank to keep the current password. New passwords need at least 12 characters.";
+                label.appendChild(note);
+            } else if (state.activeSection === "journey" && field === "label") {
+                const note = document.createElement("small");
+                note.textContent = "Displayed as the area number, for example 01.";
+                label.appendChild(note);
+            } else if (state.activeSection === "journey" && field === "icon") {
+                const note = document.createElement("small");
+                note.textContent = "Font Awesome icon class, for example fa-code.";
+                label.appendChild(note);
+            } else if (state.activeSection === "journey" && field === "tags") {
+                const note = document.createElement("small");
+                note.textContent = "Separate each tag with |, for example PHP|JavaScript|SQL.";
                 label.appendChild(note);
             }
             form.appendChild(label);

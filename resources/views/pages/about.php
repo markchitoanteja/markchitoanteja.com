@@ -202,12 +202,16 @@ portfolioSectionTitle(
                 <i class="fa-solid fa-award"></i>
             </div>
             <div>
-                <span class="section-index"><?= e($credential['issuer']) ?></span>
+                <?php if ($credential['issuer'] !== ''): ?>
+                    <span class="section-index"><?= e($credential['issuer']) ?></span>
+                <?php endif; ?>
                 <h3><?= e($credential['title']) ?></h3>
                 <p><?= e($credential['details']) ?></p>
-                <p><?= e($credential['verification_note']) ?></p>
+                <?php if ($credential['verification_note'] !== ''): ?>
+                    <p><?= e($credential['verification_note']) ?></p>
+                <?php endif; ?>
             </div>
-            <span class="credential-mark">VERIFY</span>
+            <span class="credential-mark">DETAILS</span>
         </article>
     <?php endforeach; ?>
 
