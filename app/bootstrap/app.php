@@ -125,6 +125,14 @@ function seedAssistantFallbackAnswers(PDO $pdo): void
     throw new RuntimeException('Assistant fallback seed configuration is missing or unreadable.');
   }
 
+  // Reseed only when the file changes, so admin panel edits are not undone on every request.
+  $seedHash = (string) hash_file('sha256', $configPath);
+  $stored = $pdo->query("SELECT value FROM settings WHERE key = 'assistant_seed_hash'")->fetchColumn();
+  if ($stored === $seedHash && (int) $pdo->query('SELECT COUNT(*) FROM assistant_fallback_answers')->fetchColumn() > 0) {
+    return;
+  }
+  $saveHash = $pdo->prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('assistant_seed_hash', ?)");
+
   $seed = require $configPath;
   if (!is_array($seed) || !$seed) {
     throw new RuntimeException('Assistant fallback seed configuration is invalid.');
@@ -189,6 +197,7 @@ function seedAssistantFallbackAnswers(PDO $pdo): void
   }
 
   if ($matchesSeed) {
+    $saveHash->execute([$seedHash]);
     return;
   }
 
@@ -213,6 +222,7 @@ function seedAssistantFallbackAnswers(PDO $pdo): void
       ]);
     }
 
+    $saveHash->execute([$seedHash]);
     $pdo->commit();
   } catch (Throwable $exception) {
     if ($pdo->inTransaction()) {
@@ -255,6 +265,29 @@ function saveAssistantConversation(
   ]);
 }
 
+/**
+ * Records one attempt for this visitor's IP and returns false once the limit is used up.
+ * With $record = false it only checks.
+ */
+function markosRateLimitHit(PDO $pdo, string $bucket, int $max, int $window, bool $record = true): bool
+{
+  $pdo->exec('CREATE TABLE IF NOT EXISTS rate_limits (bucket TEXT NOT NULL, client TEXT NOT NULL, expires_at INTEGER NOT NULL)');
+  $pdo->exec('CREATE INDEX IF NOT EXISTS idx_rate_limits ON rate_limits (bucket, client, expires_at)');
+  $client = hash('sha256', (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+  $now = time();
+  $pdo->prepare('DELETE FROM rate_limits WHERE expires_at <= ?')->execute([$now]);
+  $count = $pdo->prepare('SELECT COUNT(*) FROM rate_limits WHERE bucket = ? AND client = ?');
+  $count->execute([$bucket, $client]);
+  if ((int) $count->fetchColumn() >= $max) {
+    return false;
+  }
+  if ($record) {
+    $pdo->prepare('INSERT INTO rate_limits (bucket, client, expires_at) VALUES (?, ?, ?)')
+      ->execute([$bucket, $client, $now + $window]);
+  }
+  return true;
+}
+
 function addSqliteColumnIfMissing(
   PDO $pdo,
   string $table,
@@ -285,7 +318,7 @@ function seedPortfolioContent(PDO $pdo): void
   );
   $versionStatement->execute();
 
-  if ((int) $versionStatement->fetchColumn() >= 9) {
+  if ((int) $versionStatement->fetchColumn() >= 10) {
     return;
   }
 
@@ -294,14 +327,14 @@ function seedPortfolioContent(PDO $pdo): void
   try {
     $settings = [
       'name' => 'Mark Chito Anteja',
-      'role' => 'IT Professional / Web Developer / Database Systems / Practical IT Solutions',
-      'bio' => 'I am an IT professional and developer working across web development, software engineering, database systems, AI application experiments, freelance development, and practical networking and IT operations. I value practical problem-solving, continuous learning, and building useful tools.',
+      'role' => 'Full-Stack Web Developer | PHP & Python | Database Systems | AI Integration | IT & Network Solutions',
+      'bio' => 'A practical, project-oriented developer with experience in database-driven applications, frontend and backend integration, and IT operations. Work covers employment, freelance, personal, business and AI projects.',
       'email' => '00anteja23@gmail.com',
       'phone' => '+63 951 181 6599',
       'landline' => '055-857-3959',
-      'location' => 'Dao, Oras, Eastern Samar, Philippines',
+      'location' => 'Project 8, Dao, Oras, Eastern Samar, Philippines',
       'availability' => '',
-      'education' => 'Bachelor of Science in Information Technology — Colegio de Montalban (2017–2021)',
+      'education' => 'Bachelor of Science in Information Technology — Colegio de Montalban (2017–2021; graduated July 31, 2021)',
       'qualification' => '',
       'about_quote' => 'If you don’t find a way to make money while you sleep, you will work until you die.',
       'github_url' => 'https://github.com/markchitoanteja',
@@ -596,7 +629,7 @@ function seedPortfolioContent(PDO $pdo): void
         'Owner — IT and Network Services',
         'Business and IT operations',
         '',
-        'Dao, Oras, Eastern Samar, Philippines',
+        'Project 8, Dao, Oras, Eastern Samar, Philippines',
         'Business and IT operations include connectivity installation, Piso Wi-Fi deployment, router and network configuration, MikroTik and PPPoE administration, network troubleshooting, computer support, and customer service.',
         'Service feasibility, availability, pricing, and schedules depend on current coverage and must be confirmed before a customer commitment.'
       ]
@@ -639,7 +672,7 @@ function seedPortfolioContent(PDO $pdo): void
         'Bachelor of Science in Information Technology (BSIT)',
         'Colegio de Montalban',
         '2017–2021',
-        'Graduated in Rodriguez, Rizal, Philippines, in 2021.'
+        'Graduated in Rodriguez, Rizal, Philippines, on July 31, 2021.'
       ]
     ];
     $educationLookup = $pdo->prepare(
@@ -741,7 +774,7 @@ function seedPortfolioContent(PDO $pdo): void
       }
     }
     $saveVersion = $pdo->prepare(
-      "INSERT OR REPLACE INTO settings (key, value) VALUES ('portfolio_content_version', '9')"
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('portfolio_content_version', '10')"
     );
     $saveVersion->execute();
     $pdo->commit();
@@ -791,7 +824,7 @@ function seedJourneyContent(PDO $pdo): void
       'Owner — IT and Network Services',
       'Business and IT operations',
       '',
-      'Dao, Oras, Eastern Samar, Philippines',
+      'Project 8, Dao, Oras, Eastern Samar, Philippines',
       'Business and IT operations include connectivity installation, Piso Wi-Fi deployment, router and network configuration, MikroTik and PPPoE administration, network troubleshooting, computer support, and customer service.',
       'Service feasibility, availability, pricing, and schedules depend on current coverage and must be confirmed before a customer commitment.'
     ]
@@ -803,7 +836,7 @@ function seedJourneyContent(PDO $pdo): void
       'Bachelor of Science in Information Technology (BSIT)',
       'Colegio de Montalban',
       '2017–2021',
-      'Graduated in Rodriguez, Rizal, Philippines, in 2021.'
+      'Graduated in Rodriguez, Rizal, Philippines, on July 31, 2021.'
     ]
   ];
 
@@ -1096,8 +1129,6 @@ function db(): PDO
     CREATE INDEX IF NOT EXISTS idx_assistant_conversations_created_at
     ON assistant_conversations (created_at)
   ");
-  seedAssistantFallbackAnswers($pdo);
-
   // =====================================================
   // 3. CREATE DATABASE TABLES
   // =====================================================
@@ -1117,6 +1148,9 @@ function db(): PDO
             value TEXT NOT NULL
         )
     ");
+
+  // Needs the settings table, which stores the seed file's fingerprint.
+  seedAssistantFallbackAnswers($pdo);
 
   $pdo->exec("
         CREATE TABLE IF NOT EXISTS projects (

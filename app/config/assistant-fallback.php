@@ -30,7 +30,7 @@ return [
             'who are you',
             'about you'
         ],
-        'answer' => 'Mark Chito Anteja is an IT professional and developer working across web development, software engineering, databases, AI applications, freelance software projects, networking, and IT operations. He worked as a project-based Full-Stack Developer at ERovoutika Electronics Robotics Automation and also handles business and IT operations through Kuya Mark Wi-Fi. His major projects include MARKOS, MarkLM, the Grade Monitoring System, and the Barangay Cansangaya Household Information System.'
+        'answer' => 'Mark Chito Anteja is a Full-Stack Web Developer and IT Solutions Provider who works with PHP, Python, database systems, AI integration, networking and IT infrastructure. He is a practical, project-oriented developer with employment, freelance, personal, business and AI project experience. He worked as a project-based Full-Stack Developer at ERovoutika Electronics Robotics Automation and also handles business and IT operations through Kuya Mark Wi-Fi.'
     ],
     'location' => [
         'keywords' => [
@@ -48,7 +48,7 @@ return [
             'eastern samar philippines',
             'service area location'
         ],
-        'answer' => 'Mark and Kuya Mark Wi-Fi are based in Dao, Oras, Eastern Samar, Philippines. Internet availability depends on the exact installation address.'
+        'answer' => 'Mark and Kuya Mark Wi-Fi are based in Project 8, Dao, Oras, Eastern Samar, Philippines (map code 3CVW+QM). Internet availability depends on the exact installation address.'
     ],
     'education' => [
         'keywords' => [
@@ -74,7 +74,7 @@ return [
             'graduation year',
             'when did mark graduate'
         ],
-        'answer' => 'Mark earned a Bachelor of Science in Information Technology (BSIT) from Colegio de Montalban. He attended from 2017 to 2021 and graduated in Rodriguez, Rizal, Philippines, in 2021.'
+        'answer' => 'Mark earned a Bachelor of Science in Information Technology (BSIT) from Colegio de Montalban. He attended from 2017 to 2021 and graduated in Rodriguez, Rizal, Philippines, on July 31, 2021.'
     ],
     'awards' => [
         'keywords' => [

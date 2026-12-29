@@ -43,5 +43,6 @@ return [
     // Request limits
     'max_message_length' => 1000,
     'max_requests' => 15,
+    'max_requests_per_day' => 300,
     'rate_window' => 60,
 ];

@@ -8,6 +8,6 @@ https://markchitoanteja.com
 Best regards,
 
 Mark Chito Anteja
-Web Developer | Software Engineer
+Full-Stack Web Developer | PHP & Python | IT & Network Solutions
 markchitoanteja.com
 support@markchitoanteja.com

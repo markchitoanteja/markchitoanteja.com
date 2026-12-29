@@ -1255,10 +1255,6 @@
                 // Do not show the initial animation again in this tab.
                 showInitialLoader = false;
 
-                console.info(
-                    "MARKOS: All application resources loaded successfully."
-                );
-
                 if (screenQuery.matches) {
 
                     root.hidden = true;
@@ -1467,12 +1463,5 @@
     showLoader("Initializing system");
 
     checkDevice();
-
-    console.info(
-        "MARKOS: Loader initialized.",
-        showInitialLoader
-            ? "First visit: animation enabled."
-            : "Returning visit: animation skipped."
-    );
 
 })();

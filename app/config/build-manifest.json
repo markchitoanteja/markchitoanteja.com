@@ -1,24 +1,24 @@
 {
     "application":  "MARKOS",
-    "version":  "2.1.415",
+    "version":  "2.1.434",
     "major":  2,
     "minor":  1,
-    "patch":  415,
-    "build":  460,
-    "build_id":  "MARKOS-2.1.415+0460",
-    "built_at":  "2026-12-29T00:34:11+08:00",
-    "last_modified_file":  "deployment-builder/builder.php",
+    "patch":  434,
+    "build":  479,
+    "build_id":  "MARKOS-2.1.434+0479",
+    "built_at":  "2026-12-29T20:36:12+08:00",
+    "last_modified_file":  "public/assets/js/loader.js",
     "build_reason":  "Source file modified",
-    "total_builds":  460,
+    "total_builds":  479,
     "latest_files":  [
                          {
-                             "path":  "deployment-builder/builder.php",
+                             "path":  "public/assets/js/loader.js",
                              "change":  "modified",
-                             "category":  "Backend"
+                             "category":  "Frontend"
                          }
                      ],
     "latest_categories":  [
-                              "Backend"
+                              "Frontend"
                           ],
     "history":  [
                     {
@@ -8204,6 +8204,574 @@
                                            ],
                         "categories":  [
                                            "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.416+0461",
+                        "built_at":  "2026-12-29T11:19:39+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0031-a512972a.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0030-930422a1.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "public/api/admin-panel.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0031-f18f36f3.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0030-7ccea03b.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0027-b055c6c4.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0026-4eb4b145.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0029-2f25589d.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0028-0fd03d82.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv-preview.png",
+                                                   "change":  "deleted",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv.webp",
+                                                   "change":  "added",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv-preview.webp",
+                                                   "change":  "deleted",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv.png",
+                                                   "change":  "added",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "public/api/contact-submit.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv.pdf",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "public/assets/audio/fahhhhhhhhh_KSB1Rm5.mp3",
+                                                   "change":  "deleted",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0025-0f2601f5.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0013-a86eed44.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0012-c65c43c8.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0015-479b2efb.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0014-eaa536d1.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "audio-alert.html",
+                                                   "change":  "deleted",
+                                                   "category":  "Frontend"
+                                               },
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  ".gitignore",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "app/config/assistant-fallback.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "app/config/ai.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0022-a2f610b3.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0021-3ef3b0f5.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0024-fac509ea.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0023-7efbf428.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0020-44f6e11a.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0017-0bfe1dfc.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0016-ffed1b50.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0019-fd90b257.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "deployment-builder/storage/builds/markos-build-0018-159a3289.zip",
+                                                   "change":  "deleted",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Assets",
+                                           "Backend",
+                                           "Documentation",
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.417+0462",
+                        "built_at":  "2026-12-29T11:20:05+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv-preview.webp",
+                                                   "change":  "added",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv-preview.png",
+                                                   "change":  "added",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv.png",
+                                                   "change":  "modified",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv.webp",
+                                                   "change":  "modified",
+                                                   "category":  "Assets"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Assets"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.418+0463",
+                        "built_at":  "2026-12-29T11:20:39+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv-preview.png",
+                                                   "change":  "deleted",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv-preview.webp",
+                                                   "change":  "deleted",
+                                                   "category":  "Assets"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Assets"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.419+0464",
+                        "built_at":  "2026-12-29T11:20:43+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv-preview.png",
+                                                   "change":  "added",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv.png",
+                                                   "change":  "deleted",
+                                                   "category":  "Assets"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Assets"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.420+0465",
+                        "built_at":  "2026-12-29T11:20:47+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv-preview.webp",
+                                                   "change":  "added",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv.webp",
+                                                   "change":  "deleted",
+                                                   "category":  "Assets"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Assets"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.421+0466",
+                        "built_at":  "2026-12-29T11:28:04+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv-preview.png",
+                                                   "change":  "modified",
+                                                   "category":  "Assets"
+                                               },
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "public/assets/documents/mark-chito-anteja-cv-preview.webp",
+                                                   "change":  "modified",
+                                                   "category":  "Assets"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Assets",
+                                           "Backend",
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.422+0467",
+                        "built_at":  "2026-12-29T11:41:11+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/views/emails/contact-confirmation.html.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               },
+                                               {
+                                                   "path":  "resources/views/emails/contact-confirmation.text.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               },
+                                               {
+                                                   "path":  "resources/views/layouts/shell.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               },
+                                               {
+                                                   "path":  "public/index.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "app/config/assistant-fallback.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "public/assets/js/modules/terminal.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend",
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.423+0468",
+                        "built_at":  "2026-12-29T11:41:20+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "app/bootstrap/app.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               },
+                                               {
+                                                   "path":  "app/config/assistant-fallback.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.424+0469",
+                        "built_at":  "2026-12-29T11:56:26+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.425+0470",
+                        "built_at":  "2026-12-29T11:59:06+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.426+0471",
+                        "built_at":  "2026-12-29T11:59:14+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.427+0472",
+                        "built_at":  "2026-12-29T11:59:22+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "resources/knowledge/reference.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.428+0473",
+                        "built_at":  "2026-12-29T12:14:59+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.429+0474",
+                        "built_at":  "2026-12-29T12:15:52+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/api/assistant.php",
+                                                   "change":  "modified",
+                                                   "category":  "Backend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Backend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.430+0475",
+                        "built_at":  "2026-12-29T20:03:01+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/css/modules/developer-tools.css",
+                                                   "change":  "modified",
+                                                   "category":  "Styling"
+                                               },
+                                               {
+                                                   "path":  "public/assets/js/modules/developer-tools.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               },
+                                               {
+                                                   "path":  "resources/views/layouts/shell.php",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend",
+                                           "Styling"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.431+0476",
+                        "built_at":  "2026-12-29T20:03:22+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/developer-tools.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.432+0477",
+                        "built_at":  "2026-12-29T20:04:38+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/modules/developer-tools.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source file modified"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.433+0478",
+                        "built_at":  "2026-12-29T20:34:52+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "README.md",
+                                                   "change":  "modified",
+                                                   "category":  "Documentation"
+                                               },
+                                               {
+                                                   "path":  "public/assets/js/modules/developer-tools.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Documentation",
+                                           "Frontend"
+                                       ],
+                        "reason":  "Source changes grouped into one save batch"
+                    },
+                    {
+                        "build_id":  "MARKOS-2.1.434+0479",
+                        "built_at":  "2026-12-29T20:36:12+08:00",
+                        "modified_files":  [
+                                               {
+                                                   "path":  "public/assets/js/loader.js",
+                                                   "change":  "modified",
+                                                   "category":  "Frontend"
+                                               }
+                                           ],
+                        "categories":  [
+                                           "Frontend"
                                        ],
                         "reason":  "Source file modified"
                     }

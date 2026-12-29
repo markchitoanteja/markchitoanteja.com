@@ -25,7 +25,7 @@ $deploymentBuilderAvailable = in_array(
 
 // This is a test Comment
 
-$description = $siteName . ' — IT Professional and Web Developer specializing in web development, software engineering, and IT solutions.';
+$description = $siteName . ' — Full-Stack Web Developer specializing in PHP, Python, database systems, AI integration, networking and IT solutions.';
 $previewImage = ASSETS_URL . 'images/markos-preview.jpg?v=' . BUILD_NUMBER;
 $pageUrl = $baseUrl;
 ?>
@@ -52,7 +52,7 @@ $pageUrl = $baseUrl;
     <meta name="author" content="<?= e($siteName) ?>">
     <meta name="robots" content="index, follow">
 
-    <title><?= e($siteName) ?> | IT Professional &amp; Web Developer</title>
+    <title><?= e($siteName) ?> | Full-Stack Web Developer | PHP &amp; Python</title>
 
     <!-- Canonical URL -->
     <link rel="canonical" href="<?= e($pageUrl) ?>">
@@ -60,7 +60,7 @@ $pageUrl = $baseUrl;
     <!-- Open Graph / Facebook / Messenger -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="<?= e($siteName) ?>">
-    <meta property="og:title" content="<?= e($siteName) ?> | IT Professional &amp; Web Developer">
+    <meta property="og:title" content="<?= e($siteName) ?> | Full-Stack Web Developer | PHP &amp; Python">
     <meta property="og:description" content="<?= e($description) ?>">
     <meta property="og:url" content="<?= e($pageUrl) ?>">
     <meta property="og:image" content="<?= e($previewImage) ?>">
@@ -68,12 +68,12 @@ $pageUrl = $baseUrl;
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="<?= e($siteName) ?> — IT Professional and Web Developer">
+    <meta property="og:image:alt" content="<?= e($siteName) ?> — Full-Stack Web Developer and IT Solutions Provider">
     <meta property="og:locale" content="en_PH">
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= e($siteName) ?> | IT Professional &amp; Web Developer">
+    <meta name="twitter:title" content="<?= e($siteName) ?> | Full-Stack Web Developer | PHP &amp; Python">
     <meta name="twitter:description" content="<?= e($description) ?>">
     <meta name="twitter:image" content="<?= e($previewImage) ?>">
     <meta name="twitter:image:alt" content="<?= e($siteName) ?> portfolio preview">

@@ -471,7 +471,10 @@ if ($action === 'login') {
     ) {
         $attempts = ['count' => 0, 'started_at' => time()];
     }
-    if ((int) ($attempts['count'] ?? 0) >= 8) {
+    if (
+        (int) ($attempts['count'] ?? 0) >= 8
+        || !markosRateLimitHit(db(), 'admin-login', 8, 900, false)
+    ) {
         adminPanelRespond(429, [
             'success' => false,
             'message' => 'Too many sign-in attempts. Wait 15 minutes and try again.'
@@ -494,9 +497,21 @@ if ($action === 'login') {
     ) {
         $attempts['count'] = (int) ($attempts['count'] ?? 0) + 1;
         $_SESSION['admin_panel_login_attempts'] = $attempts;
+        markosRateLimitHit(db(), 'admin-login', 8, 900);
         adminPanelRespond(401, [
             'success' => false,
             'message' => 'Username or password is incorrect.'
+        ]);
+    }
+
+    // The seeded password is public knowledge, so it only works on this computer.
+    if (
+        password_verify('ChangeMe123!', (string) $admin['password_hash'])
+        && !in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)
+    ) {
+        adminPanelRespond(403, [
+            'success' => false,
+            'message' => 'Change the default admin password from the server itself before signing in remotely.'
         ]);
     }
 

@@ -198,6 +198,14 @@ try {
         )
     ");
 
+    // Each accepted message sends an email, so limit it per IP address.
+    if (!markosRateLimitHit($pdo, 'contact', 5, 3600)) {
+        contactResponse(429, [
+            'success' => false,
+            'message' => 'You have sent several messages already. Please try again in an hour.'
+        ]);
+    }
+
     /*
     |--------------------------------------------------------------------------
     | 10. SAVE CONTACT MESSAGE

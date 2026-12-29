@@ -149,7 +149,7 @@
                 "MARK CHITO ANTEJA",
                 "=================",
                 "",
-                "Web Developer | Software Engineer",
+                "Full-Stack Web Developer | PHP & Python",
                 "",
                 "Welcome to my interactive portfolio.",
                 "Use the Linux shell to explore my background,",

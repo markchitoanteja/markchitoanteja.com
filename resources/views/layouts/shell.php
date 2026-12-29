@@ -3,6 +3,26 @@ if (function_exists('ob_gzhandler') && !ini_get('zlib.output_compression')) {
     ob_start('ob_gzhandler');
 }
 
+if (($_GET['view'] ?? '') === 'developer-error') {
+    ?>
+    <section class="markos-developer-error" role="alert" aria-live="assertive">
+        <div class="markos-developer-error-card">
+            <span class="markos-developer-error-eyebrow">MARKOS SYSTEM / ACCESS RESTRICTION</span>
+            <span class="markos-developer-error-icon" aria-hidden="true">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </span>
+            <p class="markos-developer-error-status">SYSTEM NAVIGATION PAUSED</p>
+            <h1>Developer Options Detected</h1>
+            <p>
+                Developer mode is OFF. Close your browser's developer options
+                to resume navigation of the system.
+            </p>
+        </div>
+    </section>
+    <?php
+    return;
+}
+
 if (($_GET['view'] ?? '') === 'mobile') {
     ?>
     <!-- Mobile / Unsupported Screen Notice -->
@@ -89,7 +109,7 @@ if (($_GET['view'] ?? '') === 'mobile') {
 
         <div class="access-kicker" id="accessKicker">PERSONAL COMPUTING ENVIRONMENT</div>
         <h1 class="access-wordmark">MARK<span>OS</span></h1>
-        <p class="access-description" id="accessDescription">An interactive portfolio showcasing Mark Chito Anteja’s work in web development, databases, AI, and IT solutions. Initialize to explore.</p>
+        <p class="access-description" id="accessDescription">An interactive portfolio showcasing Mark Chito Anteja’s work in PHP, Python, database systems, AI integration, networking and IT solutions. Initialize to explore.</p>
 
         <div class="access-state" id="accessState">
             <span class="state-indicator"></span>

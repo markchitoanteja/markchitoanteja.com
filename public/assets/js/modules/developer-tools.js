@@ -24,6 +24,11 @@
                 controller: null,
                 requestPending: false
             };
+            const browserDeveloperToolsState = {
+                requestPending: false,
+                requestAttempted: false,
+                errorPage: null
+            };
 
             if (
                 !palette ||
@@ -314,6 +319,113 @@
                 }
             }
 
+            function logDeveloperToolsWarning() {
+                console.log(
+                    "%cMARKOS SYSTEM // SECURITY NOTICE%c\nSTOP!%c\nNever paste code or commands into this console unless you wrote them or fully understand and trust them. Scammers may trick you into running code that steals your account or data. Developer mode is OFF; close Developer Options to resume navigation.",
+                    "background:#071426;color:#57dfff;padding:6px 10px;border:1px solid rgba(87,223,255,.45);font-weight:700;letter-spacing:.08em;",
+                    "color:#ff4d6d;font-size:24px;font-weight:800;",
+                    "color:#d5deeb;font-size:13px;line-height:1.6;"
+                );
+            }
+
+            function browserDeveloperToolsOpen() {
+                return window.outerWidth - window.innerWidth > 160 ||
+                    window.outerHeight - window.innerHeight > 160;
+            }
+
+            function clearBrowserDeveloperToolsError() {
+                if (browserDeveloperToolsState.errorPage) {
+                    browserDeveloperToolsState.errorPage.remove();
+                    browserDeveloperToolsState.errorPage = null;
+
+                    const appRoot = document.getElementById("root");
+                    if (appRoot) appRoot.inert = false;
+                }
+            }
+
+            function updateBrowserDeveloperToolsGuard() {
+                if (paletteState.developer) {
+                    browserDeveloperToolsState.requestAttempted = false;
+                    clearBrowserDeveloperToolsError();
+                    return;
+                }
+
+                if (!browserDeveloperToolsOpen()) {
+                    if (!browserDeveloperToolsState.requestPending) {
+                        browserDeveloperToolsState.requestAttempted = false;
+                    }
+                    clearBrowserDeveloperToolsError();
+                    return;
+                }
+
+                if (
+                    browserDeveloperToolsState.requestAttempted ||
+                    browserDeveloperToolsState.requestPending
+                ) {
+                    return;
+                }
+
+                browserDeveloperToolsState.requestAttempted = true;
+                browserDeveloperToolsState.requestPending = true;
+
+                app.$.ajax({
+                    url: "root.php",
+                    method: "GET",
+                    data: { view: "developer-error" },
+                    dataType: "html",
+                    cache: false,
+                    timeout: 20000
+                }).done(function (html) {
+                    if (
+                        paletteState.developer ||
+                        !browserDeveloperToolsOpen()
+                    ) {
+                        return;
+                    }
+
+                    const container = document.createElement("div");
+                    container.innerHTML = html;
+
+                    if (
+                        container.children.length !== 1 ||
+                        !container.firstElementChild.classList.contains(
+                            "markos-developer-error"
+                        )
+                    ) {
+                        console.error(
+                            "MARKOS: The developer-tools error page response is invalid."
+                        );
+                        return;
+                    }
+
+                    browserDeveloperToolsState.errorPage =
+                        container.firstElementChild;
+                    const appRoot = document.getElementById("root");
+                    if (appRoot) appRoot.inert = true;
+                    document.body.appendChild(
+                        browserDeveloperToolsState.errorPage
+                    );
+                }).fail(function (xhr, status, error) {
+                    console.error(
+                        "MARKOS: Unable to load the developer-tools error page.",
+                        {
+                            status: xhr.status,
+                            error: status,
+                            message: error
+                        }
+                    );
+                }).always(function () {
+                    browserDeveloperToolsState.requestPending = false;
+
+                    if (
+                        paletteState.developer ||
+                        !browserDeveloperToolsOpen()
+                    ) {
+                        browserDeveloperToolsState.requestAttempted = false;
+                    }
+                });
+            }
+
             function setDeveloperMode(enabled) {
                 paletteState.developer = enabled;
                 savePreference(
@@ -328,6 +440,7 @@
 
                 document.body.classList.toggle("markos-dev-mode", enabled);
                 updateDeveloperStatus();
+                updateBrowserDeveloperToolsGuard();
             }
 
             function setDebugMode(enabled) {
@@ -1199,6 +1312,9 @@
             updateDeveloperStatus();
             updateDebugPanel();
             renderSuggestions();
+            if (!paletteState.developer) {
+                logDeveloperToolsWarning();
+            }
 
             document
                 .getElementById("openCommandPalette")
@@ -1256,9 +1372,18 @@
             );
 
             window.addEventListener("resize", updateDebugPanel);
+            window.addEventListener(
+                "resize",
+                updateBrowserDeveloperToolsGuard
+            );
             window.addEventListener("online", updateDebugPanel);
             window.addEventListener("offline", updateDebugPanel);
             document.addEventListener("visibilitychange", updateBuildMonitorPolling);
+
+            window.setInterval(
+                updateBrowserDeveloperToolsGuard,
+                500
+            );
 
             const outputPath = document.getElementById("outputPath");
             if (outputPath && "MutationObserver" in window) {

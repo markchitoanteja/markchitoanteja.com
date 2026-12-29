@@ -11,3 +11,5 @@
 /app/config/production.php
 /deployment-builder/storage/builds/
 /audio-alert.html
+/storage/database/*.sqlite
+/storage/database/*.sqlite-*

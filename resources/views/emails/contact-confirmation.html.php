@@ -53,7 +53,7 @@ $escapedRecipientName = htmlspecialchars(
                             <p style="margin:0;color:#cbd5e1;font-size:15px;line-height:1.8;">
                                 Best regards,<br>
                                 <strong style="color:#f8fafc;">Mark Chito Anteja</strong><br>
-                                <span style="color:#94a3b8;">Web Developer | Software Engineer</span>
+                                <span style="color:#94a3b8;">Full-Stack Web Developer | PHP &amp; Python | IT &amp; Network Solutions</span>
                             </p>
                             <p style="margin:22px 0 0;padding-top:18px;border-top:1px solid #1e293b;color:#94a3b8;font-size:13px;line-height:1.7;">
                                 <a href="mailto:support@markchitoanteja.com" style="color:#7dd3fc;text-decoration:none;">support@markchitoanteja.com</a>

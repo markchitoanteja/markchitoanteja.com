@@ -104,7 +104,7 @@ Open the palette with **Ctrl + Alt + K**, then type a command. Press **Enter** t
 
 The palette is also available with **Ctrl + Shift + K**. **Ctrl + Alt + K** remains supported for compatibility.
 
-Developer mode is disabled by default. In that state, MARKOS suppresses the website's right-click context menu and attempts to intercept F12 and Ctrl+Shift+I/J/C. These are website-level restrictions only: browsers and operating systems may still provide native developer tools or other ways to inspect a page. Run `dev enable` to restore the site's context menu and allow the website inspection/debug commands; use `inspect enable` or `debug enable` to activate those tools. `dev disable` restores the website restrictions and deactivates inspection/debug panels.
+Developer mode is disabled by default. In that state, MARKOS suppresses the website's right-click context menu and attempts to intercept F12 and Ctrl+Shift+I/J/C. These are website-level restrictions only: browsers and operating systems may still provide native developer tools or other ways to inspect a page. MARKOS displays a styled security warning in the browser console and, when a developer-tools window changes the page viewport, loads an AJAX warning overlay until it closes. Run `dev enable` to restore the site's context menu and allow the website inspection/debug commands; use `inspect enable` or `debug enable` to activate those tools. `dev disable` restores the website restrictions and deactivates inspection/debug panels.
 
 The selected developer-mode state, along with theme, animation, and sound preferences, is stored locally in the browser. The diagnostics output avoids form values and credentials. The palette and its `Ctrl + Alt + K` shortcut remain available regardless of developer mode.
 
@@ -130,7 +130,7 @@ The manifest also records `major`, `minor`, and `patch` fields.
 
 ### MARK-OS Branding
 
-MARKOS interface branding distinguishes the name as **MARK** plus a differently colored **OS** in selected brand, heading, and UI-name contexts. Terminal output, logs, consoles, command text, and plain text/prose remain unmodified. The AI welcome/status and chat labels remain plain text in the AI interface; generated AI responses may use normal MARKOS branding outside exempt code and terminal/log contexts.
+MARKOS interface branding distinguishes the name as **MARK** plus a differently colored **OS** in selected brand, heading, and UI-name contexts. Terminal output, ordinary logs, command text, and plain text/prose remain unmodified. The developer-tools security warning is a styled console banner. The AI welcome/status and chat labels remain plain text in the AI interface; generated AI responses may use normal MARKOS branding outside exempt code and terminal/log contexts.
 
 The global branding script is [public/assets/js/markos-branding.js](public/assets/js/markos-branding.js). AI-specific styling is in [public/assets/css/modules/ai-chat.css](public/assets/css/modules/ai-chat.css).
 

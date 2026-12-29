@@ -2,6 +2,66 @@
    DEVELOPER COMMAND PALETTE
 ========================================================= */
 
+.markos-developer-error {
+  position: fixed;
+  z-index: 2000000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(3, 7, 18, .98);
+  color: #edf7ff;
+  font-family: var(--font);
+  text-align: center;
+}
+
+.markos-developer-error-card {
+  width: min(620px, 100%);
+  padding: clamp(28px, 6vw, 52px);
+  border: 1px solid rgba(255, 102, 125, .35);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(20, 31, 52, .98), rgba(5, 12, 25, .99));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55), 0 0 42px rgba(255, 76, 100, .1);
+}
+
+.markos-developer-error-eyebrow,
+.markos-developer-error-status {
+  display: block;
+  color: #ff8b9b;
+  font: 500 9px var(--mono);
+  letter-spacing: .14em;
+}
+
+.markos-developer-error-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin: 28px auto 20px;
+  place-items: center;
+  border: 1px solid rgba(255, 102, 125, .35);
+  border-radius: 50%;
+  color: #ff7187;
+  font-size: 22px;
+}
+
+.markos-developer-error-status {
+  margin: 0 0 10px;
+}
+
+.markos-developer-error-card h1 {
+  margin: 0;
+  color: #f4f8ff;
+  font-size: clamp(24px, 5vw, 34px);
+}
+
+.markos-developer-error-card > p:last-child {
+  max-width: 460px;
+  margin: 16px auto 0;
+  color: #aebdd1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 .palette-open-trigger {
   display: inline-flex;
   align-items: center;
